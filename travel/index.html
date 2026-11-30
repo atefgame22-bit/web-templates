@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="SAFAR — small-group trip planner website template. Destinations, sample itineraries, prices and booking. Responsive, English and Arabic.">
+<title>SAFAR — Trip Planner Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310263b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ff6b4a' stroke-width='4'/%3E%3Cpath d='M32 12v8M32 44v8M12 32h8M44 32h8' stroke='%23f4f9fc' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --sky:#eaf3fa; --paper:#ffffff; --navy:#10263b; --ink:#16283a; --mute:#5b7285; --coral:#ff6b4a; --teal:#0f8f8f; --line:#d5e3ee;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08;font-weight:800}
+p{margin:0}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--navy);color:#fff;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin:0 0 18px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(234,243,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;font-size:19px;letter-spacing:.06em}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--mute);font-weight:500}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);font-weight:550}
+nav a:hover{color:var(--navy)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--coral);color:var(--coral)}
+.cta-sm{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:99px;white-space:nowrap}
+.cta-sm:hover{background:var(--coral)}
+.burger{display:none;margin-inline-start:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer}
+
+.hero{padding:64px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+h1{font-size:clamp(36px,5.2vw,64px)}
+h1 mark{background:linear-gradient(180deg,transparent 58%,#ffd9cf 58%);color:inherit;padding:0 4px}
+.lede{color:var(--mute);font-size:18px;max-width:48ch;margin-top:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:750;padding:15px 26px;border-radius:99px;font-size:15.5px}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#ff7f62}
+.btn-line{border:1.5px solid var(--navy);color:var(--navy)}
+.btn-line:hover{border-color:var(--coral);color:var(--coral)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:var(--r);padding:18px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,59,0) 40%,rgba(16,38,59,.72));z-index:0}
+.tile b{position:relative;z-index:1;font-size:17px;letter-spacing:-.01em}
+.tile span{position:relative;z-index:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.t1{background:linear-gradient(150deg,#2f7d8c,#12495c)}
+.t2{background:linear-gradient(150deg,#d99a6c,#a2603a)}
+.t3{background:linear-gradient(150deg,#8a7fb5,#4b3f74)}
+.t4{background:linear-gradient(150deg,#7fa86a,#3f6b3d)}
+.tiles .tall{grid-row:span 2;min-height:276px}
+.strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:46px;border-top:1px solid var(--line);padding-top:22px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:7px 13px;background:#fff}
+
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.4vw,42px)}
+.sec-head p{color:var(--mute);max-width:46ch}
+
+.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dest article{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.dest .art{height:150px;position:relative}
+.dest .art:after{content:attr(data-label);position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.dest .body{padding:20px}
+.dest h3{font-size:19px;margin-bottom:8px}
+.dest p{color:var(--mute);font-size:15px}
+.dest .meta{display:flex;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.a1{background:linear-gradient(150deg,#2f7d8c,#12495c)}.a2{background:linear-gradient(150deg,#d99a6c,#a2603a)}.a3{background:linear-gradient(150deg,#8a7fb5,#4b3f74)}
+.a4{background:linear-gradient(150deg,#7fa86a,#3f6b3d)}.a5{background:linear-gradient(150deg,#c98d9b,#8b4a5c)}.a6{background:linear-gradient(150deg,#6f93c4,#33517d)}
+
+.itin{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 0;overflow:hidden}
+.day{display:grid;grid-template-columns:110px 1fr 130px;gap:22px;align-items:baseline;padding:22px 26px;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.day h3{font-size:18px;margin-bottom:4px}
+.day p{color:var(--mute);font-size:15px}
+.day .t{font-family:var(--mono);font-size:11px;color:var(--mute);text-align:end;letter-spacing:.06em}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--navy);background:var(--navy);color:#fff}
+.plan.hot .muted,.plan.hot li{color:#c3d4e0}
+.plan .nm{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.plan h3{font-size:21px;margin-bottom:6px}
+.plan .price{font-size:30px;font-weight:850;letter-spacing:-.03em;margin:8px 0 2px}
+.plan .muted{color:var(--mute);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.plan ul{list-style:none;margin:18px 0 24px;padding:0;font-size:15px;color:var(--ink)}
+.plan li{padding:7px 0;border-top:1px solid rgba(213,227,238,.7)}
+.plan.hot li{border-color:rgba(255,255,255,.16)}
+.plan .btn{margin-top:auto;text-align:center}
+.plan.hot .btn{background:var(--coral);color:#fff}
+
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:750;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);color:var(--coral)}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:10px;font-size:15.5px;max-width:72ch}
+
+.band{background:var(--navy);color:#fff;border-radius:var(--r);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.band h2{color:#fff;font-size:clamp(23px,2.9vw,32px);max-width:24ch}
+.band p{color:#bcd0de;margin-top:10px;max-width:42ch}
+.band .btn{background:#fff;color:var(--navy)}
+.band .btn:hover{background:var(--coral);color:#fff}
+
+footer{padding:44px 0 80px;color:var(--mute);font-size:14px}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+footer b{color:var(--ink)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--coral)}
+.sample{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;margin-top:24px;max-width:84ch;color:#7e93a4;line-height:1.8}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .dest{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  .day{grid-template-columns:80px 1fr;gap:14px}
+  .day .t{grid-column:2;text-align:start}
+}
+@media (max-width:760px){
+  nav{position:fixed;inset:60px 0 auto;background:var(--sky);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:6px 5vw 16px;display:none}
+  nav.open{display:flex}
+  nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+  nav .cta-sm{margin-top:12px;text-align:center}
+  .burger{display:block}
+  .dest{grid-template-columns:1fr}
+  section{padding:54px 0}
+  .band{padding:30px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="#ff6b4a" stroke-width="4"/><path d="M32 10v9M32 45v9M10 32h9M45 32h9" stroke="#10263b" stroke-width="3"/></svg>
+      <span>SAFAR<small data-en="small-group trips" data-ar="رحلات مجموعات صغيرة">small-group trips</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#destinations" data-en="Destinations" data-ar="المقاصد">Destinations</a>
+      <a href="#itinerary" data-en="Itinerary" data-ar="البرنامج">Itinerary</a>
+      <a href="#plans" data-en="Prices" data-ar="الأسعار">Prices</a>
+      <a href="#faq" data-en="Questions" data-ar="أسئلة">Questions</a>
+      <button class="lang" id="langBtn" aria-label="التبديل إلى العربية">ع</button>
+      <a class="cta-sm" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Plan my trip" data-ar="خطط رحلتي">Plan my trip</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-en="Eight travellers, never more" data-ar="ثمانية مسافرين، لا أكثر">Eight travellers, never more</p>
+      <h1 data-en="Small trips that <mark>actually fit</mark> a real week off." data-ar="رحلات صغيرة <mark>تناسب فعلًا</mark> أسبوع إجازة حقيقيًا.">Small trips that <mark>actually fit</mark> a real week off.</h1>
+      <p class="lede" data-en="Four to six days, eight people, one guide who lives there. Every price below includes the internal flights, the rooms and the entry tickets, so the number you see is the number you pay." data-ar="من أربعة إلى ستة أيام، ثمانية أشخاص، ومرشد يعيش هناك. كل سعر أدناه يشمل الطيران الداخلي والغرف وتذاكر الدخول، فالرقم الذي تراه هو ما تدفعه.">Four to six days, eight people, one guide who lives there. Every price below includes the internal flights, the rooms and the entry tickets, so the number you see is the number you pay.</p>
+      <div class="hero-actions">
+        <a class="btn btn-coral" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about dates" data-ar="اسأل عن المواعيد">Ask about dates</a>
+        <a class="btn btn-line" href="#plans" data-en="See what it costs" data-ar="شاهد التكلفة">See what it costs</a>
+      </div>
+      <div class="strip">
+        <span class="pill" data-en="Max 8 people" data-ar="٨ أشخاص كحد أقصى">Max 8 people</span>
+        <span class="pill" data-en="No hidden extras" data-ar="بلا إضافات خفية">No hidden extras</span>
+        <span class="pill" data-en="Egypt + nearby" data-ar="مصر والجوار">Egypt + nearby</span>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile t1 tall"><b data-en="Siwa" data-ar="سيوة">Siwa</b><span data-en="5 days" data-ar="٥ أيام">5 days</span></div>
+      <div class="tile t2"><b data-en="Fayoum" data-ar="الفيوم">Fayoum</b><span data-en="3 days" data-ar="٣ أيام">3 days</span></div>
+      <div class="tile t3"><b data-en="Luxor" data-ar="الأقصر">Luxor</b><span data-en="4 days" data-ar="٤ أيام">4 days</span></div>
+      <div class="tile t4"><b data-en="St Catherine" data-ar="سانت كاترين">St Catherine</b><span data-en="3 days" data-ar="٣ أيام">3 days</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-en="Destinations" data-ar="المقاصد">Destinations</p>
+        <h2 data-en="Six places we know by heart" data-ar="ستة أماكن نعرفها جيدًا">Six places we know by heart</h2>
+      </div>
+      <p data-en="We only run trips we have walked ourselves, in the month we run them. If a place is wrong in August, we do not sell it in August." data-ar="ننظّم فقط رحلات مشيناها بأنفسنا، في الشهر الذي ننظمها فيه. إن كان المكان غير مناسب في أغسطس، لا نبيعه في أغسطس.">We only run trips we have walked ourselves, in the month we run them. If a place is wrong in August, we do not sell it in August.</p>
+    </div>
+    <div class="dest">
+      <article><div class="art a1" data-label="colour placeholder"></div><div class="body"><h3 data-en="Siwa Oasis" data-ar="واحة سيوة">Siwa Oasis</h3><p data-en="Salt lakes, palm shade and a night in the desert with no light for miles." data-ar="بحيرات ملح وظل نخيل وليلة في الصحراء بلا ضوء لمسافات.">Salt lakes, palm shade and a night in the desert with no light for miles.</p><div class="meta"><span data-en="5 days" data-ar="٥ أيام">5 days</span><span data-en="from 8,900" data-ar="من ٨٬٩٠٠">from 8,900</span></div></div></article>
+      <article><div class="art a2" data-label="colour placeholder"></div><div class="body"><h3 data-en="Fayoum" data-ar="الفيوم">Fayoum</h3><p data-en="The closest desert to Cairo that still feels like desert. Two nights, one long walk." data-ar="أقرب صحراء للقاهرة وما زالت صحراء فعلًا. ليلتان ومشية طويلة.">The closest desert to Cairo that still feels like desert. Two nights, one long walk.</p><div class="meta"><span data-en="3 days" data-ar="٣ أيام">3 days</span><span data-en="from 4,200" data-ar="من ٤٬٢٠٠">from 4,200</span></div></div></article>
+      <article><div class="art a3" data-label="colour placeholder"></div><div class="body"><h3 data-en="Luxor, slowly" data-ar="الأقصر بهدوء">Luxor, slowly</h3><p data-en="Two temples a day, not six. The west bank at sunrise, and a free afternoon." data-ar="معبدان في اليوم، لا ستة. البر الغربي عند الشروق، وبعد ظهر حر.">Two temples a day, not six. The west bank at sunrise, and a free afternoon.</p><div class="meta"><span data-en="4 days" data-ar="٤ أيام">4 days</span><span data-en="from 7,400" data-ar="من ٧٬٤٠٠">from 7,400</span></div></div></article>
+      <article><div class="art a4" data-label="colour placeholder"></div><div class="body"><h3 data-en="St Catherine" data-ar="سانت كاترين">St Catherine</h3><p data-en="Night climb, sunrise at the top, and a real bed waiting at the bottom." data-ar="صعود ليلي، وشروق من القمة، وسرير حقيقي ينتظر في الأسفل.">Night climb, sunrise at the top, and a real bed waiting at the bottom.</p><div class="meta"><span data-en="3 days" data-ar="٣ أيام">3 days</span><span data-en="from 5,100" data-ar="من ٥٬١٠٠">from 5,100</span></div></div></article>
+      <article><div class="art a5" data-label="colour placeholder"></div><div class="body"><h3 data-en="Aswan and Nubia" data-ar="أسوان والنوبة">Aswan and Nubia</h3><p data-en="A village stay with a family, a boat, and nothing scheduled before ten." data-ar="إقامة في قرية مع أسرة، وقارب، ولا شيء قبل العاشرة.">A village stay with a family, a boat, and nothing scheduled before ten.</p><div class="meta"><span data-en="4 days" data-ar="٤ أيام">4 days</span><span data-en="from 6,800" data-ar="من ٦٬٨٠٠">from 6,800</span></div></div></article>
+      <article><div class="art a6" data-label="colour placeholder"></div><div class="body"><h3 data-en="Dahab" data-ar="دهب">Dahab</h3><p data-en="Diving for beginners, and a bed two minutes from the water." data-ar="غوص للمبتدئين، وسرير على دقيقتين من الماء.">Diving for beginners, and a bed two minutes from the water.</p><div class="meta"><span data-en="5 days" data-ar="٥ أيام">5 days</span><span data-en="from 9,200" data-ar="من ٩٬٢٠٠">from 9,200</span></div></div></article>
+    </div>
+    <p class="sample" data-en="Sample destinations, prices and durations. Replace with your own trips and real prices before publishing." data-ar="مقاصد وأسعار ومدد تجريبية. استبدلها برحلاتك وأسعارك الحقيقية قبل النشر.">Sample destinations, prices and durations. Replace with your own trips and real prices before publishing.</p>
+  </div>
+</section>
+
+<section id="itinerary" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-en="Sample itinerary" data-ar="برنامج تجريبي">Sample itinerary</p>
+        <h2 data-en="Five days in Siwa, hour by hour" data-ar="خمسة أيام في سيوة، ساعة بساعة">Five days in Siwa, hour by hour</h2>
+      </div>
+      <p data-en="This is the actual shape of the trip, not a highlight reel. Notice how much of it is empty: that is the point." data-ar="هذا شكل الرحلة الحقيقي، لا مقتطفات. لاحظ كم فيه من الفراغ: وهذا هو المقصود.">This is the actual shape of the trip, not a highlight reel. Notice how much of it is empty: that is the point.</p>
+    </div>
+    <div class="itin">
+      <div class="day"><span class="n" data-en="Day 1" data-ar="اليوم ١">Day 1</span><div><h3 data-en="Cairo to Siwa" data-ar="من القاهرة إلى سيوة">Cairo to Siwa</h3><p data-en="Morning flight to Marsa Matruh, then the long road. Lunch in a palm garden, and nothing else until sunset." data-ar="طيران صباحًا إلى مرسى مطروح ثم الطريق الطويل. غداء في حديقة نخيل، ولا شيء بعدها حتى الغروب.">Morning flight to Marsa Matruh, then the long road. Lunch in a palm garden, and nothing else until sunset.</p></div><span class="t" data-en="Travel day" data-ar="يوم انتقال">Travel day</span></div>
+      <div class="day"><span class="n" data-en="Day 2" data-ar="اليوم ٢">Day 2</span><div><h3 data-en="Old town and salt lakes" data-ar="البلدة القديمة وبحيرات الملح">Old town and salt lakes</h3><p data-en="Shali in the morning while it is cool, the salt lakes in the afternoon when the light is right for swimming." data-ar="شالي صباحًا والجو بارد، وبحيرات الملح بعد الظهر حين يكون الضوء مناسبًا للسباحة.">Shali in the morning while it is cool, the salt lakes in the afternoon when the light is right for swimming.</p></div><span class="t" data-en="6 h walking" data-ar="٦ ساعات مشي">6 h walking</span></div>
+      <div class="day"><span class="n" data-en="Day 3" data-ar="اليوم ٣">Day 3</span><div><h3 data-en="Desert night" data-ar="ليلة في الصحراء">Desert night</h3><p data-en="Four-by-fours out at three, camp set before dark, dinner over coals. No phone signal, and nobody minds." data-ar="دفع رباعي عند الثالثة، ونصب المخيم قبل الغروب، وعشاء على الجمر. لا شبكة، ولا أحد يهتم.">Four-by-fours out at three, camp set before dark, dinner over coals. No phone signal, and nobody minds.</p></div><span class="t" data-en="Overnight" data-ar="مبيت">Overnight</span></div>
+      <div class="day"><span class="n" data-en="Day 4" data-ar="اليوم ٤">Day 4</span><div><h3 data-en="Free day" data-ar="يوم حر">Free day</h3><p data-en="Nothing on the schedule. The guide is around if you want a walk or a bike; if you want to sleep, that is a valid plan." data-ar="لا شيء في البرنامج. المرشد موجود إن أردت مشيًا أو دراجة؛ وإن أردت النوم فهذا خيار صحيح.">Nothing on the schedule. The guide is around if you want a walk or a bike; if you want to sleep, that is a valid plan.</p></div><span class="t" data-en="Unscheduled" data-ar="غير مجدول">Unscheduled</span></div>
+      <div class="day"><span class="n" data-en="Day 5" data-ar="اليوم ٥">Day 5</span><div><h3 data-en="Back to Cairo" data-ar="العودة إلى القاهرة">Back to Cairo</h3><p data-en="Slow morning, the long road again, and a flight that gets you home before midnight." data-ar="صباح هادئ، والطريق الطويل مرة أخرى، ورحلة توصلك قبل منتصف الليل.">Slow morning, the long road again, and a flight that gets you home before midnight.</p></div><span class="t" data-en="Travel day" data-ar="يوم انتقال">Travel day</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-en="Prices" data-ar="الأسعار">Prices</p>
+        <h2 data-en="What a place costs, and what is in it" data-ar="تكلفة المكان وما تشمله">What a place costs, and what is in it</h2>
+      </div>
+      <p data-en="Per person, sharing a twin room. The single supplement is stated, not hidden. Flights from your city are not included and we say so on the invoice." data-ar="للفرد في غرفة مزدوجة. فرق الغرفة الفردية معلن لا مخفي. الطيران من مدينتك غير مشمول ونكتب ذلك في الفاتورة.">Per person, sharing a twin room. The single supplement is stated, not hidden. Flights from your city are not included and we say so on the invoice.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="nm" data-en="Short trip" data-ar="رحلة قصيرة">Short trip</span>
+        <h3 data-en="Fayoum, 3 days" data-ar="الفيوم، ٣ أيام">Fayoum, 3 days</h3>
+        <p class="price">4,200</p>
+        <span class="muted" data-en="per person · EGP" data-ar="للفرد · جنيه">per person · EGP</span>
+        <ul>
+          <li data-en="Two nights, desert camp" data-ar="ليلتان، مخيم صحراوي">Two nights, desert camp</li>
+          <li data-en="All meals and water" data-ar="كل الوجبات والمياه">All meals and water</li>
+          <li data-en="Guide and 4x4" data-ar="مرشد ودفع رباعي">Guide and 4x4</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about Fayoum" data-ar="اسأل عن الفيوم">Ask about Fayoum</a>
+      </div>
+      <div class="plan hot">
+        <span class="nm" data-en="Most booked" data-ar="الأكثر حجزًا">Most booked</span>
+        <h3 data-en="Siwa, 5 days" data-ar="سيوة، ٥ أيام">Siwa, 5 days</h3>
+        <p class="price">8,900</p>
+        <span class="muted" data-en="per person · EGP" data-ar="للفرد · جنيه">per person · EGP</span>
+        <ul>
+          <li data-en="Four nights, one in the desert" data-ar="أربع ليال، واحدة في الصحراء">Four nights, one in the desert</li>
+          <li data-en="Internal flights and road transfer" data-ar="طيران داخلي وانتقال بري">Internal flights and road transfer</li>
+          <li data-en="All entry tickets" data-ar="كل تذاكر الدخول">All entry tickets</li>
+          <li data-en="One free day, kept free" data-ar="يوم حر يبقى حرًا">One free day, kept free</li>
+        </ul>
+        <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about Siwa" data-ar="اسأل عن سيوة">Ask about Siwa</a>
+      </div>
+      <div class="plan">
+        <span class="nm" data-en="Longest" data-ar="الأطول">Longest</span>
+        <h3 data-en="Dahab, 5 days" data-ar="دهب، ٥ أيام">Dahab, 5 days</h3>
+        <p class="price">9,200</p>
+        <span class="muted" data-en="per person · EGP" data-ar="للفرد · جنيه">per person · EGP</span>
+        <ul>
+          <li data-en="Four nights by the water" data-ar="أربع ليال على الماء">Four nights by the water</li>
+          <li data-en="Two guided dives, kit included" data-ar="غطستان مع العدة">Two guided dives, kit included</li>
+          <li data-en="Breakfast and lunch" data-ar="فطار وغداء">Breakfast and lunch</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about Dahab" data-ar="اسأل عن دهب">Ask about Dahab</a>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample prices in EGP. Set your own, and list exactly what each one includes and excludes, before publishing." data-ar="أسعار تجريبية بالجنيه. ضع أسعارك، واذكر بدقة ما يشمله كل سعر وما لا يشمله، قبل النشر.">Sample prices in EGP. Set your own, and list exactly what each one includes and excludes, before publishing.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker" data-en="Questions" data-ar="أسئلة">Questions</p>
+        <h2 data-en="Ask these before you pay a deposit" data-ar="اسأل هذه قبل دفع أي عربون">Ask these before you pay a deposit</h2>
+      </div>
+    </div>
+    <details><summary data-en="What is not included?" data-ar="ما غير المشمول؟">What is not included?</summary><p data-en="Flights from your city, personal spending, travel insurance, and anything marked optional in the itinerary. The invoice lists the exclusions line by line, and the price on this page is the price you pay for what is listed." data-ar="الطيران من مدينتك، والمصروف الشخصي، وتأمين السفر، وأي شيء مكتوب أنه اختياري في البرنامج. الفاتورة تذكر المستثنيات سطرًا سطرًا، والسعر في هذه الصفحة هو ما تدفعه مقابل ما هو مذكور.">Flights from your city, personal spending, travel insurance, and anything marked optional in the itinerary. The invoice lists the exclusions line by line, and the price on this page is the price you pay for what is listed.</p></details>
+    <details><summary data-en="How fit do I need to be?" data-ar="كم يجب أن أكون لائقًا بدنيًا؟">How fit do I need to be?</summary><p data-en="Each trip page states the longest walk and the steepest climb in plain numbers. If a trip says four hours of walking, it means four hours, not 'a gentle stroll'." data-ar="صفحة كل رحلة تذكر أطول مشي وأصعب صعود بأرقام واضحة. إن كُتب أربع ساعات مشي فهي أربع ساعات، لا «نزهة خفيفة».">Each trip page states the longest walk and the steepest climb in plain numbers. If a trip says four hours of walking, it means four hours, not 'a gentle stroll'.</p></details>
+    <details><summary data-en="Can I bring children?" data-ar="هل يمكنني إحضار أطفال؟">Can I bring children?</summary><p data-en="On some trips, yes, from eight years old, and the price for a child sharing with two adults is stated separately. On the desert and climbing trips, no: the heat and the hours are not fair on them." data-ar="في بعض الرحلات نعم، من ثمانية أعوام، وسعر الطفل في غرفة مع شخصين معلن منفصلًا. في رحلات الصحراء والصعود لا: الحرارة والساعات ليست منصفة لهم.">On some trips, yes, from eight years old, and the price for a child sharing with two adults is stated separately. On the desert and climbing trips, no: the heat and the hours are not fair on them.</p></details>
+    <details><summary data-en="What happens if the trip is cancelled?" data-ar="ماذا لو أُلغيت الرحلة؟">What happens if the trip is cancelled?</summary><p data-en="If we cancel, you get a full refund of what you paid us, including the deposit, within fourteen days. If you cancel, the terms depend on how close to the date you are; they are written on the booking page, not buried." data-ar="إن ألغينا نحن، تسترد كامل ما دفعته لنا، بما في ذلك العربون، خلال أربعة عشر يومًا. إن ألغيت أنت، تعتمد الشروط على قرب الموعد؛ وهي مكتوبة في صفحة الحجز لا مخفية.">If we cancel, you get a full refund of what you paid us, including the deposit, within fourteen days. If you cancel, the terms depend on how close to the date you are; they are written on the booking page, not buried.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band">
+    <div>
+      <h2 data-en="Tell us the week you have free." data-ar="قل لنا الأسبوع الذي لديك فيه إجازة.">Tell us the week you have free.</h2>
+      <p data-en="Send the dates and how many of you there are. If a trip does not fit, we will say so instead of squeezing you in." data-ar="أرسل المواعيد وعددكم. إن لم تناسبك رحلة سنقول ذلك بدلًا من حشرك فيها.">Send the dates and how many of you there are. If a trip does not fit, we will say so instead of squeezing you in.</p>
+    </div>
+    <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Message us" data-ar="راسلنا">Message us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>SAFAR</b><br>
+        <span data-en="3rd floor, 8 Sample Street, Alexandria" data-ar="الدور الثالث، ٨ شارع تجريبي، الإسكندرية">3rd floor, 8 Sample Street, Alexandria</span><br>
+        <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+      </div>
+      <div>
+        <a href="#destinations" data-en="Destinations" data-ar="المقاصد">Destinations</a> · <a href="#plans" data-en="Prices" data-ar="الأسعار">Prices</a> · <a href="#faq" data-en="Questions" data-ar="أسئلة">Questions</a>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample template content. The company, address, phone, trips, itineraries, prices and cancellation terms are placeholders, not a real travel business. Replace them before publishing, and only sell trips you can actually operate." data-ar="محتوى قالب تجريبي. الشركة والعنوان والهاتف والرحلات والبرامج والأسعار وشروط الإلغاء أمثلة وليست نشاطًا حقيقيًا. استبدلها قبل النشر، ولا تبع إلا رحلات تستطيع تنفيذها فعلًا.">Sample template content. The company, address, phone, trips, itineraries, prices and cancellation terms are placeholders, not a real travel business. Replace them before publishing, and only sell trips you can actually operate.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
