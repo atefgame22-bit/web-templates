@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="HURUF — Arabic calligraphy studio website template. Styles, commissions and workshops. Responsive, English and Arabic.">
+<title>HURUF — Arabic Calligraphy Studio Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe4'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23101a2b' text-anchor='middle'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f4efe4; --paper-2:#fbf8f1; --ink:#101a2b; --mute:#5d6472; --gold:#a8792f; --line:#d9cfba;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ar:"Noto Naskh Arabic","Traditional Arabic","Segoe UI",serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;
+  background-image:repeating-linear-gradient(0deg,rgba(16,26,43,.028) 0 1px,transparent 1px 34px)}
+a{color:inherit}
+.wrap{width:min(1120px,91vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{border-bottom:1px solid var(--line);background:var(--paper-2)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.top a.nav-link{text-decoration:none;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.top a.nav-link:hover{color:var(--gold)}
+.top nav{margin-inline-start:auto;display:flex;gap:24px;align-items:center}
+.lang{background:transparent;border:1px solid var(--ink);border-radius:0;width:40px;height:32px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+#burger{display:none;background:transparent;border:1px solid var(--ink);width:40px;height:32px;cursor:pointer}
+header.masthead{padding:44px 0 26px;text-align:center;border-bottom:1px solid var(--line)}
+.orn{display:block;margin:0 auto 14px;width:54px;height:54px}
+h1.brand-ar{font-family:var(--ar);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;letter-spacing:0}
+.brand-lat{font-family:var(--serif);font-size:.78rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+.tagline{max-width:52ch;margin:16px auto 0;color:var(--mute);font-size:.98rem}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px 0 0;color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+.rule:before,.rule:after{content:"";height:1px;width:64px;background:var(--line)}
+main{padding:0 0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{max-width:60ch;margin:0 0 30px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.01em;margin:0 0 8px}
+.sec-head p{margin:0;color:var(--mute)}
+.styles{list-style:none;margin:0;padding:0;counter-reset:s}
+.styles li{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.styles li:last-child{border-bottom:1px solid var(--line)}
+.styles .num{font-family:var(--serif);color:var(--gold);font-size:.95rem}
+.styles h3{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.styles p{margin:0;color:var(--mute);font-size:.92rem}
+.sample{font-family:var(--ar);font-size:2.4rem;line-height:1;text-align:end;color:var(--ink)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.frame{background:var(--paper-2);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:210px;justify-content:space-between}
+.frame .glyph{font-family:var(--ar);font-size:3.1rem;line-height:1;color:var(--ink);text-align:center;margin:8px 0}
+.frame small{color:var(--mute);font-size:.78rem;letter-spacing:.04em}
+.frame b{font-family:var(--serif);font-weight:400;font-size:1rem}
+.workshops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ws{border:1px solid var(--line);background:var(--paper-2);padding:22px}
+.ws .when{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ws h3{font-family:var(--serif);font-weight:400;margin:0 0 8px;font-size:1.1rem}
+.ws p{margin:0 0 12px;color:var(--mute);font-size:.9rem}
+.ws .meta{display:flex;justify-content:space-between;font-size:.82rem;border-top:1px solid var(--line);padding-top:10px;color:var(--mute)}
+.ws .meta b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.split p{color:var(--mute)}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--ink);padding:12px 20px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.quote{font-family:var(--serif);font-size:clamp(1.25rem,2.6vw,1.8rem);line-height:1.45;margin:0 0 14px}
+.quote-ar{font-family:var(--ar);font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.9;margin:0 0 16px;text-align:end}
+footer.site{padding:34px 0 46px;color:var(--mute);font-size:.84rem;border-top:1px solid var(--line)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[dir="rtl"] .sample{text-align:start}
+@media (max-width:900px){
+  .styles li{grid-template-columns:40px 1fr;gap:12px}
+  .styles .sample{grid-column:2;text-align:start;font-size:2rem}
+  .work,.workshops{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .work,.workshops{grid-template-columns:1fr}
+  .top nav{position:absolute;inset:64px 0 auto;background:var(--paper-2);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:6px 5vw 14px;display:none}
+  .top nav.open{display:flex}
+  .top nav a{padding:10px 0;width:100%}
+  #burger{display:block;margin-inline-start:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="wrap">
+    <a class="nav-link" href="#styles" data-en="Styles" data-ar="الخطوط">Styles</a>
+    <nav id="nav" aria-label="Main">
+      <a class="nav-link" href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a class="nav-link" href="#workshops" data-en="Workshops" data-ar="الورش">Workshops</a>
+      <a class="nav-link" href="#contact" data-en="Commission" data-ar="اطلب عملاً">Commission</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</div>
+
+<header class="masthead" id="top">
+  <div class="wrap">
+    <svg class="orn" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#a8792f" stroke-width="1"/><circle cx="32" cy="32" r="20" fill="none" stroke="#d9cfba" stroke-width="1"/><path d="M32 12v40M12 32h40M18 18l28 28M46 18 18 46" stroke="#d9cfba" stroke-width="1"/></svg>
+    <h1 class="brand-ar">حروف</h1>
+    <p class="brand-lat">Huruf · Calligraphy Studio</p>
+    <p class="tagline" data-en="Thuluth, Diwani and Ruqaa written by hand, on paper and on walls. Commissions, framed pieces and a small workshop every month." data-ar="ثلث وديواني ورقعة باليد، على الورق وعلى الحيطان. لوحات بالطلب، وأعمال مؤطرة، وورشة صغيرة كل شهر.">Thuluth, Diwani and Ruqaa written by hand, on paper and on walls.</p>
+    <p class="rule"><span data-en="Est. 2016 · Alexandria" data-ar="تأسس ٢٠١٦ · الإسكندرية">Est. 2016 · Alexandria</span></p>
+  </div>
+</header>
+
+<main id="main">
+  <section id="styles">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Four hands, four scripts" data-ar="أربع أيادٍ، أربعة خطوط">Four hands, four scripts</h2>
+        <p data-en="We write in four scripts. Each one has its own pen, its own angle and its own rules, and we do not mix them in one piece." data-ar="بنكتب بأربعة خطوط. كل خط له قلمه وزاويته وقواعده، ومش بنخلط بينهم في لوحة واحدة.">We write in four scripts. Each one has its own pen, its own angle and its own rules.</p>
+      </div>
+      <ol class="styles">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <h3 data-en="Thuluth" data-ar="الثلث">Thuluth</h3>
+            <p data-en="The slow one. Large, interlocking letters, used for mosque panels and big titles. A single line can take two weeks." data-ar="الخط الصعب. حروف كبيرة متداخلة، بيستخدم في لوحات المساجد والعناوين الكبيرة. السطر الواحد ممكن ياخد أسبوعين.">The slow one. Large, interlocking letters, used for mosque panels and big titles.</p>
+          </div>
+          <div class="sample" aria-hidden="true">بسم الله</div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <h3 data-en="Diwani" data-ar="الديواني">Diwani</h3>
+            <p data-en="Flowing and dense, with letters that curve back under the line. Used for certificates and wedding contracts." data-ar="سلس ومتراكم، وحروفه بترجع تنحني تحت السطر. بيستخدم في الشهادات وعقود الجواز.">Flowing and dense, with letters that curve back under the line.</p>
+          </div>
+          <div class="sample" aria-hidden="true">محمد</div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <h3 data-en="Ruqaa" data-ar="الرقعة">Ruqaa</h3>
+            <p data-en="The everyday hand. Short strokes, tight spacing, the script people actually write by hand." data-ar="خط الكتابة اليومي. حركات قصيرة ومسافات ضيقة، الخط اللي الناس فعلاً بتكتب بيه.">The everyday hand. Short strokes, tight spacing.</p>
+          </div>
+          <div class="sample" aria-hidden="true">سلام</div>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <div>
+            <h3 data-en="Naskh" data-ar="النسخ">Naskh</h3>
+            <p data-en="The clear one. Balanced, readable, the base of most printed Arabic. Good for long text on a wall." data-ar="الخط الواضح. متوازن ومقروء، وأساس أغلب العربي المطبوع. مناسب للنصوص الطويلة على الحيطة.">The clear one. Balanced, readable, the base of most printed Arabic.</p>
+          </div>
+          <div class="sample" aria-hidden="true">العلم نور</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Recent pieces" data-ar="أعمال حديثة">Recent pieces</h2>
+        <p data-en="Placeholders in this template. On a real studio site this row holds photographs of the framed pieces, with the size, the script and the year under each one." data-ar="أماكن فاضية في القالب. في موقع استوديو حقيقي الصف ده بيكون صور اللوحات المؤطرة، وتحتها المقاس والخط والسنة.">Placeholders in this template.</p>
+      </div>
+      <div class="work">
+        <article class="frame"><span class="glyph" aria-hidden="true">و</span><div><b data-en="Panel, 90 × 60 cm" data-ar="لوحة ٩٠ × ٦٠ سم">Panel, 90 × 60 cm</b><br><small data-en="Thuluth · ink on paper · 2025" data-ar="ثلث · حبر على ورق · ٢٠٢٥">Thuluth · ink on paper · 2025</small></div></article>
+        <article class="frame"><span class="glyph" aria-hidden="true">ن</span><div><b data-en="Wedding contract" data-ar="عقد جواز">Wedding contract</b><br><small data-en="Diwani · gold on cream · 2025" data-ar="ديواني · ذهبي على كريمي · ٢٠٢٥">Diwani · gold on cream · 2025</small></div></article>
+        <article class="frame"><span class="glyph" aria-hidden="true">ق</span><div><b data-en="Shop sign, 3 m" data-ar="لافتة محل ٣ متر">Shop sign, 3 m</b><br><small data-en="Ruqaa · painted on wood · 2024" data-ar="رقعة · مرسوم على خشب · ٢٠٢٤">Ruqaa · painted on wood · 2024</small></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="workshops">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Workshops" data-ar="الورش">Workshops</h2>
+        <p data-en="Six people maximum, pens and paper included, and you leave with a finished line of your own." data-ar="ستة أفراد كحد أقصى، الأقلام والورق مشمولين، وتخرج بسطر كامل من إيدك.">Six people maximum, pens and paper included.</p>
+      </div>
+      <div class="workshops">
+        <article class="ws">
+          <p class="when" data-en="First Saturday · 10:00" data-ar="أول سبت · ١٠:٠٠">First Saturday · 10:00</p>
+          <h3 data-en="Ruqaa for beginners" data-ar="الرقعة للمبتدئين">Ruqaa for beginners</h3>
+          <p data-en="Three hours. The pen angle, the letters, and one short line to take home." data-ar="ثلاث ساعات. زاوية القلم والحروف وسطر قصير تاخده معاك.">Three hours. The pen angle, the letters, and one short line to take home.</p>
+          <div class="meta"><span data-en="3 hours" data-ar="٣ ساعات">3 hours</span><b data-en="600 EGP" data-ar="٦٠٠ ج">600 EGP</b></div>
+        </article>
+        <article class="ws">
+          <p class="when" data-en="Second Sunday · 17:00" data-ar="تاني حد · ١٧:٠٠">Second Sunday · 17:00</p>
+          <h3 data-en="Thuluth, second level" data-ar="الثلث، المستوى التاني">Thuluth, second level</h3>
+          <p data-en="Four sessions over a month, for people who already hold the pen properly." data-ar="أربع حصص في شهر، للناس اللي ماسكة القلم صح بالفعل.">Four sessions over a month, for people who already hold the pen.</p>
+          <div class="meta"><span data-en="4 sessions" data-ar="٤ حصص">4 sessions</span><b data-en="1,900 EGP" data-ar="١٩٠٠ ج">1,900 EGP</b></div>
+        </article>
+        <article class="ws">
+          <p class="when" data-en="On request · evenings" data-ar="بالطلب · بالليل">On request · evenings</p>
+          <h3 data-en="Private session" data-ar="حصة خاصة">Private session</h3>
+          <p data-en="Two hours, one to one, at the studio or at your office. Bring your own project." data-ar="ساعتين، واحد لواحد، في الاستوديو أو في مكتبك. هات مشروعك.">Two hours, one to one, at the studio or at your office.</p>
+          <div class="meta"><span data-en="2 hours" data-ar="ساعتين">2 hours</span><b data-en="1,200 EGP" data-ar="١٢٠٠ ج">1,200 EGP</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 12px" data-en="Commission a piece" data-ar="اطلب لوحة">Commission a piece</h2>
+          <p class="quote" data-en="&ldquo;Tell me the words, where it will hang and how big it is. Then I tell you the script that suits it, the price and the date.&rdquo;" data-ar="&ldquo;قولّي الكلام، وهيتعلق فين، ومقاسه كام. وأنا أقولك الخط المناسب والسعر والميعاد.&rdquo;">&ldquo;Tell me the words, where it will hang and how big it is.&rdquo;</p>
+          <p class="quote-ar" aria-hidden="true">الكلام، المكان، والمقاس.</p>
+          <p data-en="Commissions start at 2,500 EGP for a small framed piece and 6,000 for a wall panel. A deposit of half is paid before the first draft, and the draft comes as a photo before any ink goes on paper." data-ar="الطلبات بتبدأ من ٢٥٠٠ ج للوحة صغيرة مؤطرة و٦٠٠٠ للوحة حيطة. نصف المبلغ مقدم قبل أول تصميم، والتصميم بيوصلك صورة قبل أي حبر على الورق.">Commissions start at 2,500 EGP for a small framed piece.</p>
+          <p>
+            <a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn ghost" href="tel:+201000000000">0100 000 0000</a>
+          </p>
+        </div>
+        <div class="frame" style="min-height:0">
+          <b data-en="The studio" data-ar="الاستوديو">The studio</b>
+          <small data-en="9 Sidi El-Metwalli St, Attarin, Alexandria. Visits by appointment, Tuesday to Thursday, 12:00 to 18:00." data-ar="٩ شارع سيدي المتولي، العطارين، الإسكندرية. الزيارة بموعد، الثلاثاء للخميس، ١٢:٠٠ لـ ١٨:٠٠.">9 Sidi El-Metwalli St, Attarin, Alexandria. Visits by appointment.</small>
+          <small data-en="We ship framed pieces inside Egypt and to the Gulf. Paper pieces travel rolled in a tube." data-ar="بنشحن اللوحات المؤطرة داخل مصر وللخليج. أعمال الورق بتسافر ملفوفة في أنبوبة.">We ship framed pieces inside Egypt and to the Gulf.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-en="HURUF — sample website template. Every piece, price, name and date here is placeholder content, not a real studio." data-ar="حروف — قالب موقع تجريبي. كل عمل وسعر واسم وتاريخ هنا محتوى تجريبي، وليس استوديو حقيقي.">HURUF — sample website template. Every piece, price and date is placeholder content.</p>
+    <p><a href="#top" data-en="Back to top" data-ar="لأعلى الصفحة">Back to top</a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
