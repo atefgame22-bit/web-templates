@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="GLOSS &amp; GRIT — car detailing studio website template. Three packages, paint correction, ceramic protection, add-ons and booking. Responsive, English and Arabic.">
+<title>GLOSS &amp; GRIT — Car Detailing Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23141210'/%3E%3Cpath d='M12 38h40l-4-10H16z' fill='%23e4572e'/%3E%3Ccircle cx='22' cy='44' r='4' fill='%23f6f4ef'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%23f6f4ef'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f4ef; --ink:#141210; --ink2:#2a2622; --mute:#6d655c; --line:#ded8cd; --orange:#e4572e; --card:#fffdf9;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:.98;text-transform:uppercase;letter-spacing:-.03em;font-weight:900}
+p{margin:0}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--orange)}
+
+header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:rgba(246,244,239,.95);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:26px;padding:15px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-size:17px;letter-spacing:-.02em;text-transform:uppercase;font-weight:900}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--ink2)}
+nav a:hover{color:var(--orange)}
+.lang{border:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:12px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--orange);color:var(--orange)}
+.cta-sm{background:var(--ink);color:var(--paper);text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;padding:12px 20px;white-space:nowrap}
+.cta-sm:hover{background:var(--orange)}
+.burger{display:none;margin-inline-start:auto;background:transparent;border:1px solid var(--line);padding:7px 10px;cursor:pointer;font-size:15px}
+
+.hero{padding:64px 0 0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .8fr;gap:52px;align-items:start}
+h1{font-size:clamp(40px,6.6vw,86px)}
+h1 span{color:var(--orange)}
+.lede{color:var(--mute);font-size:18px;max-width:50ch;margin-top:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;padding:16px 26px}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--orange)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{border-color:var(--orange);color:var(--orange)}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin:40px 0 44px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.trust b{color:var(--ink);font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none}
+
+.book{background:var(--card);border:1px solid var(--line);padding:26px;position:sticky;top:86px}
+.book h3{font-size:14px;letter-spacing:.1em;color:var(--mute);font-weight:700}
+.tier{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.tier:last-of-type{border-bottom:0}
+.tier b{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.tier small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.tier em{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
+.book .btn{display:block;text-align:center;margin-top:18px}
+.book .fine{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:12px;letter-spacing:.04em}
+
+section{padding:74px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.8vw,46px)}
+.sec-head p{color:var(--mute);max-width:44ch;font-size:16px}
+
+.included{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;border-top:1px solid var(--ink)}
+.inc{display:flex;gap:16px;padding:19px 0;border-bottom:1px solid var(--line)}
+.inc .tick{font-family:var(--mono);color:var(--orange);font-weight:700}
+.inc b{font-weight:750;display:block;font-size:16px}
+.inc span{color:var(--mute);font-size:14.5px}
+
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pack{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.pack.mid{border-color:var(--ink);box-shadow:8px 8px 0 rgba(20,18,16,.08)}
+.pack .tagline{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.pack h3{font-size:24px;margin-bottom:10px}
+.pack .price{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 4px}
+.pack .dur{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.pack ul{list-style:none;margin:20px 0 26px;padding:0;color:var(--ink2);font-size:15px}
+.pack li{padding:8px 0;border-top:1px solid var(--line)}
+.pack .btn{margin-top:auto;text-align:center}
+
+.timeline{border-inline-start:2px solid var(--ink);margin-inline-start:9px;padding-inline-start:34px;display:grid;gap:30px}
+.stage{position:relative}
+.stage:before{content:"";position:absolute;inset-inline-start:-42px;top:7px;width:12px;height:12px;background:var(--paper);border:3px solid var(--orange);border-radius:50%}
+.stage b{display:block;font-size:18px;text-transform:uppercase;letter-spacing:-.01em;font-weight:850}
+.stage .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
+.stage p{color:var(--mute);font-size:15.5px;max-width:66ch}
+
+.addons{width:100%;border-collapse:collapse;font-size:15.5px}
+.addons th,.addons td{padding:14px 0;border-bottom:1px solid var(--line);text-align:start}
+.addons th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink);font-weight:600}
+.addons td:last-child,.addons th:last-child{text-align:end;font-weight:800;font-variant-numeric:tabular-nums}
+.addons td span{color:var(--mute);font-size:13.5px;display:block}
+
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:18px;text-transform:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);color:var(--orange);font-weight:700}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:72ch;font-size:15.5px}
+
+.band{background:var(--ink);color:var(--paper);padding:56px 0}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap}
+.band h2{color:var(--paper);font-size:clamp(24px,3.2vw,38px);max-width:22ch}
+.band p{color:#b6ada2;margin-top:12px;max-width:44ch;font-size:16px}
+.band .btn{background:var(--orange);color:#fff}
+.band .btn:hover{background:#f26a42}
+
+footer{padding:40px 0 90px;color:var(--mute);font-size:14px}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer b{color:var(--ink);text-transform:uppercase;letter-spacing:-.01em}
+footer a{text-decoration:none}
+footer a:hover{color:var(--orange)}
+.sample{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;margin-top:26px;max-width:82ch;color:#8d8478;line-height:1.7}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .book{position:static}
+  .packages{grid-template-columns:1fr}
+  .included{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:760px){
+  nav{position:fixed;inset:60px 0 auto;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:6px 5vw 16px;display:none}
+  nav.open{display:flex}
+  nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+  nav .cta-sm{margin-top:12px;text-align:center}
+  .burger{display:block}
+  section{padding:52px 0}
+  .trust{gap:16px}
+  h1{font-size:clamp(34px,9vw,52px)}
+  .band .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#141210"/><path d="M12 38h40l-4-10H16z" fill="#e4572e"/><circle cx="22" cy="44" r="4" fill="#f6f4ef"/><circle cx="42" cy="44" r="4" fill="#f6f4ef"/></svg>
+      <span><b>Gloss &amp; Grit</b><small data-en="detailing studio" data-ar="استوديو تلميع السيارات">detailing studio</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#included" data-en="What's included" data-ar="ما يشمله العمل">What's included</a>
+      <a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a>
+      <a href="#process" data-en="Process" data-ar="الخطوات">Process</a>
+      <a href="#addons" data-en="Add-ons" data-ar="إضافات">Add-ons</a>
+      <button class="lang" id="langBtn" aria-label="التبديل إلى العربية">ع</button>
+      <a class="cta-sm" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book a slot" data-ar="احجز موعدًا">Book a slot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-en="Paint correction · ceramic · interiors" data-ar="تصحيح الطلاء · سيراميك · داخلية">Paint correction · ceramic · interiors</p>
+      <h1 data-en="We don't wash cars. <span>We correct paint.</span>" data-ar="نحن لا نغسل السيارات. <span>نصحّح الطلاء.</span>">We don't wash cars. <span>We correct paint.</span></h1>
+      <p class="lede" data-en="One car at a time, in a closed bay, under proper light. Swirl marks measured before and after, a written condition report, and a finish that still looks right six months later." data-ar="سيارة واحدة في كل وقت، داخل باي مغلق، وإضاءة مناسبة. نقيس الخدوش قبل وبعد، ونكتب تقرير حالة، وتلميع يبقى صحيحًا بعد ستة أشهر.">One car at a time, in a closed bay, under proper light. Swirl marks measured before and after, a written condition report, and a finish that still looks right six months later.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Send photos on WhatsApp" data-ar="أرسل صورًا على واتساب">Send photos on WhatsApp</a>
+        <a class="btn btn-line" href="#packages" data-en="Compare packages" data-ar="قارن الباقات">Compare packages</a>
+      </div>
+      <div class="trust">
+        <span><b>1 car</b> <span data-en="per bay, per day" data-ar="في الباي يوميًا">per bay, per day</span></span>
+        <span><b>2 bays</b> <span data-en="booked ahead" data-ar="بالحجز المسبق">booked ahead</span></span>
+        <span><b>12 months</b> <span data-en="on ceramic coating" data-ar="على طلاء السيراميك">on ceramic coating</span></span>
+      </div>
+    </div>
+    <aside class="book">
+      <h3 data-en="Today's board" data-ar="لوحة اليوم">Today's board</h3>
+      <div class="tier">
+        <div><b data-en="Express" data-ar="إكسبريس">Express</b><small data-en="2 hours" data-ar="ساعتان">2 hours</small></div>
+        <em>1,200</em>
+      </div>
+      <div class="tier">
+        <div><b data-en="Full detail" data-ar="تفصيل كامل">Full detail</b><small data-en="1 day" data-ar="يوم واحد">1 day</small></div>
+        <em>3,800</em>
+      </div>
+      <div class="tier">
+        <div><b data-en="Correction + ceramic" data-ar="تصحيح + سيراميك">Correction + ceramic</b><small data-en="2–3 days" data-ar="٢–٣ أيام">2–3 days</small></div>
+        <em>7,500</em>
+      </div>
+      <a class="btn btn-dark" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Check availability" data-ar="اسأل عن المتاح">Check availability</a>
+      <p class="fine" data-en="EGP, sample prices. Final quote after inspection." data-ar="جنيه مصري، أسعار تجريبية. السعر النهائي بعد الفحص.">EGP, sample prices. Final quote after inspection.</p>
+    </aside>
+  </div>
+</div>
+
+<section id="included">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="What's included" data-ar="ما يشمله العمل">What's included</p>
+        <h2 data-en="Eight steps, every full detail" data-ar="ثماني خطوات في كل تفصيل كامل">Eight steps, every full detail</h2>
+      </div>
+      <p data-en="Not a menu of extras. These are the steps a full detail always contains, done in this order, because skipping one shows up in the finish." data-ar="ليست قائمة إضافات. هذه خطوات التفصيل الكامل دائمًا، بهذا الترتيب، لأن تخطي واحدة يظهر في النتيجة.">Not a menu of extras. These are the steps a full detail always contains, done in this order, because skipping one shows up in the finish.</p>
+    </div>
+    <div class="included">
+      <div class="inc"><span class="tick">01</span><div><b data-en="Condition report" data-ar="تقرير الحالة">Condition report</b><span data-en="Paint depth readings and photos before anything touches the car." data-ar="قياسات سماكة الطلاء وصور قبل أي لمس للسيارة.">Paint depth readings and photos before anything touches the car.</span></div></div>
+      <div class="inc"><span class="tick">02</span><div><b data-en="Wheels off, arches cleaned" data-ar="فك العجلات وتنظيف الرفارف">Wheels off, arches cleaned</b><span data-en="The dirt you only find with the wheel off, and the brake dust that eats lacquer." data-ar="الوسخ الذي لا يظهر إلا بعد فك العجلة، وغبار الفرامل الذي يأكل الورنيش.">The dirt you only find with the wheel off, and the brake dust that eats lacquer.</span></div></div>
+      <div class="inc"><span class="tick">03</span><div><b data-en="Snow foam and two-bucket wash" data-ar="رغوة وغسل بدلوين">Snow foam and two-bucket wash</b><span data-en="No sponges, no swirls added during the wash itself." data-ar="بدون إسفنج، ولا خدوش تُضاف أثناء الغسل.">No sponges, no swirls added during the wash itself.</span></div></div>
+      <div class="inc"><span class="tick">04</span><div><b data-en="Decontamination" data-ar="إزالة الملوثات">Decontamination</b><span data-en="Iron remover, tar, then a clay bar so the paint is smooth to the hand." data-ar="مزيل حديد وقطران ثم طين، ليصبح الطلاء ناعمًا للمس.">Iron remover, tar, then a clay bar so the paint is smooth to the hand.</span></div></div>
+      <div class="inc"><span class="tick">05</span><div><b data-en="Machine polish" data-ar="تلميع آلي">Machine polish</b><span data-en="One or two stages depending on how bad the paint is, not on what you paid." data-ar="مرحلة أو مرحلتان حسب حالة الطلاء، لا حسب ما دفعت.">One or two stages depending on how bad the paint is, not on what you paid.</span></div></div>
+      <div class="inc"><span class="tick">06</span><div><b data-en="Protection" data-ar="الحماية">Protection</b><span data-en="Wax, sealant or ceramic, with the real durability of each written on your invoice." data-ar="شمع أو سيلانت أو سيراميك، مع كتابة العمر الحقيقي لكل منها في الفاتورة.">Wax, sealant or ceramic, with the real durability of each written on your invoice.</span></div></div>
+      <div class="inc"><span class="tick">07</span><div><b data-en="Interior deep clean" data-ar="تنظيف داخلي عميق">Interior deep clean</b><span data-en="Extraction on fabric, pH-safe cleaners on leather, vents and rails brushed out." data-ar="سحب على القماش، منظفات آمنة على الجلد، وتنظيف الفتحات والمجاري بالفرشاة.">Extraction on fabric, pH-safe cleaners on leather, vents and rails brushed out.</span></div></div>
+      <div class="inc"><span class="tick">08</span><div><b data-en="Handover in daylight" data-ar="التسليم في ضوء النهار">Handover in daylight</b><span data-en="We walk the car with you outside, in daylight, not under flattering workshop lights." data-ar="نمر على السيارة معك خارجًا في ضوء النهار، لا تحت إضاءة الورشة.">We walk the car with you outside, in daylight, not under flattering workshop lights.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:#fffdf9;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Packages" data-ar="الباقات">Packages</p>
+        <h2 data-en="Three ways in" data-ar="ثلاث طرق للبدء">Three ways in</h2>
+      </div>
+      <p data-en="Prices are for a normal-sized car in average condition. Bigger cars, badly swirled paint or heavy pet hair are quoted after inspection, in writing, before we start." data-ar="الأسعار لسيارة عادية في حالة متوسطة. السيارات الأكبر أو الطلاء المتضرر أو الشعر الكثير تُسعّر بعد الفحص وكتابةً قبل البدء.">Prices are for a normal-sized car in average condition. Bigger cars, badly swirled paint or heavy pet hair are quoted after inspection, in writing, before we start.</p>
+    </div>
+    <div class="packages">
+      <div class="pack">
+        <span class="tagline" data-en="Same day" data-ar="في نفس اليوم">Same day</span>
+        <h3 data-en="Express" data-ar="إكسبريس">Express</h3>
+        <p class="price">1,200</p>
+        <span class="dur" data-en="2 hours · EGP" data-ar="ساعتان · جنيه">2 hours · EGP</span>
+        <ul>
+          <li data-en="Exterior wash and dry" data-ar="غسل وتجفيف خارجي">Exterior wash and dry</li>
+          <li data-en="Wheels and tyres dressed" data-ar="تلميع العجلات والإطارات">Wheels and tyres dressed</li>
+          <li data-en="Interior vacuum and wipe-down" data-ar="شفط ومسح الداخلية">Interior vacuum and wipe-down</li>
+          <li data-en="Glass inside and out" data-ar="زجاج من الداخل والخارج">Glass inside and out</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book express" data-ar="احجز إكسبريس">Book express</a>
+      </div>
+      <div class="pack mid">
+        <span class="tagline" data-en="Most booked" data-ar="الأكثر حجزًا">Most booked</span>
+        <h3 data-en="Full detail" data-ar="تفصيل كامل">Full detail</h3>
+        <p class="price">3,800</p>
+        <span class="dur" data-en="1 day · EGP" data-ar="يوم واحد · جنيه">1 day · EGP</span>
+        <ul>
+          <li data-en="Everything in Express" data-ar="كل ما في إكسبريس">Everything in Express</li>
+          <li data-en="Decontamination and clay" data-ar="إزالة الملوثات والطين">Decontamination and clay</li>
+          <li data-en="One-stage machine polish" data-ar="تلميع آلي مرحلة واحدة">One-stage machine polish</li>
+          <li data-en="Sealant, six months" data-ar="سيلانت، ستة أشهر">Sealant, six months</li>
+          <li data-en="Interior shampoo and extraction" data-ar="شامبو وسحب للداخلية">Interior shampoo and extraction</li>
+        </ul>
+        <a class="btn btn-dark" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book full detail" data-ar="احجز التفصيل الكامل">Book full detail</a>
+      </div>
+      <div class="pack">
+        <span class="tagline" data-en="Best finish" data-ar="أفضل نتيجة">Best finish</span>
+        <h3 data-en="Correction + ceramic" data-ar="تصحيح + سيراميك">Correction + ceramic</h3>
+        <p class="price">7,500</p>
+        <span class="dur" data-en="2–3 days · EGP" data-ar="٢–٣ أيام · جنيه">2–3 days · EGP</span>
+        <ul>
+          <li data-en="Two-stage paint correction" data-ar="تصحيح طلاء على مرحلتين">Two-stage paint correction</li>
+          <li data-en="Ceramic coating, 12 months" data-ar="طلاء سيراميك، ١٢ شهرًا">Ceramic coating, 12 months</li>
+          <li data-en="Wheels and glass coated too" data-ar="طلاء للعجلات والزجاج أيضًا">Wheels and glass coated too</li>
+          <li data-en="Aftercare kit and written wash guide" data-ar="طقم عناية ودليل غسل مكتوب">Aftercare kit and written wash guide</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book correction" data-ar="احجز التصحيح">Book correction</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Process" data-ar="الخطوات">Process</p>
+        <h2 data-en="What happens to your car, hour by hour" data-ar="ما يحدث لسيارتك، ساعة بساعة">What happens to your car, hour by hour</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="stage"><b data-en="Inspection and quote" data-ar="الفحص والتسعير">Inspection and quote</b><div class="when" data-en="Day 0 · 30 min" data-ar="اليوم ٠ · ٣٠ دقيقة">Day 0 · 30 min</div><p data-en="We measure paint thickness, photograph every panel, and send you the quote in writing. If the paint is thinner than we thought, you hear it now, not after polishing." data-ar="نقيس سماكة الطلاء ونصوّر كل جزء ونرسل العرض مكتوبًا. إن كان الطلاء أرق مما توقعنا تعرف الآن، لا بعد التلميع.">We measure paint thickness, photograph every panel, and send you the quote in writing. If the paint is thinner than we thought, you hear it now, not after polishing.</p></div>
+      <div class="stage"><b data-en="Wash and decontaminate" data-ar="غسل وإزالة ملوثات">Wash and decontaminate</b><div class="when" data-en="Day 1 · 2–3 h" data-ar="اليوم ١ · ٢–٣ ساعات">Day 1 · 2–3 h</div><p data-en="The slow part everyone skips. If this is rushed, the polish carries the grit around the paint and makes more swirls than it removes." data-ar="الجزء البطيء الذي يتخطاه الجميع. إن استُعجل، يحمل التلميع الحصى على الطلاء ويصنع خدوشًا أكثر مما يزيل.">The slow part everyone skips. If this is rushed, the polish carries the grit around the paint and makes more swirls than it removes.</p></div>
+      <div class="stage"><b data-en="Machine polish" data-ar="التلميع الآلي">Machine polish</b><div class="when" data-en="Day 1–2 · 4–8 h" data-ar="اليوم ١–٢ · ٤–٨ ساعات">Day 1–2 · 4–8 h</div><p data-en="Test panel first, then the car. We show you the test panel under a swirl light so you can see the difference before we commit to the whole body." data-ar="لوحة اختبار أولًا ثم السيارة. نعرض عليك لوحة الاختبار تحت ضوء الخدوش لترى الفرق قبل تنفيذ العمل على كامل الهيكل.">Test panel first, then the car. We show you the test panel under a swirl light so you can see the difference before we commit to the whole body.</p></div>
+      <div class="stage"><b data-en="Protection and cure" data-ar="الحماية والتجفيف">Protection and cure</b><div class="when" data-en="Day 2 · overnight" data-ar="اليوم ٢ · ليلة كاملة">Day 2 · overnight</div><p data-en="Ceramic needs a dust-free night to cure. The car stays inside; you get it back the next morning, not the same evening." data-ar="السيراميك يحتاج ليلة بلا غبار ليجف. تبقى السيارة بالداخل وتستلمها صباح الغد، لا في نفس المساء.">Ceramic needs a dust-free night to cure. The car stays inside; you get it back the next morning, not the same evening.</p></div>
+      <div class="stage"><b data-en="Handover and aftercare" data-ar="التسليم والعناية">Handover and aftercare</b><div class="when" data-en="Day 3 · 30 min" data-ar="اليوم ٣ · ٣٠ دقيقة">Day 3 · 30 min</div><p data-en="Walk-around in daylight, photos sent to your chat, and a one-page wash guide so the next car wash does not undo the work." data-ar="مرور على السيارة في ضوء النهار، وإرسال الصور إلى محادثتك، ودليل غسل من صفحة واحدة حتى لا يفسد الغسل التالي العمل.">Walk-around in daylight, photos sent to your chat, and a one-page wash guide so the next car wash does not undo the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="addons" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Add-ons" data-ar="إضافات">Add-ons</p>
+        <h2 data-en="Extras, priced plainly" data-ar="إضافات بأسعار واضحة">Extras, priced plainly</h2>
+      </div>
+      <p data-en="Added to any package. We will tell you when one of these is not worth your money on your particular car." data-ar="تُضاف إلى أي باقة. وسنخبرك إن لم تكن إحداها تستحق مصروفها على سيارتك.">Added to any package. We will tell you when one of these is not worth your money on your particular car.</p>
+    </div>
+    <table class="addons">
+      <thead><tr><th data-en="Add-on" data-ar="الإضافة">Add-on</th><th data-en="Time" data-ar="الوقت">Time</th><th data-en="Price" data-ar="السعر">Price</th></tr></thead>
+      <tbody>
+        <tr><td><b data-en="Engine bay clean" data-ar="تنظيف حجرة المحرك">Engine bay clean</b><span data-en="Careful around electronics, dressed afterwards" data-ar="بعناية حول الإلكترونيات، وتلميع بعدها">Careful around electronics, dressed afterwards</span></td><td>45 min</td><td>450</td></tr>
+        <tr><td><b data-en="Headlight restoration" data-ar="تجديد الأنوار">Headlight restoration</b><span data-en="Yellowed lenses wet-sanded and re-coated" data-ar="صنفرة ورنيش جديد للعدسات الاصفرّت">Yellowed lenses wet-sanded and re-coated</span></td><td>1.5 h</td><td>700</td></tr>
+        <tr><td><b data-en="Pet hair removal" data-ar="إزالة شعر الحيوانات">Pet hair removal</b><span data-en="The one job that takes longer than anyone expects" data-ar="العمل الذي يستغرق وقتًا أطول مما يتوقع الجميع">The one job that takes longer than anyone expects</span></td><td>2 h</td><td>600</td></tr>
+        <tr><td><b data-en="Odour treatment" data-ar="معالجة الروائح">Odour treatment</b><span data-en="Ozone cycle, not a scent sprayed over the problem" data-ar="دورة أوزون، لا عطر يُرش فوق المشكلة">Ozone cycle, not a scent sprayed over the problem</span></td><td>3 h</td><td>500</td></tr>
+        <tr><td><b data-en="Glass coating" data-ar="طلاء الزجاج">Glass coating</b><span data-en="Rain beads off above 60 km/h" data-ar="المطر ينزلق فوق ٦٠ كم/س">Rain beads off above 60 km/h</span></td><td>1 h</td><td>650</td></tr>
+      </tbody>
+    </table>
+    <p class="sample" data-en="Sample prices in EGP, set your own before publishing." data-ar="أسعار تجريبية بالجنيه المصري، ضع أسعارك قبل النشر.">Sample prices in EGP, set your own before publishing.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-en="Questions" data-ar="أسئلة">Questions</p>
+        <h2 data-en="Before you book" data-ar="قبل الحجز">Before you book</h2>
+      </div>
+    </div>
+    <details>
+      <summary data-en="How long will you keep my car?" data-ar="كم ستبقون سيارتي؟">How long will you keep my car?</summary>
+      <p data-en="Express is two hours, a full detail is a working day, correction plus ceramic is two to three days because the coating cures overnight. The booking message states the handover time before you leave the car." data-ar="إكسبريس ساعتان، التفصيل الكامل يوم عمل، التصحيح مع السيراميك يومان إلى ثلاثة لأن الطلاء يجف ليلًا. تُذكر مواعيد التسليم في رسالة الحجز قبل أن تترك السيارة.">Express is two hours, a full detail is a working day, correction plus ceramic is two to three days because the coating cures overnight. The booking message states the handover time before you leave the car.</p>
+    </details>
+    <details>
+      <summary data-en="Can you remove every scratch?" data-ar="هل تزيلون كل الخدوش؟">Can you remove every scratch?</summary>
+      <p data-en="No, and anyone who promises that is guessing. Swirls and light scratches come out. Deep scratches that catch a fingernail have gone through the clear coat, and polishing cannot bring paint back; those need a paint repair, which we will quote separately and honestly." data-ar="لا، ومن يعد بذلك يخمّن. الخدوش السطحية تزول. الخدوش العميقة التي تعلق بالظفر نفذت من الورنيش، والتلميع لا يعيد الطلاء؛ تحتاج إصلاح طلاء نسعّره بشكل منفصل وبصراحة.">No, and anyone who promises that is guessing. Swirls and light scratches come out. Deep scratches that catch a fingernail have gone through the clear coat, and polishing cannot bring paint back; those need a paint repair, which we will quote separately and honestly.</p>
+    </details>
+    <details>
+      <summary data-en="Is ceramic coating worth it?" data-ar="هل يستحق طلاء السيراميك؟">Is ceramic coating worth it?</summary>
+      <p data-en="It makes washing easier and protects against bird droppings and UV for about a year. It does not make paint scratch-proof, and it does not replace careful washing. On an older car with tired paint, a one-stage polish and a sealant often looks better for the money." data-ar="يجعل الغسل أسهل ويحمي من فضلات الطيور والأشعة نحو عام. لكنه لا يجعل الطلاء مقاومًا للخدوش ولا يعوّض الغسل السيئ. على سيارة قديمة بطلاء متعب، غالبًا التلميع بمرحلة مع سيلانت أفضل مقابل السعر.">It makes washing easier and protects against bird droppings and UV for about a year. It does not make paint scratch-proof, and it does not replace careful washing. On an older car with tired paint, a one-stage polish and a sealant often looks better for the money.</p>
+    </details>
+    <details>
+      <summary data-en="Do you need the car clean when I drop it off?" data-ar="هل يجب أن تكون السيارة نظيفة عند التسليم؟">Do you need the car clean when I drop it off?</summary>
+      <p data-en="No. Bring it as it is; the wash is part of the job. Just take out anything you want to keep, including the boot." data-ar="لا. أحضرها كما هي؛ الغسل جزء من العمل. فقط أخرج ما تريد الاحتفاظ به، بما في ذلك الصندوق.">No. Bring it as it is; the wash is part of the job. Just take out anything you want to keep, including the boot.</p>
+    </details>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Send three photos. Get an honest quote." data-ar="أرسل ثلاث صور. واحصل على عرض صادق.">Send three photos. Get an honest quote.</h2>
+      <p data-en="One of the paint in daylight, one of the interior, one of the wheels. We will tell you which package actually fits, and which one does not." data-ar="صورة للطلاء في ضوء النهار، وأخرى للداخلية، وثالثة للعجلات. سنخبرك أي باقة تناسبك فعلًا وأيها لا.">One of the paint in daylight, one of the interior, one of the wheels. We will tell you which package actually fits, and which one does not.</p>
+    </div>
+    <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Message the studio" data-ar="راسل الاستوديو">Message the studio</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>Gloss &amp; Grit</b><br>
+        <span data-en="Bay 2, 30 Sample Road, Alexandria" data-ar="باي ٢، ٣٠ شارع تجريبي، الإسكندرية">Bay 2, 30 Sample Road, Alexandria</span><br>
+        <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+      </div>
+      <div>
+        <a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a> · <a href="#addons" data-en="Add-ons" data-ar="إضافات">Add-ons</a> · <a href="#process" data-en="Process" data-ar="الخطوات">Process</a>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample template content. The studio, address, phone number, prices, package names and durability claims are placeholders, not a real business. Replace them, and only claim a coating life you can actually back up, before publishing." data-ar="محتوى قالب تجريبي. الاستوديو والعنوان والهاتف والأسعار وأسماء الباقات ومدد الحماية أمثلة وليست نشاطًا حقيقيًا. استبدلها، ولا تدّعِ مدة حماية لا تستطيع إثباتها، قبل النشر.">Sample template content. The studio, address, phone number, prices, package names and durability claims are placeholders, not a real business. Replace them, and only claim a coating life you can actually back up, before publishing.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
