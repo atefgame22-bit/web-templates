@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="SABRY & PARTNERS — law office website template. Practice areas, team, process and contact. Responsive, English and Arabic.">
+<title>SABRY &amp; PARTNERS — Law Office Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2312233a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' fill='%23e9e2d4' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#12233a; --navy-2:#1b3454; --paper:#fbfaf7; --ink:#1c2430; --mute:#5d6a78;
+  --line:#dfd9cd; --gold:#a98442; --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--navy);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.topbar{background:var(--navy);color:#cfd8e3;font-size:.78rem;letter-spacing:.04em}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.bar{display:flex;align-items:center;gap:22px;min-height:78px}
+.brand{text-decoration:none;font-family:var(--serif);font-size:1.28rem;letter-spacing:.04em;color:var(--navy)}
+.brand small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+nav#nav{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+nav#nav a{text-decoration:none;font-size:.86rem;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav#nav a:hover{border-color:var(--gold)}
+.tools{display:flex;gap:10px;align-items:center}
+.lang{background:transparent;border:1px solid var(--line);border-radius:2px;width:38px;height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+#burger{display:none;background:transparent;border:1px solid var(--line);border-radius:2px;width:38px;height:36px;cursor:pointer}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:82px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:#c8b58c;margin:0 0 20px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.1;margin:0 0 22px;letter-spacing:-.01em}
+.hero p{color:#c9d3df;max-width:46ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:2px;text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);color:#fff;background:var(--gold);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;border-color:#5b7392;color:#dbe3ec}
+.btn.ghost:hover{border-color:var(--gold);color:#fff}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:28px}
+.hero-card h2{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 14px;color:#fff}
+.hero-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:.88rem;color:#c9d3df}
+.hero-card dt{color:#9fb0c4;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;align-self:center}
+.hero-card dd{margin:0}
+section{padding:70px 0}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:36px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);margin:0;color:var(--navy)}
+.sec-head p{margin:0;color:var(--mute);font-size:.9rem;max-width:44ch}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.area{background:#fff;padding:28px 24px}
+.area h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 8px;color:var(--navy)}
+.area p{margin:0;color:var(--mute);font-size:.92rem}
+.area span{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.person{border:1px solid var(--line);background:#fff}
+.person .ph{aspect-ratio:1/1;background:linear-gradient(160deg,#e7e1d4,#c3b9a6 55%,#8d8271);display:flex;align-items:flex-end;padding:12px;color:#3a352d;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.person .body{padding:18px 18px 22px}
+.person h3{font-family:var(--serif);font-weight:400;font-size:1.08rem;margin:0 0 4px;color:var(--navy)}
+.person p{margin:0;color:var(--mute);font-size:.88rem}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{border-top:2px solid var(--navy);padding-top:16px}
+.step b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold);margin-bottom:6px}
+.step h3{margin:0 0 6px;font-size:1rem;color:var(--navy)}
+.step p{margin:0;color:var(--mute);font-size:.9rem}
+.quote{background:#f1ede3;border-left:4px solid var(--gold);padding:34px 38px;font-family:var(--serif);font-size:1.25rem;line-height:1.5;color:var(--navy)}
+.quote footer{font-family:var(--sans);font-size:.8rem;color:var(--mute);margin-top:14px;letter-spacing:.06em;text-transform:uppercase}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;background:var(--navy);color:#dbe3ec;padding:60px 0}
+.contact h2{color:#fff}
+.contact p{color:#b8c6d6}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:.94rem}
+.contact dt{color:#9fb0c4;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;align-self:center}
+.contact dd{margin:0;color:#fff}
+.contact a{text-decoration:none;border-bottom:1px solid #3c5675}
+footer.site{background:#0d1a2b;color:#8fa1b6;font-size:.82rem;padding:30px 0 40px}
+footer.site .note{max-width:78ch}
+footer.site .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:900px){
+  .hero .wrap,.contact{grid-template-columns:1fr;gap:32px}
+  .areas,.team{grid-template-columns:1fr 1fr}
+  .process{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  nav#nav{position:absolute;inset:78px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:0 4vw;display:none}
+  nav#nav.open{display:flex}
+  nav#nav a{padding:14px 0;width:100%;border-bottom:1px solid var(--line)}
+  #burger{display:block}
+  .tools{margin-inline-start:auto}
+  .areas,.team,.process{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <span data-en="Sunday to Thursday, 9:00 – 17:00 · Alexandria" data-ar="الأحد للخميس، ٩ ص – ٥ م · الإسكندرية">Sunday to Thursday, 9:00 – 17:00 · Alexandria</span>
+  <span data-en="New enquiries: +20 100 000 0000" data-ar="للاستفسارات: ٠١٠٠ ٠٠٠ ٠٠٠٠">New enquiries: +20 100 000 0000</span>
+</div></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">SABRY &amp; PARTNERS<small data-en="Law office" data-ar="مكتب محاماة">Law office</small></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#areas" data-en="Practice" data-ar="التخصصات">Practice</a>
+      <a href="#team" data-en="Team" data-ar="الفريق">Team</a>
+      <a href="#process" data-en="Process" data-ar="خطوات العمل">Process</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button id="burger" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-en="Commercial · Civil · Family" data-ar="تجاري · مدني · أحوال">Commercial · Civil · Family</p>
+        <h1 data-en="Careful advice, in plain language." data-ar="استشارة دقيقة، بكلام مفهوم.">Careful advice, in plain language.</h1>
+        <p data-en="A small office that handles contracts, company matters, property disputes and family cases. We tell you what your position actually is before we tell you what it costs." data-ar="مكتب صغير بيعمل في العقود وشركات والأملاك والأحوال الشخصية. بنقولك موقفك القانوني الحقيقي قبل ما نتكلم عن التكلفة.">A small office that handles contracts, company matters, property disputes and family cases. We tell you what your position actually is before we tell you what it costs.</p>
+        <a class="btn" href="#contact" data-en="Request a consultation" data-ar="اطلب استشارة">Request a consultation</a>
+        <a class="btn ghost" href="#areas" data-en="Practice areas" data-ar="التخصصات">Practice areas</a>
+      </div>
+      <aside class="hero-card">
+        <h2 data-en="Office at a glance" data-ar="المكتب في سطور">Office at a glance</h2>
+        <dl>
+          <dt data-en="Founded" data-ar="التأسيس">Founded</dt><dd>2009</dd>
+          <dt data-en="Lawyers" data-ar="محامين">Lawyers</dt><dd data-en="3 + 2 paralegals" data-ar="٣ محامين + ٢ مساعدين">3 + 2 paralegals</dd>
+          <dt data-en="Languages" data-ar="اللغات">Languages</dt><dd data-en="Arabic, English" data-ar="عربي، إنجليزي">Arabic, English</dd>
+          <dt data-en="Courts" data-ar="المحاكم">Courts</dt><dd data-en="Alexandria, Cairo" data-ar="الإسكندرية، القاهرة">Alexandria, Cairo</dd>
+          <dt data-en="First meeting" data-ar="أول مقابلة">First meeting</dt><dd data-en="30 minutes, no charge" data-ar="٣٠ دقيقة مجاناً">30 minutes, no charge</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Practice areas" data-ar="التخصصات">Practice areas</h2>
+        <p data-en="Sample copy. Each card is one area with a short, honest description of what the work involves." data-ar="نصوص تجريبية. كل كارت تخصص واحد بوصف قصير وواضح لطبيعة الشغل.">Sample copy. Each card is one area with a short, honest description of what the work involves.</p>
+      </div>
+      <div class="areas">
+        <div class="area"><span>01</span><h3 data-en="Commercial contracts" data-ar="العقود التجارية">Commercial contracts</h3><p data-en="Drafting, reviewing and negotiating supply, distribution and service agreements, plus the letters that usually come before them." data-ar="صياغة ومراجعة وتفاوض عقود التوريد والتوزيع والخدمات، والخطابات اللي بتسبقها عادة.">Drafting, reviewing and negotiating supply, distribution and service agreements, plus the letters that usually come before them.</p></div>
+        <div class="area"><span>02</span><h3 data-en="Companies" data-ar="الشركات">Companies</h3><p data-en="Formation, shareholder agreements, board resolutions and the quiet work of keeping a company's paperwork in order." data-ar="التأسيس واتفاقيات الشركاء وقرارات مجلس الإدارة والشغل الهادي بتاع ترتيب أوراق الشركة.">Formation, shareholder agreements, board resolutions and the quiet work of keeping a company's paperwork in order.</p></div>
+        <div class="area"><span>03</span><h3 data-en="Property" data-ar="العقارات">Property</h3><p data-en="Sale and lease contracts, registration, and disputes between owners, tenants and contractors." data-ar="عقود البيع والإيجار والشهر العقاري، والنزاعات بين الملاك والمستأجرين والمقاولين.">Sale and lease contracts, registration, and disputes between owners, tenants and contractors.</p></div>
+        <div class="area"><span>04</span><h3 data-en="Employment" data-ar="العمل">Employment</h3><p data-en="Contracts, termination, end-of-service settlements and internal policies that hold up if they are ever tested." data-ar="العقود والإنهاء ومخالصات نهاية الخدمة واللوائح الداخلية اللي تصمد لو اتحدّت.">Contracts, termination, end-of-service settlements and internal policies that hold up if they are ever tested.</p></div>
+        <div class="area"><span>05</span><h3 data-en="Family" data-ar="الأحوال الشخصية">Family</h3><p data-en="Divorce, custody, maintenance and inheritance, handled quietly and with the paperwork in order from the first day." data-ar="طلاق وحضانة ونفقة وميراث، بهدوء وبأوراق مرتبة من أول يوم.">Divorce, custody, maintenance and inheritance, handled quietly and with the paperwork in order from the first day.</p></div>
+        <div class="area"><span>06</span><h3 data-en="Disputes" data-ar="المنازعات">Disputes</h3><p data-en="Pre-court negotiation, arbitration and litigation, with a straight estimate of time and cost before you commit." data-ar="تفاوض قبل القضاء وتحكيم وتقاضي، مع تقدير صريح للوقت والتكلفة قبل ما تبدأ.">Pre-court negotiation, arbitration and litigation, with a straight estimate of time and cost before you commit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="The team" data-ar="الفريق">The team</h2>
+        <p data-en="Placeholder portraits. Replace with real photos and short, factual bios." data-ar="صور بديلة. استبدلها بصور حقيقية ونبذ قصيرة وواقعية.">Placeholder portraits. Replace with real photos and short, factual bios.</p>
+      </div>
+      <div class="team">
+        <article class="person"><div class="ph" data-en="Placeholder" data-ar="بديل">Placeholder</div><div class="body"><h3 data-en="Nadia Sabry" data-ar="نادية صبري">Nadia Sabry</h3><p data-en="Founding partner. Commercial and company work, 16 years in practice." data-ar="الشريك المؤسس. أعمال تجارية وشركات، ١٦ سنة خبرة.">Founding partner. Commercial and company work, 16 years in practice.</p></div></article>
+        <article class="person"><div class="ph" data-en="Placeholder" data-ar="بديل">Placeholder</div><div class="body"><h3 data-en="Omar Fahmy" data-ar="عمر فهمي">Omar Fahmy</h3><p data-en="Property and construction disputes, registration and leases." data-ar="منازعات عقارية وإنشاءات وشهر عقاري وإيجارات.">Property and construction disputes, registration and leases.</p></div></article>
+        <article class="person"><div class="ph" data-en="Placeholder" data-ar="بديل">Placeholder</div><div class="body"><h3 data-en="Mariam Adel" data-ar="مريم عادل">Mariam Adel</h3><p data-en="Employment and family matters, with a focus on settlements." data-ar="قضايا العمل والأحوال، بتركيز على التسويات.">Employment and family matters, with a focus on settlements.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="How we work" data-ar="بنشتغل إزاي">How we work</h2>
+        <p data-en="Four steps, the same for every matter, so you always know where you are." data-ar="أربع خطوات، نفسها في كل موضوع، عشان تعرف دايمًا إنت فين.">Four steps, the same for every matter, so you always know where you are.</p>
+      </div>
+      <div class="process">
+        <div class="step"><b>01</b><h3 data-en="First meeting" data-ar="أول مقابلة">First meeting</h3><p data-en="Thirty minutes, no charge. You describe the situation, we tell you whether it is a legal problem at all." data-ar="٣٠ دقيقة مجاناً. تحكي الموقف، وإحنا نقولك هل هو مشكلة قانونية أصلًا.">Thirty minutes, no charge. You describe the situation, we tell you whether it is a legal problem at all.</p></div>
+        <div class="step"><b>02</b><h3 data-en="Written view" data-ar="رأي مكتوب">Written view</h3><p data-en="A short written note: your position, the realistic outcomes, the cost and the timeline." data-ar="مذكرة قصيرة: موقفك، والاحتمالات الواقعية، والتكلفة، والمدة.">A short written note: your position, the realistic outcomes, the cost and the timeline.</p></div>
+        <div class="step"><b>03</b><h3 data-en="The work" data-ar="التنفيذ">The work</h3><p data-en="Drafting, filing, negotiation or court, with an update every two weeks whether or not something happened." data-ar="صياغة أو تقديم أو تفاوض أو محكمة، مع تحديث كل أسبوعين سواء حصل جديد أو لأ.">Drafting, filing, negotiation or court, with an update every two weeks whether or not something happened.</p></div>
+        <div class="step"><b>04</b><h3 data-en="Closing file" data-ar="إقفال الملف">Closing file</h3><p data-en="Every document we produced, in one folder, plus what to do if the same problem comes back." data-ar="كل مستند عملناه في فولدر واحد، ومعاه إيه اللي تعمله لو نفس المشكلة رجعت.">Every document we produced, in one folder, plus what to do if the same problem comes back.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <blockquote class="quote">
+        <span data-en="“They told me not to file. That saved me a year and a lot of money, and they were right.”" data-ar="«قالولي متقدمش القضية. ده وفّر عليّ سنة وفلوس كتير، وكانوا صح.»">“They told me not to file. That saved me a year and a lot of money, and they were right.”</span>
+        <footer data-en="Sample testimonial — replace before publishing" data-ar="رأي تجريبي — استبدله قبل النشر">Sample testimonial — replace before publishing</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+      <div>
+        <h2 data-en="Request a consultation" data-ar="اطلب استشارة">Request a consultation</h2>
+        <p data-en="Send the documents you already have and two or three lines about what happened. We reply within one working day with a time for the first meeting." data-ar="ابعت المستندات اللي معاك وسطرين عن اللي حصل. بنرد في يوم عمل واحد بميعاد أول مقابلة.">Send the documents you already have and two or three lines about what happened. We reply within one working day with a time for the first meeting.</p>
+        <a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Message the office" data-ar="راسل المكتب">Message the office</a>
+      </div>
+      <dl>
+        <dt data-en="Phone" data-ar="تليفون">Phone</dt><dd><a href="tel:+201000000000">+20 100 000 0000</a></dd>
+        <dt data-en="Email" data-ar="إيميل">Email</dt><dd><a href="mailto:office@example.com">office@example.com</a></dd>
+        <dt data-en="Office" data-ar="المكتب">Office</dt><dd data-en="Raml Station, Alexandria" data-ar="محطة الرمل، الإسكندرية">Raml Station, Alexandria</dd>
+        <dt data-en="Hours" data-ar="المواعيد">Hours</dt><dd data-en="Sun to Thu, 9:00 – 17:00" data-ar="الأحد للخميس، ٩ ص – ٥ م">Sun to Thu, 9:00 – 17:00</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="note" data-en="Sample content notice: this template ships with invented names, bios, a sample testimonial, placeholder portraits and sample facts. It is not legal advice and it is not a real law office. Replace everything with real, verifiable content before publishing, and check what advertising rules apply to lawyers in your country." data-ar="تنبيه محتوى تجريبي: القالب ده بييجي بأسماء ونبذ ورأي عميل ومعلومات وصور بديلة كلها تجريبية. ده مش استشارة قانونية ومش مكتب حقيقي. استبدل كل ده بمحتوى حقيقي قابل للتحقق قبل النشر، وراجع قواعد الإعلان للمحامين في بلدك.">Sample content notice: this template ships with invented names, bios, a sample testimonial, placeholder portraits and sample facts. It is not legal advice and it is not a real law office. Replace everything with real, verifiable content before publishing, and check what advertising rules apply to lawyers in your country.</p>
+    <div class="row"><span>© 2026 Sabry &amp; Partners — template</span><span data-en="Plain HTML and CSS. No trackers." data-ar="HTML و CSS بس. بدون تتبع.">Plain HTML and CSS. No trackers.</span></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
