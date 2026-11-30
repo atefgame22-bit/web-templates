@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="GEAR UP — driving school website template. Lesson packages, what a test day looks like, instructors and booking. Responsive, English and Arabic.">
+<title>GEAR UP — Driving School Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230f2f27'/%3E%3Crect x='12' y='24' width='40' height='18' rx='4' fill='none' stroke='%23f5c518' stroke-width='3'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23f5c518'/%3E%3Ccircle cx='42' cy='46' r='4' fill='%23f5c518'/%3E%3C/svg%3E">
+<style>
+:root{
+  --forest:#0f2f27; --forest2:#164036; --cream:#f4f1e8; --ink:#132b25; --mute:#6a7a72; --yellow:#f5c518; --line:#d8d2c2;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.64}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.06;font-weight:850}
+p{margin:0}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--yellow);color:var(--forest);padding:12px 18px;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.plate{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;border:1.5px dashed var(--forest);border-radius:4px;padding:6px 10px;color:var(--forest);margin-bottom:20px}
+
+header{background:var(--forest);color:var(--cream)}
+.bar{display:flex;align-items:center;gap:24px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;font-size:19px;letter-spacing:.02em;color:var(--cream)}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#9db3a9;font-weight:500}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-size:15px;color:#c8d6cf}
+nav a:hover{color:var(--yellow)}
+.lang{border:1px solid #2c5347;background:transparent;color:var(--cream);font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:var(--r);cursor:pointer}
+.lang:hover{border-color:var(--yellow);color:var(--yellow)}
+.cta-sm{background:var(--yellow);color:var(--forest);text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 20px;border-radius:var(--r);white-space:nowrap}
+.cta-sm:hover{background:#ffd633}
+.burger{display:none;margin-inline-start:auto;background:transparent;border:1px solid #2c5347;color:var(--cream);border-radius:8px;padding:7px 11px;cursor:pointer}
+
+.hero{padding:62px 0 54px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:52px;align-items:start}
+h1{font-size:clamp(36px,5.4vw,66px);color:var(--forest)}
+h1 b{color:var(--forest);background:linear-gradient(180deg,transparent 62%,var(--yellow) 62%);padding:0 3px;font-weight:850}
+.lede{color:#4c5f57;font-size:18px;max-width:50ch;margin-top:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:15px 26px;border-radius:var(--r);font-size:15.5px}
+.btn-dark{background:var(--forest);color:var(--cream)}
+.btn-dark:hover{background:var(--forest2)}
+.btn-line{border:1.5px solid var(--forest);color:var(--forest)}
+.btn-line:hover{background:var(--yellow);border-color:var(--yellow)}
+.card{background:#fffdf6;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.rows{list-style:none;margin:16px 0 0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.rows li:last-child{border-bottom:0}
+.rows span{color:var(--mute)}
+.rows b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.card .fine{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:14px;letter-spacing:.05em}
+
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.4vw,40px);color:var(--forest)}
+.sec-head p{color:var(--mute);max-width:46ch}
+
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pack{background:#fffdf6;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.pack.best{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.pack.best h3,.pack.best .price{color:var(--cream)}
+.pack.best .muted{color:#a9bdb4}
+.pack h3{font-size:19px;color:var(--forest);margin-bottom:6px}
+.pack .price{font-size:32px;font-weight:850;color:var(--forest);letter-spacing:-.03em;margin:10px 0 2px}
+.pack .muted{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pack ul{list-style:none;margin:18px 0 24px;padding:0;font-size:15px}
+.pack li{padding:7px 0;border-top:1px solid rgba(19,43,37,.12)}
+.pack.best li{border-color:rgba(255,255,255,.16)}
+.pack .btn{margin-top:auto;text-align:center}
+.pack.best .btn{background:var(--yellow);color:var(--forest)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:#fffdf6;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .n{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;background:var(--yellow);color:var(--forest);padding:4px 9px;border-radius:99px;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:14.8px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fffdf6}
+.box.dark{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.box h3{font-size:19px;margin-bottom:12px}
+.box.dark h3{color:var(--cream)}
+.box ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15.5px}
+.box.dark ul{color:#b9cbc2}
+.box li{margin-bottom:7px}
+
+details{background:#fffdf6;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:18px;color:var(--forest)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);color:var(--forest)}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:10px;font-size:15.5px;max-width:72ch}
+
+.band{background:var(--yellow);color:var(--forest);border-radius:var(--r);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.band h2{color:var(--forest);font-size:clamp(23px,2.9vw,32px);max-width:26ch}
+.band p{margin-top:10px;max-width:44ch;font-size:16px;color:#3b4a2f}
+.band .btn{background:var(--forest);color:var(--yellow)}
+.band .btn:hover{background:#000}
+
+footer{background:var(--forest);color:#a9bdb4;padding:42px 0 78px;font-size:14px;margin-top:70px}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer b{color:var(--cream)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--yellow)}
+.sample{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;margin-top:24px;max-width:84ch;color:#87a096;line-height:1.8}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .packs{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  nav{position:fixed;inset:60px 0 auto;background:var(--forest);flex-direction:column;align-items:stretch;gap:0;padding:6px 5vw 16px;display:none;z-index:40}
+  nav.open{display:flex}
+  nav a{padding:13px 0;border-bottom:1px solid #2c5347;font-size:16px}
+  nav .cta-sm{margin-top:12px;text-align:center}
+  .burger{display:block}
+  .steps{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .band{padding:30px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="24" width="40" height="18" rx="4" fill="none" stroke="#f5c518" stroke-width="3"/><circle cx="22" cy="46" r="4" fill="#f5c518"/><circle cx="42" cy="46" r="4" fill="#f5c518"/></svg>
+      <span>GEAR UP<small data-en="driving school" data-ar="مدرسة تعليم قيادة">driving school</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a>
+      <a href="#test" data-en="Test day" data-ar="يوم الاختبار">Test day</a>
+      <a href="#cars" data-en="Cars &amp; instructors" data-ar="السيارات والمدربون">Cars &amp; instructors</a>
+      <a href="#faq" data-en="Questions" data-ar="أسئلة">Questions</a>
+      <button class="lang" id="langBtn" aria-label="التبديل إلى العربية">ع</button>
+      <a class="cta-sm" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book a first lesson" data-ar="احجز أول درس">Book a first lesson</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="plate" data-en="Licensed since 2016 · Alexandria" data-ar="مرخصة منذ ٢٠١٦ · الإسكندرية">Licensed since 2016 · Alexandria</span>
+      <h1 data-en="You will pass the test <b>when you are ready</b>, not when the package runs out." data-ar="ستنجح في الاختبار <b>عندما تكون جاهزًا</b>، لا عندما تنتهي الباقة.">You will pass the test <b>when you are ready</b>, not when the package runs out.</h1>
+      <p class="lede" data-en="Ten lessons is the average, not a promise. Some people need six, some need twenty, and we tell you which one you look like after the third lesson instead of selling you more hours." data-ar="عشر حصص هي المتوسط لا الوعد. بعضهم يحتاج ستًا وبعضهم عشرين، ونخبرك أي نوع أنت بعد الدرس الثالث بدلًا من بيع ساعات إضافية.">Ten lessons is the average, not a promise. Some people need six, some need twenty, and we tell you which one you look like after the third lesson instead of selling you more hours.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book an assessment lesson" data-ar="احجز درس تقييم">Book an assessment lesson</a>
+        <a class="btn btn-line" href="#packages" data-en="See packages" data-ar="شاهد الباقات">See packages</a>
+      </div>
+    </div>
+    <aside class="card">
+      <h3 data-en="Lesson prices" data-ar="أسعار الحصص">Lesson prices</h3>
+      <ul class="rows">
+        <li><span data-en="Single lesson, 60 min" data-ar="حصة واحدة، ٦٠ دقيقة">Single lesson, 60 min</span><b>250</b></li>
+        <li><span data-en="Assessment lesson" data-ar="درس تقييم">Assessment lesson</span><b>150</b></li>
+        <li><span data-en="Test-day car hire" data-ar="استئجار سيارة الاختبار">Test-day car hire</span><b>400</b></li>
+        <li><span data-en="Refresher, licensed driver" data-ar="تدريب لصاحب رخصة">Refresher, licensed driver</span><b>300</b></li>
+      </ul>
+      <p class="fine" data-en="EGP, sample prices. Fuel included in every lesson." data-ar="جنيه مصري، أسعار تجريبية. الوقود مشمول في كل حصة.">EGP, sample prices. Fuel included in every lesson.</p>
+    </aside>
+  </div>
+</div>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="plate" data-en="Packages" data-ar="الباقات">Packages</span>
+        <h2 data-en="Three packages, and what each one is for" data-ar="ثلاث باقات، وما تصلح له كل واحدة">Three packages, and what each one is for</h2>
+      </div>
+      <p data-en="The hours are real driving hours, not sitting in a car park. If you finish early, the unused lessons are refunded at the single-lesson price, in writing." data-ar="الساعات ساعات قيادة فعلية، لا جلوس في موقف. إن انتهيت مبكرًا تُرد الحصص غير المستخدمة بسعر الحصة المنفردة، مكتوبًا.">The hours are real driving hours, not sitting in a car park. If you finish early, the unused lessons are refunded at the single-lesson price, in writing.</p>
+    </div>
+    <div class="packs">
+      <div class="pack">
+        <h3 data-en="Starter" data-ar="البداية">Starter</h3>
+        <p class="price">1,400</p>
+        <span class="muted" data-en="6 lessons · EGP" data-ar="٦ حصص · جنيه">6 lessons · EGP</span>
+        <ul>
+          <li data-en="For a first licence, no experience" data-ar="لرخصة أولى بلا خبرة">For a first licence, no experience</li>
+          <li data-en="Clutch and gears from zero" data-ar="الدبرياج والسرعات من الصفر">Clutch and gears from zero</li>
+          <li data-en="Quiet streets, then traffic" data-ar="شوارع هادئة ثم زحام">Quiet streets, then traffic</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about Starter" data-ar="اسأل عن البداية">Ask about Starter</a>
+      </div>
+      <div class="pack best">
+        <h3 data-en="Full licence" data-ar="الرخصة الكاملة">Full licence</h3>
+        <p class="price">2,100</p>
+        <span class="muted" data-en="10 lessons + test car · EGP" data-ar="١٠ حصص + سيارة الاختبار · جنيه">10 lessons + test car · EGP</span>
+        <ul>
+          <li data-en="Everything in Starter" data-ar="كل ما في البداية">Everything in Starter</li>
+          <li data-en="Two mock tests on the real route" data-ar="اختباران تجريبيان على المسار الحقيقي">Two mock tests on the real route</li>
+          <li data-en="Test-day car and paperwork" data-ar="سيارة يوم الاختبار والأوراق">Test-day car and paperwork</li>
+          <li data-en="Unused lessons refunded" data-ar="رد الحصص غير المستخدمة">Unused lessons refunded</li>
+        </ul>
+        <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about the full licence" data-ar="اسأل عن الرخصة الكاملة">Ask about the full licence</a>
+      </div>
+      <div class="pack">
+        <h3 data-en="Refresher" data-ar="تجديد الثقة">Refresher</h3>
+        <p class="price">1,600</p>
+        <span class="muted" data-en="6 lessons · licensed · EGP" data-ar="٦ حصص · لحاملي رخصة · جنيه">6 lessons · licensed · EGP</span>
+        <ul>
+          <li data-en="For people who already drive" data-ar="لمن يقود بالفعل">For people who already drive</li>
+          <li data-en="Motorway, parking, night driving" data-ar="طريق سريع وركن وقيادة ليلية">Motorway, parking, night driving</li>
+          <li data-en="Your own car if you prefer" data-ar="سيارتك إن أردت">Your own car if you prefer</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Ask about refresher" data-ar="اسأل عن التجديد">Ask about refresher</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="test" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="plate" data-en="Test day" data-ar="يوم الاختبار">Test day</span>
+        <h2 data-en="What actually happens on the day" data-ar="ما يحدث فعليًا في اليوم">What actually happens on the day</h2>
+      </div>
+      <p data-en="Nobody tells first-time candidates this, and then they panic at the wrong moment. Here it is in order." data-ar="لا أحد يشرح هذا للمتقدمين أول مرة، فيتوترون في اللحظة الخطأ. وهذا هو بالترتيب.">Nobody tells first-time candidates this, and then they panic at the wrong moment. Here it is in order.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3 data-en="The car check" data-ar="فحص السيارة">The car check</h3><p data-en="Lights, mirrors, seat, seatbelt, and the examiner watches how you set up. Do it slowly; it is marked." data-ar="الأنوار والمرايا والمقعد والحزام، والفحص يراقب كيف تجهز. افعلها بهدوء، فهي محسوبة.">Lights, mirrors, seat, seatbelt, and the examiner watches how you set up. Do it slowly; it is marked.</p></div>
+      <div class="step"><span class="n">02</span><h3 data-en="The route" data-ar="المسار">The route</h3><p data-en="Twenty minutes of city streets, one junction and one parking manoeuvre. It is the same route you practised twice." data-ar="عشرون دقيقة في شوارع المدينة، وتقاطع واحد ومناورة ركن. وهو المسار نفسه الذي تدربت عليه مرتين.">Twenty minutes of city streets, one junction and one parking manoeuvre. It is the same route you practised twice.</p></div>
+      <div class="step"><span class="n">03</span><h3 data-en="The result" data-ar="النتيجة">The result</h3><p data-en="You are told on the spot. If it is a no, the examiner names the faults, and we work on exactly those before the retake." data-ar="تُبلّغ في الحال. إن كانت لا، يذكر الفاحص الأخطاء، ونعمل على هذه تحديدًا قبل الإعادة.">You are told on the spot. If it is a no, the examiner names the faults, and we work on exactly those before the retake.</p></div>
+      <div class="step"><span class="n">04</span><h3 data-en="The retake" data-ar="الإعادة">The retake</h3><p data-en="One extra lesson plus the test car, at cost. We do not charge a new package for a retake." data-ar="حصة إضافية وسيارة الاختبار بسعر التكلفة. لا نطلب باقة جديدة للإعادة.">One extra lesson plus the test car, at cost. We do not charge a new package for a retake.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cars" style="padding-top:0">
+  <div class="wrap split">
+    <div class="box">
+      <h3 data-en="The cars" data-ar="السيارات">The cars</h3>
+      <ul>
+        <li data-en="Two manual hatchbacks, dual control, serviced monthly" data-ar="سيارتان هاتشباك مانيوال بتحكم مزدوج وصيانة شهرية">Two manual hatchbacks, dual control, serviced monthly</li>
+        <li data-en="One automatic for licence holders who never learned manual" data-ar="سيارة أوتوماتيك لحاملي رخصة لم يتعلموا المانيوال">One automatic for licence holders who never learned manual</li>
+        <li data-en="Air conditioning that works in July, which matters more than it sounds" data-ar="تكييف يعمل في يوليو، وهذا أهم مما يبدو">Air conditioning that works in July, which matters more than it sounds</li>
+      </ul>
+    </div>
+    <div class="box dark">
+      <h3 data-en="The instructors" data-ar="المدربون">The instructors</h3>
+      <ul>
+        <li data-en="Three instructors, all licensed, one of them a woman for students who ask" data-ar="ثلاثة مدربين مرخصين، وإحداهن مدربة لمن يطلب">Three instructors, all licensed, one of them a woman for students who ask</li>
+        <li data-en="Same instructor for your whole package, not a different stranger each week" data-ar="نفس المدرب لكل الباقة، لا غريب كل أسبوع">Same instructor for your whole package, not a different stranger each week</li>
+        <li data-en="No shouting. If an instructor raises their voice, tell us and we change them" data-ar="بلا صراخ. إن رفع مدرب صوته أخبرنا ونغيّره">No shouting. If an instructor raises their voice, tell us and we change them</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="plate" data-en="Questions" data-ar="أسئلة">Questions</span>
+        <h2 data-en="Before you book" data-ar="قبل الحجز">Before you book</h2>
+      </div>
+    </div>
+    <details><summary data-en="What is your pass rate?" data-ar="ما نسبة النجاح لديكم؟">What is your pass rate?</summary><p data-en="We do not publish one, and you should be suspicious of a school that publishes a high one: it depends on who walks in the door. What we do publish is how many lessons our average student needed last year, and how many took the test more than once." data-ar="لا ننشر نسبة، ويجب أن تشك في مدرسة تنشر نسبة عالية: فهي تعتمد على من يأتي إليها. ما ننشره هو متوسط عدد الحصص التي احتاجها طلابنا العام الماضي، وكم تقدمًا للاختبار أكثر من مرة.">We do not publish one, and you should be suspicious of a school that publishes a high one: it depends on who walks in the door. What we do publish is how many lessons our average student needed last year, and how many took the test more than once.</p></details>
+    <details><summary data-en="Can I pay in instalments?" data-ar="هل يمكنني الدفع بالتقسيط؟">Can I pay in instalments?</summary><p data-en="Yes: half at booking, half before the mock test. We do not take the whole package up front, because a school that already has your money has less reason to fit you in." data-ar="نعم: نصف عند الحجز ونصف قبل الاختبار التجريبي. لا نأخذ الباقة كاملة مقدمًا، لأن مدرسة أخذت مالك تفقد سببًا للاهتمام بمواعيدك.">Yes: half at booking, half before the mock test. We do not take the whole package up front, because a school that already has your money has less reason to fit you in.</p></details>
+    <details><summary data-en="Do you teach women drivers?" data-ar="هل تدرّبون السيدات؟">Do you teach women drivers?</summary><p data-en="Yes, and one of our three instructors is a woman. Ask for her when you book and it is arranged without a discussion." data-ar="نعم، وإحدى المدربات الثلاث سيدة. اطلبها عند الحجز وتُرتّب دون نقاش.">Yes, and one of our three instructors is a woman. Ask for her when you book and it is arranged without a discussion.</p></details>
+    <details><summary data-en="What if I fail?" data-ar="وإن رسبت؟">What if I fail?</summary><p data-en="You pay for one extra lesson and the test car, nothing else. We go through the examiner's notes with you and practise the exact faults, not the whole syllabus again." data-ar="تدفع حصة إضافية وسيارة الاختبار، لا شيء آخر. نراجع ملاحظات الفاحص معك ونتدرب على الأخطاء نفسها، لا المنهج كله مرة أخرى.">You pay for one extra lesson and the test car, nothing else. We go through the examiner's notes with you and practise the exact faults, not the whole syllabus again.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band">
+    <div>
+      <h2 data-en="Start with the assessment lesson." data-ar="ابدأ بدرس التقييم.">Start with the assessment lesson.</h2>
+      <p data-en="One hour, 150 EGP, and an honest answer about how many lessons you actually need. If the answer is six, we will say six." data-ar="ساعة واحدة، ١٥٠ جنيهًا، وإجابة صادقة عن عدد الحصص التي تحتاجها فعلًا. إن كانت ستًا سنقول ستًا.">One hour, 150 EGP, and an honest answer about how many lessons you actually need. If the answer is six, we will say six.</p>
+    </div>
+    <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book the assessment" data-ar="احجز التقييم">Book the assessment</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>GEAR UP</b><br>
+        <span data-en="5 Sample Street, Sidi Gaber, Alexandria" data-ar="٥ شارع تجريبي، سيدي جابر، الإسكندرية">5 Sample Street, Sidi Gaber, Alexandria</span><br>
+        <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+      </div>
+      <div>
+        <a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a> · <a href="#test" data-en="Test day" data-ar="يوم الاختبار">Test day</a> · <a href="#faq" data-en="Questions" data-ar="أسئلة">Questions</a>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample template content. The school, address, phone, prices, lesson counts, refund and retake terms are placeholders, not a real driving school. Replace them before publishing, and only promise terms you will honour." data-ar="محتوى قالب تجريبي. المدرسة والعنوان والهاتف والأسعار وعدد الحصص وشروط الرد والإعادة أمثلة وليست مدرسة حقيقية. استبدلها قبل النشر، ولا تعد بشروط لا تنفذها.">Sample template content. The school, address, phone, prices, lesson counts, refund and retake terms are placeholders, not a real driving school. Replace them before publishing, and only promise terms you will honour.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
