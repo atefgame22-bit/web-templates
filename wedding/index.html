@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="LAYLA & OMAR — wedding website template. Date, venue, schedule, gallery and RSVP by WhatsApp. Responsive, English and Arabic.">
+<title>LAYLA &amp; OMAR — Wedding Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fbf6f2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23a4665c' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ivory:#fbf6f2; --blush:#f2e2dc; --ink:#3b2f2b; --mute:#7c6b64; --rose:#a4665c; --line:#e3d3ca;
+  --script:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.75}
+a{color:inherit}
+.wrap{width:min(1080px,91vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.top{position:sticky;top:0;z-index:40;background:rgba(251,246,242,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
+.top .mono{font-family:var(--script);font-style:italic;font-size:1.15rem;letter-spacing:.02em}
+.top nav{margin-inline-start:auto;display:flex;gap:22px;align-items:center}
+.top nav a{text-decoration:none;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.top nav a:hover{color:var(--rose)}
+.lang{background:transparent;border:1px solid var(--rose);color:var(--rose);border-radius:999px;width:42px;height:30px;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer}
+#burger{display:none;background:transparent;border:1px solid var(--ink);border-radius:999px;width:40px;height:30px;cursor:pointer}
+.hero{text-align:center;padding:64px 0 54px;background:radial-gradient(circle at 50% 0,var(--blush),transparent 62%)}
+.hero .kicker{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin:0 0 18px}
+h1{font-family:var(--script);font-weight:400;font-style:italic;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1;margin:0 0 10px;letter-spacing:-.01em}
+h1 span{display:block;font-style:normal;font-size:.28em;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin:14px 0}
+.datebar{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:26px 0 0;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.datebar b{display:block;font-family:var(--script);font-style:italic;font-size:1.5rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.hr{display:flex;align-items:center;justify-content:center;gap:12px;margin:30px auto 0;color:var(--rose);font-size:.8rem}
+.hr:before,.hr:after{content:"";height:1px;width:70px;background:var(--line)}
+section{padding:58px 0;border-top:1px solid var(--line)}
+.sec-head{text-align:center;margin:0 auto 34px;max-width:52ch}
+.sec-head h2{font-family:var(--script);font-weight:400;font-style:italic;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 6px}
+.sec-head p{margin:0;color:var(--mute);font-size:.95rem}
+.schedule{list-style:none;margin:0;padding:0;max-width:640px;margin-inline:auto}
+.schedule li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.schedule li:last-child{border-bottom:0}
+.schedule .t{font-family:var(--script);font-style:italic;font-size:1.1rem;color:var(--rose)}
+.schedule b{display:block;font-weight:600}
+.schedule small{color:var(--mute)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph{aspect-ratio:3/4;border:1px solid var(--line);display:grid;place-items:end center;padding-bottom:12px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.p1{background:linear-gradient(160deg,#f6e7e1,#e8d3ca)}
+.p2{background:linear-gradient(160deg,#efe6dd,#ded0c4)}
+.p3{background:linear-gradient(160deg,#f4ece8,#e3d2cb)}
+.p4{background:linear-gradient(160deg,#eae4dd,#d6c8bd)}
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.venue .card{border:1px solid var(--line);background:#fff;padding:26px}
+.venue h3{font-family:var(--script);font-style:italic;font-weight:400;font-size:1.4rem;margin:0 0 8px}
+.venue p{margin:0 0 12px;color:var(--mute);font-size:.94rem}
+.venue p:last-child{margin:0}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--rose);background:var(--rose);color:#fff;padding:12px 22px;border-radius:999px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--rose)}
+.btn:hover{filter:brightness(1.08)}
+.rsvp{text-align:center}
+.rsvp .note{max-width:46ch;margin:0 auto 20px;color:var(--mute)}
+.story{max-width:600px;margin:0 auto;text-align:center}
+.story p{color:var(--mute)}
+.story .lead{font-family:var(--script);font-style:italic;font-size:1.3rem;color:var(--ink);line-height:1.5}
+footer.site{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--mute);font-size:.82rem;text-align:center}
+[dir="rtl"] h1{font-style:normal}
+@media (max-width:860px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .venue{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .top nav{position:absolute;inset:62px 0 auto;background:var(--ivory);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:6px 5vw 14px;display:none}
+  .top nav.open{display:flex}
+  .top nav a{padding:10px 0;width:100%}
+  #burger{display:block;margin-inline-start:auto}
+  .schedule li{grid-template-columns:1fr;gap:4px}
+  .datebar{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="wrap">
+    <span class="mono">L &amp; O</span>
+    <nav id="nav" aria-label="Main">
+      <a href="#story" data-en="Story" data-ar="قصتنا">Story</a>
+      <a href="#day" data-en="The day" data-ar="اليوم">The day</a>
+      <a href="#venue" data-en="Venue" data-ar="المكان">Venue</a>
+      <a href="#rsvp" data-en="RSVP" data-ar="تأكيد الحضور">RSVP</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker" data-en="We are getting married" data-ar="بنكتب كتابنا">We are getting married</p>
+    <h1><span data-en="Layla &amp; Omar" data-ar="ليلى وعمر">Layla &amp; Omar</span><span data-en="Save the date" data-ar="احفظ التاريخ">Save the date</span></h1>
+    <div class="datebar">
+      <span><b>12</b><span data-en="June" data-ar="يونيو">June</span></span>
+      <span><b>2027</b><span data-en="Saturday" data-ar="السبت">Saturday</span></span>
+      <span><b>7 pm</b><span data-en="Alexandria" data-ar="الإسكندرية">Alexandria</span></span>
+    </div>
+    <p class="hr"><span data-en="Ceremony, dinner, then dancing" data-ar="كتب الكتاب، عشاء، وبعدها رقص">Ceremony, dinner, then dancing</span></p>
+  </div>
+</header>
+
+<main id="main">
+  <section id="story">
+    <div class="wrap">
+      <div class="story">
+        <p class="lead" data-en="&ldquo;Nine years, two cities, one very long phone bill.&rdquo;" data-ar="&ldquo;تسع سنين، مدينتين، وفاتورة تليفون طويلة جداً.&rdquo;">&ldquo;Nine years, two cities, one very long phone bill.&rdquo;</p>
+        <p data-en="We met in a lecture hall in 2018 and kept meeting in the same three cafes. This page has everything you need for the day: the times, the place, how to get there, and how to tell us you are coming." data-ar="اتقابلنا في مدرج في ٢٠١٨، وفضلنا نتقابل في نفس التلات كافيهات. الصفحة دي فيها كل حاجة عن اليوم: المواعيد، المكان، إزاي توصل، وإزاي تقولنا إنك جاي.">We met in a lecture hall in 2018 and kept meeting in the same three cafes. This page has everything you need for the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="day">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="The day" data-ar="اليوم">The day</h2>
+        <p data-en="Everything happens in one place, so you only need to arrive once." data-ar="كل حاجة في مكان واحد، فمحتاج توصل مرة واحدة بس.">Everything happens in one place, so you only need to arrive once.</p>
+      </div>
+      <ol class="schedule">
+        <li><span class="t">18:30</span><div><b data-en="Doors open" data-ar="فتح الأبواب">Doors open</b><small data-en="Welcome drinks on the terrace, seating cards at the entrance." data-ar="مشروبات ترحيب على التراس، وكروت الجلوس عند المدخل.">Welcome drinks on the terrace, seating cards at the entrance.</small></div></li>
+        <li><span class="t">19:00</span><div><b data-en="The ceremony" data-ar="كتب الكتاب">The ceremony</b><small data-en="Twenty minutes, indoors, phones away please." data-ar="عشرين دقيقة، في القاعة، وبلاش موبايلات.">Twenty minutes, indoors, phones away please.</small></div></li>
+        <li><span class="t">20:00</span><div><b data-en="Dinner" data-ar="العشاء">Dinner</b><small data-en="Buffet, with a vegetarian table and a kids' table." data-ar="بوفيه، فيه ترابيزة نباتي وترابيزة للأطفال.">Buffet, with a vegetarian table and a kids' table.</small></div></li>
+        <li><span class="t">21:30</span><div><b data-en="Music and dancing" data-ar="مزيكا ورقص">Music and dancing</b><small data-en="The band plays until midnight. The terrace stays open all night." data-ar="الفرقة بتعزف لحد نص الليل. التراس مفتوح طول الليل.">The band plays until midnight. The terrace stays open all night.</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="venue">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="The venue" data-ar="المكان">The venue</h2>
+        <p data-en="A garden villa on the corniche, fifteen minutes from the tram." data-ar="فيلا بحديقة على الكورنيش، ربع ساعة من الترام.">A garden villa on the corniche, fifteen minutes from the tram.</p>
+      </div>
+      <div class="venue">
+        <div class="card">
+          <h3 data-en="Villa Rose, Glym" data-ar="فيلا روز، جليم">Villa Rose, Glym</h3>
+          <p data-en="27 El-Geish Rd, Glym, Alexandria. Parking for 40 cars behind the villa, and the gate on the side street is the accessible entrance." data-ar="٢٧ طريق الجيش، جليم، الإسكندرية. باركينج ٤٠ عربية ورا الفيلا، والباب اللي في الشارع الجانبي هو مدخل الكراسي المتحركة.">27 El-Geish Rd, Glym, Alexandria. Parking for 40 cars behind the villa.</p>
+          <p><a class="btn ghost" href="https://maps.google.com/?q=Glym+Alexandria" rel="noopener noreferrer" data-en="Open in maps" data-ar="افتح في الخرايط">Open in maps</a></p>
+        </div>
+        <div class="gallery" aria-hidden="true">
+          <div class="ph p1" data-en="Terrace" data-ar="التراس">Terrace</div>
+          <div class="ph p2" data-en="Garden" data-ar="الحديقة">Garden</div>
+          <div class="ph p3" data-en="Hall" data-ar="القاعة">Hall</div>
+          <div class="ph p4" data-en="Gate" data-ar="البوابة">Gate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap rsvp">
+      <div class="sec-head">
+        <h2 data-en="Are you coming?" data-ar="جاي؟">Are you coming?</h2>
+        <p data-en="Please tell us by 20 May so we can set the tables. One message is enough." data-ar="قولنا قبل ٢٠ مايو عشان نظبط الترابيزات. رسالة واحدة كفاية.">Please tell us by 20 May so we can set the tables.</p>
+      </div>
+      <p class="note" data-en="Message us your name, how many of you, and whether you want the vegetarian table. If you are bringing children, tell us their ages." data-ar="ابعتلنا اسمك، عددكم، ولو عايز الترابيزة النباتية. ولو جاي بأطفال قولنا أعمارهم.">Message us your name, how many of you, and whether you want the vegetarian table.</p>
+      <p>
+        <a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="RSVP on WhatsApp" data-ar="أكد على واتساب">RSVP on WhatsApp</a>
+        <a class="btn ghost" href="tel:+201000000000">0100 000 0000</a>
+      </p>
+      <p class="note" style="margin-top:22px" data-en="Gifts: honestly, nothing. If you insist, we are collecting for a school library in Assiut and the box is by the door." data-ar="الهدايا: بصراحة ولا حاجة. لو مصمم، بنجمع لمكتبة مدرسة في أسيوط، والصندوق عند الباب.">Gifts: honestly, nothing. If you insist, we are collecting for a school library.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-en="LAYLA &amp; OMAR — sample wedding website template. Names, dates, venue and details are placeholder content, not a real wedding." data-ar="ليلى وعمر — قالب موقع فرح تجريبي. الأسماء والتواريخ والمكان والتفاصيل محتوى تجريبي، وليس فرح حقيقي.">LAYLA &amp; OMAR — sample wedding website template. Every detail is placeholder content.</p>
+    <p><a href="#top" data-en="Back to top" data-ar="لأعلى الصفحة">Back to top</a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
