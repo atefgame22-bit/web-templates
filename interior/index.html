@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="BAYT — interior design studio website template. Rooms, services, process and consultation. Editorial layout, responsive, English and Arabic.">
+<title>BAYT — Interior Design Studio Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf8f4'/%3E%3Cpath d='M16 34 32 20l16 14v14H16z' fill='none' stroke='%233b4232' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bone:#faf8f4; --stone:#efeae1; --ink:#23241f; --olive:#3b4232; --brass:#a8863f; --mute:#7a776c; --line:#ddd6c9;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.68}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.06}
+p{margin:0}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--olive);color:var(--bone);padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0 0 22px}
+
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:30px;padding:22px 0}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font-family:var(--serif);font-size:23px;letter-spacing:.12em;font-weight:400}
+.brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+nav{margin-inline-start:auto;display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;font-size:14px;color:var(--ink);border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-color:var(--brass)}
+.lang{background:transparent;border:0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--mute);padding:2px 0 3px;cursor:pointer}
+.lang:hover{color:var(--brass);border-color:var(--brass)}
+.cta-sm{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px;white-space:nowrap}
+.cta-sm:hover{color:var(--brass);border-color:var(--brass)}
+.burger{display:none;margin-inline-start:auto;background:transparent;border:0;font-size:19px;cursor:pointer;color:var(--ink)}
+
+.hero{padding:78px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:end}
+h1{font-size:clamp(40px,5.6vw,74px);text-wrap:balance}
+h1 i{font-style:italic;color:var(--olive)}
+.lede{color:var(--mute);font-size:18px;max-width:46ch;margin-top:26px}
+.hero-actions{display:flex;gap:26px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;background:var(--olive);color:var(--bone);padding:15px 28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--brass)}
+.link{text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.link:hover{color:var(--brass);border-color:var(--brass)}
+.plate{position:relative}
+.plate .art{aspect-ratio:4/5;background:
+  linear-gradient(160deg,#e8e1d4 0%,#ddd4c3 38%,#c9c0ac 100%);
+  border:1px solid var(--line);position:relative;overflow:hidden}
+.plate .art:before{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(59,66,50,.16))}
+.plate .art:after{content:"";position:absolute;left:12%;top:16%;width:34%;height:52%;border:1px solid rgba(59,66,50,.35);background:rgba(250,248,244,.35)}
+.plate figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:56px}
+.fact{padding:22px 0;border-inline-end:1px solid var(--line)}
+.fact:last-child{border-inline-end:0}
+.fact b{display:block;font-family:var(--serif);font-size:22px;font-weight:400}
+.fact span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+section{padding:84px 0}
+.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-bottom:48px}
+h2{font-size:clamp(28px,3.6vw,44px)}
+.sec-head p{color:var(--mute);font-size:16.5px}
+
+.rooms{border-top:1px solid var(--ink)}
+.room{display:grid;grid-template-columns:64px 1fr .9fr 90px;gap:26px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .18s}
+.room:hover{background:var(--stone)}
+.room .no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--brass)}
+.room h3{font-size:26px}
+.room .meta{color:var(--mute);font-size:15px}
+.room .yr{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:end;letter-spacing:.1em}
+.room .meta em{font-style:normal;color:var(--ink)}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.svc{padding:30px 30px 34px 0;border-inline-end:1px solid var(--line)}
+.svc:last-child{border-inline-end:0;padding-inline-end:0}
+.svc h3{font-size:23px;margin-bottom:12px}
+.svc p{color:var(--mute);font-size:15.5px}
+.svc .from{display:block;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px}
+.step .n{font-family:var(--serif);font-size:34px;color:var(--brass);line-height:1}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:15.5px}
+
+.quote{background:var(--stone);border-block:1px solid var(--line)}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);line-height:1.34;max-width:32ch}
+.quote .wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:56px;align-items:end}
+.quote .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.quote .who b{display:block;color:var(--ink);font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--serif);font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);color:var(--brass);font-size:16px}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:12px;max-width:72ch;font-size:15.5px}
+
+.band{background:var(--olive);color:var(--bone);padding:70px 0}
+.band .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end}
+.band h2{color:var(--bone)}
+.band p{color:#cfd2c4;margin-top:16px;max-width:42ch;font-size:16.5px}
+.band .btn{background:var(--bone);color:var(--olive)}
+.band .btn:hover{background:var(--brass);color:var(--bone)}
+
+footer{padding:46px 0 84px;color:var(--mute);font-size:14px}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+footer b{color:var(--ink);font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.1em}
+footer a{text-decoration:none}
+footer a:hover{color:var(--brass)}
+.sample{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;margin-top:26px;max-width:82ch;color:#918d80;line-height:1.8}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .plate .art{aspect-ratio:16/10}
+  .sec-head{grid-template-columns:1fr;gap:22px}
+  .services{grid-template-columns:1fr}
+  .svc{border-inline-end:0;border-bottom:1px solid var(--line);padding:26px 0}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .quote .wrap,.band .wrap{grid-template-columns:1fr;gap:26px}
+}
+@media (max-width:760px){
+  nav{position:fixed;inset:70px 0 auto;background:var(--bone);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:6px 5vw 16px;display:none}
+  nav.open{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+  nav .cta-sm{margin-top:14px;align-self:flex-start}
+  .burger{display:block}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(2){border-inline-end:0}
+  .room{grid-template-columns:40px 1fr;gap:10px 16px}
+  .room .meta{grid-column:2}
+  .room .yr{grid-column:2;text-align:start}
+  section{padding:56px 0}
+  .hero{padding:52px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>BAYT</b><small data-en="interior studio" data-ar="استوديو تصميم داخلي">interior studio</small></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#rooms" data-en="Rooms" data-ar="المشاريع">Rooms</a>
+      <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+      <a href="#process" data-en="Process" data-ar="طريقة العمل">Process</a>
+      <a href="#faq" data-en="Questions" data-ar="أسئلة">Questions</a>
+      <button class="lang" id="langBtn" aria-label="التبديل إلى العربية">العربية</button>
+      <a class="cta-sm" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Book a consultation" data-ar="احجز استشارة">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="label" data-en="Interiors · Alexandria &amp; Cairo" data-ar="تصميم داخلي · الإسكندرية والقاهرة">Interiors · Alexandria &amp; Cairo</p>
+      <h1 data-en="Rooms that feel finished, not <i>decorated</i>." data-ar="غرف تبدو <i>مكتملة</i>، لا مزخرفة.">Rooms that feel finished, not <i>decorated</i>.</h1>
+      <p class="lede" data-en="We plan the light, the storage and the walking route before we choose a single fabric. Then we stay on site until the last shelf is level." data-ar="نخطّط للإضاءة والتخزين ومسار الحركة قبل اختيار أي قماش. ثم نبقى في الموقع حتى تستوي آخر رف.">We plan the light, the storage and the walking route before we choose a single fabric. Then we stay on site until the last shelf is level.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Start with a consultation" data-ar="ابدأ باستشارة">Start with a consultation</a>
+        <a class="link" href="#rooms" data-en="See the rooms" data-ar="شاهد المشاريع">See the rooms</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>11</b><span data-en="rooms completed" data-ar="غرفة مكتملة">rooms completed</span></div>
+        <div class="fact"><b>9 wk</b><span data-en="typical project" data-ar="مدة المشروع">typical project</span></div>
+        <div class="fact"><b>3</b><span data-en="suppliers only" data-ar="موردون فقط">suppliers only</span></div>
+        <div class="fact"><b>0</b><span data-en="stock photos used" data-ar="صور جاهزة">stock photos used</span></div>
+      </div>
+    </div>
+    <figure class="plate">
+      <div class="art" role="img" aria-label="Placeholder for a photograph of a finished room"></div>
+      <figcaption data-en="Placeholder: replace with a photo of your own work" data-ar="مكان صورة: استبدلها بصورة من أعمالك">Placeholder: replace with a photo of your own work</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-en="Selected rooms" data-ar="مشاريع مختارة">Selected rooms</p>
+        <h2 data-en="Eleven rooms, and what each one had to solve" data-ar="أحد عشر غرفة، وما كان على كل واحدة حله">Eleven rooms, and what each one had to solve</h2>
+      </div>
+      <p data-en="A room is a set of problems before it is a set of furniture: too little light, nowhere to put the coats, a door that eats a wall. The list below says what the problem was, not just what the room looks like." data-ar="الغرفة مجموعة مشكلات قبل أن تكون مجموعة أثاث: ضوء قليل، لا مكان للمعاطف، باب يأكل حائطًا. القائمة تقول ما كانت المشكلة، لا كيف تبدو الغرفة فقط.">A room is a set of problems before it is a set of furniture: too little light, nowhere to put the coats, a door that eats a wall. The list below says what the problem was, not just what the room looks like.</p>
+    </div>
+    <div class="rooms">
+      <a class="room" href="#rooms"><span class="no">01</span><h3 data-en="Smouha apartment" data-ar="شقة سموحة">Smouha apartment</h3><span class="meta" data-en="Full home · <em>north-facing light</em>" data-ar="منزل كامل · <em>ضوء شمالي</em>">Full home · <em>north-facing light</em></span><span class="yr">2025</span></a>
+      <a class="room" href="#rooms"><span class="no">02</span><h3 data-en="Kitchen, 9 m²" data-ar="مطبخ ٩ م²">Kitchen, 9 m²</h3><span class="meta" data-en="Single room · <em>storage in a small footprint</em>" data-ar="غرفة واحدة · <em>تخزين في مساحة صغيرة</em>">Single room · <em>storage in a small footprint</em></span><span class="yr">2025</span></a>
+      <a class="room" href="#rooms"><span class="no">03</span><h3 data-en="Clinic waiting room" data-ar="صالة انتظار عيادة">Clinic waiting room</h3><span class="meta" data-en="Commercial · <em>calm, easy to clean</em>" data-ar="تجاري · <em>هادئ وسهل التنظيف</em>">Commercial · <em>calm, easy to clean</em></span><span class="yr">2024</span></a>
+      <a class="room" href="#rooms"><span class="no">04</span><h3 data-en="Studio flat, one wall" data-ar="استوديو بحائط واحد">Studio flat, one wall</h3><span class="meta" data-en="Single room · <em>living and sleeping in one</em>" data-ar="غرفة واحدة · <em>معيشة ونوم في مكان واحد</em>">Single room · <em>living and sleeping in one</em></span><span class="yr">2024</span></a>
+      <a class="room" href="#rooms"><span class="no">05</span><h3 data-en="Nile-view living room" data-ar="صالة تطل على النيل">Nile-view living room</h3><span class="meta" data-en="Full home · <em>do not fight the view</em>" data-ar="منزل كامل · <em>لا تصارع المنظر</em>">Full home · <em>do not fight the view</em></span><span class="yr">2023</span></a>
+    </div>
+    <p class="sample" data-en="Sample project list. These are not real projects; replace them with your own and only show work you did." data-ar="قائمة مشاريع تجريبية. ليست مشاريع حقيقية؛ استبدلها بمشاريعك واعرض أعمالك فقط.">Sample project list. These are not real projects; replace them with your own and only show work you did.</p>
+  </div>
+</section>
+
+<section id="services" style="background:var(--stone);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-en="Services" data-ar="الخدمات">Services</p>
+        <h2 data-en="Three ways to work together" data-ar="ثلاث طرق للعمل معًا">Three ways to work together</h2>
+      </div>
+      <p data-en="Fees are per room, quoted after the first visit. Furniture, materials and labour are billed separately at cost plus a stated percentage, so you always see what the studio earns." data-ar="الأتعاب لكل غرفة، بعد الزيارة الأولى. الأثاث والمواد والمصنعية تُحسب منفصلة بالسعر مع نسبة معلنة، فترى دائمًا ما يكسبه الاستوديو.">Fees are per room, quoted after the first visit. Furniture, materials and labour are billed separately at cost plus a stated percentage, so you always see what the studio earns.</p>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <h3 data-en="Full home" data-ar="منزل كامل">Full home</h3>
+        <p data-en="Every room, one plan. Layouts, lighting, joinery drawings, a shopping list and site visits until handover." data-ar="كل الغرف في خطة واحدة. توزيع وإضاءة ورسومات نجارة وقائمة شراء وزيارات موقع حتى التسليم.">Every room, one plan. Layouts, lighting, joinery drawings, a shopping list and site visits until handover.</p>
+        <span class="from" data-en="from 45,000 EGP" data-ar="من ٤٥٬٠٠٠ جنيه">from 45,000 EGP</span>
+      </div>
+      <div class="svc">
+        <h3 data-en="One room" data-ar="غرفة واحدة">One room</h3>
+        <p data-en="For the room that never worked. Same drawings, smaller scope, and a plan you can execute yourself if you want to." data-ar="للغرفة التي لم تعمل قط. نفس الرسومات بنطاق أصغر، وخطة يمكنك تنفيذها بنفسك إن أردت.">For the room that never worked. Same drawings, smaller scope, and a plan you can execute yourself if you want to.</p>
+        <span class="from" data-en="from 12,000 EGP" data-ar="من ١٢٬٠٠٠ جنيه">from 12,000 EGP</span>
+      </div>
+      <div class="svc">
+        <h3 data-en="Styling &amp; sourcing" data-ar="تنسيق وتوريد">Styling &amp; sourcing</h3>
+        <p data-en="You keep the layout, we fix the rest: textiles, lamps, art, and the three things that make a room look unlived-in." data-ar="تحتفظ بالتوزيع ونصلح الباقي: الأقمشة والإضاءة والفن، والأشياء الثلاثة التي تجعل الغرفة تبدو غير مسكونة.">You keep the layout, we fix the rest: textiles, lamps, art, and the three things that make a room look unlived-in.</p>
+        <span class="from" data-en="from 6,000 EGP" data-ar="من ٦٬٠٠٠ جنيه">from 6,000 EGP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-en="Process" data-ar="طريقة العمل">Process</p>
+        <h2 data-en="Nine weeks, four decisions" data-ar="تسعة أسابيع، أربع قرارات">Nine weeks, four decisions</h2>
+      </div>
+      <p data-en="Most of the time goes on the boring parts: measuring, waiting for samples, and getting the electrician back for one socket. The four points below are where you actually have to decide something." data-ar="معظم الوقت يذهب في الأجزاء المملة: القياس وانتظار العينات وإعادة الكهربائي لمقبس واحد. النقاط الأربع أدناه هي حيث تقرر فعلًا.">Most of the time goes on the boring parts: measuring, waiting for samples, and getting the electrician back for one socket. The four points below are where you actually have to decide something.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">I</span><div><h3 data-en="The visit" data-ar="الزيارة">The visit</h3><p data-en="We measure, photograph and ask how you actually live in the room. What you say here decides the plan more than any mood board." data-ar="نقيس ونصوّر ونسأل كيف تستخدم الغرفة فعلًا. ما تقوله هنا يحدد الخطة أكثر من أي لوحة إلهام.">We measure, photograph and ask how you actually live in the room. What you say here decides the plan more than any mood board.</p></div></div>
+      <div class="step"><span class="n">II</span><div><h3 data-en="The layout" data-ar="التوزيع">The layout</h3><p data-en="Two options, drawn to scale, with the trade-offs written next to them. You pick one before we spend a pound on anything." data-ar="خياران بمقياس رسم، مع كتابة المقايضات بجانبهما. تختار واحدًا قبل أن نصرف جنيهًا على أي شيء.">Two options, drawn to scale, with the trade-offs written next to them. You pick one before we spend a pound on anything.</p></div></div>
+      <div class="step"><span class="n">III</span><div><h3 data-en="Samples, not screens" data-ar="عينات لا شاشات">Samples, not screens</h3><p data-en="Paint on the actual wall, fabric in the actual light. A colour that looks right on a phone is often wrong at 4 pm." data-ar="دهان على الحائط نفسه، وقماش في الضوء نفسه. اللون الذي يبدو صحيحًا على الهاتف غالبًا خطأ في الرابعة عصرًا.">Paint on the actual wall, fabric in the actual light. A colour that looks right on a phone is often wrong at 4 pm.</p></div></div>
+      <div class="step"><span class="n">IV</span><div><h3 data-en="Site, until it is done" data-ar="الموقع حتى الانتهاء">Site, until it is done</h3><p data-en="We check the joinery, the sockets and the paint, and we do not sign off a room we would not photograph." data-ar="نتحقق من النجارة والمقابس والدهان، ولا نسلّم غرفة لا نصوّرها.">We check the joinery, the sockets and the paint, and we do not sign off a room we would not photograph.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="wrap">
+    <blockquote data-en="“They moved one wall by forty centimetres and the whole flat started working.”" data-ar="«حرّكوا حائطًا أربعين سنتيمترًا، فبدأت الشقة كلها تعمل.»">“They moved one wall by forty centimetres and the whole flat started working.”</blockquote>
+    <div class="who"><b data-en="Sample testimonial" data-ar="رأي تجريبي">Sample testimonial</b><span data-en="Placeholder text, not a real client" data-ar="نص تجريبي، ليس عميلًا حقيقيًا">Placeholder text, not a real client</span></div>
+  </div>
+</div>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label" data-en="Questions" data-ar="أسئلة">Questions</p>
+        <h2 data-en="What people ask before the first visit" data-ar="ما يُسأل قبل الزيارة الأولى">What people ask before the first visit</h2>
+      </div>
+    </div>
+    <details>
+      <summary data-en="Do I have to buy everything through you?" data-ar="هل يجب أن أشتري كل شيء منكم؟">Do I have to buy everything through you?</summary>
+      <p data-en="No. You can take the drawings and the shopping list and buy it all yourself; the fee is the same. What changes is the site visits: we cannot be responsible for a supplier we did not order from." data-ar="لا. يمكنك أخذ الرسومات وقائمة الشراء والشراء بنفسك؛ الأتعاب نفسها. ما يتغير هو زيارات الموقع: لا نتحمل مسؤولية مورد لم نطلب منه.">No. You can take the drawings and the shopping list and buy it all yourself; the fee is the same. What changes is the site visits: we cannot be responsible for a supplier we did not order from.</p>
+    </details>
+    <details>
+      <summary data-en="How much does a full flat cost in total?" data-ar="كم تكلفة شقة كاملة إجمالًا؟">How much does a full flat cost in total?</summary>
+      <p data-en="Furniture and materials usually cost two to four times the design fee, depending on what you already own. We give a realistic range at the second meeting, and we say plainly when a request will not fit the budget you named." data-ar="الأثاث والمواد عادة تكلف ضعف إلى أربعة أضعاف أتعاب التصميم، حسب ما تملكه. نعطي نطاقًا واقعيًا في اللقاء الثاني، ونقول بصراحة إن كان طلبك لا يناسب ميزانيتك.">Furniture and materials usually cost two to four times the design fee, depending on what you already own. We give a realistic range at the second meeting, and we say plainly when a request will not fit the budget you named.</p>
+    </details>
+    <details>
+      <summary data-en="Can you work with my contractor?" data-ar="هل تعملون مع مقاولي؟">Can you work with my contractor?</summary>
+      <p data-en="Yes, and it usually works well. We ask for the drawings he is building to, and we put the joinery and electrical requirements in writing so nobody is guessing." data-ar="نعم، وهذا ينجح عادة. نطلب الرسومات التي يبني عليها، ونكتب متطلبات النجارة والكهرباء حتى لا يخمّن أحد.">Yes, and it usually works well. We ask for the drawings he is building to, and we put the joinery and electrical requirements in writing so nobody is guessing.</p>
+    </details>
+    <details>
+      <summary data-en="Do you take on one small room?" data-ar="هل تقبلون غرفة صغيرة واحدة؟">Do you take on one small room?</summary>
+      <p data-en="Yes. Small rooms are often the ones with the most to fix, and the fee is smaller to match." data-ar="نعم. الغرف الصغيرة غالبًا أكثر ما يحتاج إصلاحًا، والأتعاب أقل مقابل ذلك.">Yes. Small rooms are often the ones with the most to fix, and the fee is smaller to match.</p>
+    </details>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Send a photo of the room and its measurements." data-ar="أرسل صورة للغرفة ومقاساتها.">Send a photo of the room and its measurements.</h2>
+      <p data-en="Two photos from opposite corners and the room's length and width are enough to tell you whether a consultation is worth your money." data-ar="صورتان من زاويتين متقابلتين وطول الغرفة وعرضها تكفي لنخبرك إن كانت الاستشارة تستحق مصروفها.">Two photos from opposite corners and the room's length and width are enough to tell you whether a consultation is worth your money.</p>
+    </div>
+    <a class="btn" href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" data-en="Message the studio" data-ar="راسل الاستوديو">Message the studio</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>BAYT</b><br>
+        <span data-en="Studio 4, 12 Sample Street, Alexandria" data-ar="استوديو ٤، ١٢ شارع تجريبي، الإسكندرية">Studio 4, 12 Sample Street, Alexandria</span><br>
+        <a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a>
+      </div>
+      <div>
+        <a href="#rooms" data-en="Rooms" data-ar="المشاريع">Rooms</a> · <a href="#services" data-en="Services" data-ar="الخدمات">Services</a> · <a href="#process" data-en="Process" data-ar="طريقة العمل">Process</a>
+      </div>
+    </div>
+    <p class="sample" data-en="Sample template content. The studio, address, phone, projects, fees, testimonial and counters are placeholders, not a real business. Replace them with your own, and show only projects you actually completed." data-ar="محتوى قالب تجريبي. الاستوديو والعنوان والهاتف والمشاريع والأتعاب والرأي والأرقام أمثلة وليست نشاطًا حقيقيًا. استبدلها بمحتواك، واعرض مشاريع أنجزتها فعلًا فقط.">Sample template content. The studio, address, phone, projects, fees, testimonial and counters are placeholders, not a real business. Replace them with your own, and show only projects you actually completed.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
