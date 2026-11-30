@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Personal Training — Strength, Conditioning, Mobility</title>
+<meta name="description" content="Forge is a one-coach personal training studio: strength and barbell work, fat loss conditioning and mobility sessions, with a simple weekly schedule and clear pricing.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='bold' font-size='32' fill='%23d7ff3f' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0c0d10;
+    --panel:#14161b;
+    --panel-2:#191c22;
+    --ink:#f2f4f5;
+    --dim:#9aa3ab;
+    --lime:#d7ff3f;
+    --lime-deep:#a9cc1f;
+    --line:rgba(242,244,245,.12);
+    --radius:14px;
+    --max:1120px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:#0c0d10;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  /* header */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(12,13,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:18px;min-height:68px}
+  .brand{display:flex;align-items:baseline;gap:9px;font-weight:800;letter-spacing:.16em;font-size:1rem;text-decoration:none}
+  .brand small{font-weight:600;letter-spacing:.02em;color:var(--dim);font-size:.72rem;text-transform:uppercase}
+  nav#nav{margin-inline-start:auto;display:flex;align-items:center;gap:22px}
+  nav#nav a{text-decoration:none;font-size:.92rem;color:var(--dim)}
+  nav#nav a:hover{color:var(--ink)}
+  .tools{display:flex;align-items:center;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--lime);color:#0c0d10}
+  .btn-primary:hover{background:var(--lime-deep)}
+  .btn-ghost{border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+  .icon-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:42px;height:42px;font-size:.95rem;font-weight:700;cursor:pointer}
+  .icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+  #burger{display:none}
+  /* hero */
+  .hero{padding:76px 0 56px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:640px;height:640px;background:radial-gradient(circle at 50% 50%,rgba(215,255,63,.16),transparent 62%);pointer-events:none}
+  .eyebrow{color:var(--lime);letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;font-weight:700;margin:0 0 14px}
+  h1{font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.03;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+  h1 em{font-style:normal;color:var(--lime)}
+  .lede{color:var(--dim);font-size:clamp(1rem,2.2vw,1.16rem);max-width:56ch;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:24px}
+  .stats div strong{display:block;font-size:1.5rem;letter-spacing:-.01em}
+  .stats div span{color:var(--dim);font-size:.85rem}
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.015em;margin:0 0 10px}
+  .sub{color:var(--dim);margin:0 0 32px;max-width:60ch}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin:14px 0 8px;font-size:1.1rem}
+  .card p{color:var(--dim);margin:0;font-size:.95rem}
+  .badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(215,255,63,.12);color:var(--lime);font-weight:800}
+  .schedule{width:100%;border-collapse:collapse;font-size:.95rem}
+  .schedule th,.schedule td{text-align:start;padding:13px 12px;border-bottom:1px solid var(--line)}
+  .schedule th{color:var(--dim);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+  .schedule tr:last-child td{border-bottom:none}
+  .schedule td b{color:var(--lime);font-weight:600}
+  .coach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+  .portrait{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--line);background:
+    linear-gradient(160deg,rgba(215,255,63,.22),rgba(215,255,63,0) 55%),
+    repeating-linear-gradient(135deg,#1b1f26 0 14px,#161a20 14px 28px);display:grid;place-items:center;color:var(--dim);font-size:.82rem;text-align:center;padding:20px}
+  .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  blockquote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  blockquote p{margin:0 0 14px;font-size:.96rem}
+  blockquote footer{color:var(--dim);font-size:.84rem}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
+  .plan.featured{border-color:var(--lime);box-shadow:0 0 0 1px rgba(215,255,63,.35) inset}
+  .plan .price{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+  .plan .price small{font-size:.8rem;color:var(--dim);font-weight:600}
+  .plan ul{margin:0;padding-inline-start:18px;color:var(--dim);font-size:.93rem}
+  .plan ul li{margin:6px 0}
+  .plan .btn{margin-top:auto}
+  .contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .contact .card a{color:var(--lime);text-decoration:none}
+  footer.site{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--dim);font-size:.85rem}
+  footer.site .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  .notice{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px;color:var(--dim);font-size:.83rem}
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{letter-spacing:0}
+  [dir="rtl"] .eyebrow{letter-spacing:0}
+  [dir="rtl"] .brand{letter-spacing:0}
+  @media (max-width:900px){
+    .grid-3,.quotes,.plans,.contact{grid-template-columns:1fr}
+    .coach{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    #burger{display:inline-flex;align-items:center;justify-content:center}
+    nav#nav{position:absolute;inset:68px 0 auto 0;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:18px 22px;gap:14px;display:none}
+    nav#nav.open{display:flex}
+    .bar{gap:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span data-en="FORGE" data-ar="فورج">FORGE</span><small data-en="Personal training" data-ar="تدريب شخصي">Personal training</small></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#programs" data-en="Programs" data-ar="البرامج">Programs</a>
+      <a href="#schedule" data-en="Schedule" data-ar="المواعيد">Schedule</a>
+      <a href="#coach" data-en="Coach" data-ar="المدرب">Coach</a>
+      <a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="lang-toggle" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button class="icon-btn" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+      <a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Book a session" data-ar="احجز حصة">Book a session</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" style="border-top:none">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Alexandria · One coach, small groups" data-ar="الإسكندرية · مدرب واحد ومجموعات صغيرة">Alexandria · One coach, small groups</p>
+      <h1 data-en="Train like it &lt;em&gt;matters&lt;/em&gt;." data-ar="اتمرن &lt;em&gt;بجدية&lt;/em&gt;.">Train like it <em>matters</em>.</h1>
+      <p class="lede" data-en="Strength and barbell work, conditioning that fits your week, and mobility so you keep going. Every session is coached, planned and written down — no machines to figure out on your own." data-ar="تمرين قوة وبار، وكارديو يناسب أسبوعك، وإطالة تخليك تكمل. كل حصة بقيادة المدرب ومكتوبة ومخططة — مش أجهزة تسيبك تتوه لوحدك.">Strength and barbell work, conditioning that fits your week, and mobility so you keep going. Every session is coached, planned and written down — no machines to figure out on your own.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Book a free first session" data-ar="احجز أول حصة مجاناً">Book a free first session</a>
+        <a class="btn btn-ghost" href="#programs" data-en="See the programs" data-ar="شوف البرامج">See the programs</a>
+      </div>
+      <div class="stats">
+        <div><strong data-en="11 yrs" data-ar="١١ سنة">11 yrs</strong><span data-en="Coaching" data-ar="خبرة تدريب">Coaching</span></div>
+        <div><strong data-en="340+" data-ar="+٣٤٠">340+</strong><span data-en="Clients coached" data-ar="متدرّب">Clients coached</span></div>
+        <div><strong data-en="4 max" data-ar="٤ كحد أقصى">4 max</strong><span data-en="Per session" data-ar="في الحصة">Per session</span></div>
+        <div><strong data-en="6 days" data-ar="٦ أيام">6 days</strong><span data-en="Open weekly" data-ar="في الأسبوع">Open weekly</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2 data-en="Three ways to train" data-ar="ثلاث طرق للتمرين">Three ways to train</h2>
+      <p class="sub" data-en="Pick the one that matches your goal. If you are not sure, the first session is where we decide together." data-ar="اختار اللي يناسب هدفك. ولو مش متأكد، أول حصة بنقرر فيها مع بعض.">Pick the one that matches your goal. If you are not sure, the first session is where we decide together.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="badge" aria-hidden="true">01</div>
+          <h3 data-en="Strength &amp; barbell" data-ar="قوة وبار">Strength &amp; barbell</h3>
+          <p data-en="Squat, press, hinge and pull, taught properly and loaded gradually. The base for everything else." data-ar="سكوات وضغط وسحب ورفعة، بتعليم صح وبأوزان بتزيد بالتدريج. الأساس لأي حاجة تانية.">Squat, press, hinge and pull, taught properly and loaded gradually. The base for everything else.</p>
+        </article>
+        <article class="card">
+          <div class="badge" aria-hidden="true">02</div>
+          <h3 data-en="Fat loss &amp; conditioning" data-ar="خسارة دهون وكارديو">Fat loss &amp; conditioning</h3>
+          <p data-en="Short, hard sessions built around your week, plus simple food guidance you can actually keep." data-ar="حصص قصيرة وشديدة مبنية على أسبوعك، مع إرشاد أكل بسيط تقدر تكمل عليه.">Short, hard sessions built around your week, plus simple food guidance you can actually keep.</p>
+        </article>
+        <article class="card">
+          <div class="badge" aria-hidden="true">03</div>
+          <h3 data-en="Mobility &amp; return to training" data-ar="إطالة ورجوع للتمرين">Mobility &amp; return to training</h3>
+          <p data-en="For stiff backs, old injuries and desk days. Slow work that gets you back under the bar safely." data-ar="لظهر متيبس وإصابات قديمة وأيام المكتب. شغل هادي يرجّعك للبار بأمان.">For stiff backs, old injuries and desk days. Slow work that gets you back under the bar safely.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <h2 data-en="The week" data-ar="الأسبوع">The week</h2>
+      <p class="sub" data-en="Sessions run in small groups of four. Times below are the current studio schedule." data-ar="الحصص في مجموعات صغيرة من أربعة. المواعيد دي جدول الاستوديو الحالي.">Sessions run in small groups of four. Times below are the current studio schedule.</p>
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th data-en="Day" data-ar="اليوم">Day</th>
+            <th data-en="Morning" data-ar="صباحاً">Morning</th>
+            <th data-en="Evening" data-ar="مساءً">Evening</th>
+            <th data-en="Focus" data-ar="التركيز">Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-en="Saturday" data-ar="السبت">Saturday</td><td>7:00</td><td>18:30</td><td><b data-en="Strength" data-ar="قوة">Strength</b></td></tr>
+          <tr><td data-en="Sunday" data-ar="الأحد">Sunday</td><td>7:00</td><td>19:30</td><td><b data-en="Conditioning" data-ar="كارديو">Conditioning</b></td></tr>
+          <tr><td data-en="Monday" data-ar="الاثنين">Monday</td><td>—</td><td>18:30</td><td><b data-en="Strength" data-ar="قوة">Strength</b></td></tr>
+          <tr><td data-en="Tuesday" data-ar="الثلاثاء">Tuesday</td><td>7:00</td><td>19:30</td><td><b data-en="Mobility" data-ar="إطالة">Mobility</b></td></tr>
+          <tr><td data-en="Wednesday" data-ar="الأربعاء">Wednesday</td><td>—</td><td>18:30</td><td><b data-en="Strength" data-ar="قوة">Strength</b></td></tr>
+          <tr><td data-en="Thursday" data-ar="الخميس">Thursday</td><td>7:00</td><td>—</td><td><b data-en="Conditioning" data-ar="كارديو">Conditioning</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="coach">
+    <div class="wrap coach">
+      <div class="portrait" role="img" aria-label="Coach portrait placeholder" data-en="Portrait placeholder — replace with the coach's photo" data-ar="صورة مؤقتة — استبدلها بصورة المدرب">Portrait placeholder — replace with the coach's photo</div>
+      <div>
+        <h2 data-en="Karim Halim, head coach" data-ar="كريم حليم، المدرب المسؤول">Karim Halim, head coach</h2>
+        <p class="sub" data-en="Eleven years coaching in Alexandria, a strength and conditioning certificate, and a stubborn belief that the best program is the one you actually finish." data-ar="أحد عشر عاماً في التدريب في الإسكندرية، شهادة في القوة والتكييف البدني، واقتناع عنيد إن أفضل برنامج هو اللي تكمله فعلاً.">Eleven years coaching in Alexandria, a strength and conditioning certificate, and a stubborn belief that the best program is the one you actually finish.</p>
+        <p class="sub" data-en="Every client gets a written plan, a log to track lifts, and a monthly review where we change what is not working. No shouting, no fads, no supplements to buy." data-ar="كل متدرّب بياخد خطة مكتوبة وسجل يتابع فيه أوزانه ومراجعة شهرية بنغيّر فيها اللي مش نافع. من غير زعيق ولا ترندات ولا مكملات تشتريها.">Every client gets a written plan, a log to track lifts, and a monthly review where we change what is not working. No shouting, no fads, no supplements to buy.</p>
+        <a class="btn btn-ghost" href="#contact" data-en="Ask a question" data-ar="اسأل سؤال">Ask a question</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="wrap">
+      <h2 data-en="What clients say" data-ar="المتدرّبون بيقولوا إيه">What clients say</h2>
+      <p class="sub" data-en="Sample reviews for the template. Replace them with real ones before publishing." data-ar="آراء تجريبية للقالب. استبدلها بآراء حقيقية قبل النشر.">Sample reviews for the template. Replace them with real ones before publishing.</p>
+      <div class="quotes">
+        <blockquote><p data-en="“I had never touched a barbell. Four months later I squat more than my bodyweight and my back stopped hurting at work.”" data-ar="«عمري ما لمست بار. بعد أربع شهور بسكوات أكتر من وزني وضهري بطّل يوجعني في الشغل.»">“I had never touched a barbell. Four months later I squat more than my bodyweight and my back stopped hurting at work.”</p><footer data-en="Nour — 29" data-ar="نور — ٢٩">Nour — 29</footer></blockquote>
+        <blockquote><p data-en="“Two sessions a week, food I actually eat, and I dropped 9 kg without feeling like I was on a diet.”" data-ar="«حصتين في الأسبوع وأكل أنا باكله فعلاً، وخسيت ٩ كيلو من غير ما أحس إني في دايت.»">“Two sessions a week, food I actually eat, and I dropped 9 kg without feeling like I was on a diet.”</p><footer data-en="Hassan — 34" data-ar="حسن — ٣٤">Hassan — 34</footer></blockquote>
+        <blockquote><p data-en="“He writes everything down and remembers your numbers. That is the whole difference.”" data-ar="«بيكتب كل حاجة وبيفتكر أرقامك. ده الفرق كله.»">“He writes everything down and remembers your numbers. That is the whole difference.”</p><footer data-en="Mariam — 41" data-ar="مريم — ٤١">Mariam — 41</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 data-en="Plans" data-ar="الخطط">Plans</h2>
+      <p class="sub" data-en="Prices are sample content for the template. Cancel any time; sessions are paid monthly." data-ar="الأسعار محتوى تجريبي للقالب. تقدر تلغي في أي وقت؛ الحصص بتتدفع شهرياً.">Prices are sample content for the template. Cancel any time; sessions are paid monthly.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3 data-en="Starter" data-ar="البداية">Starter</h3>
+          <div class="price">1 200 <small data-en="EGP / month" data-ar="جنيه / شهر">EGP / month</small></div>
+          <ul>
+            <li data-en="One coached session a week" data-ar="حصة واحدة أسبوعياً مع المدرب">One coached session a week</li>
+            <li data-en="Written monthly plan" data-ar="خطة شهرية مكتوبة">Written monthly plan</li>
+            <li data-en="WhatsApp check-in" data-ar="متابعة على واتساب">WhatsApp check-in</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Start with Starter" data-ar="ابدأ بالبداية">Start with Starter</a>
+        </article>
+        <article class="plan featured">
+          <h3 data-en="Standard" data-ar="القياسية">Standard</h3>
+          <div class="price">2 400 <small data-en="EGP / month" data-ar="جنيه / شهر">EGP / month</small></div>
+          <ul>
+            <li data-en="Three coached sessions a week" data-ar="ثلاث حصص أسبوعياً مع المدرب">Three coached sessions a week</li>
+            <li data-en="Written plan and lift log" data-ar="خطة مكتوبة وسجل أوزان">Written plan and lift log</li>
+            <li data-en="Food guidance, no supplements" data-ar="إرشاد أكل، بدون مكملات">Food guidance, no supplements</li>
+            <li data-en="Monthly review" data-ar="مراجعة شهرية">Monthly review</li>
+          </ul>
+          <a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Choose Standard" data-ar="اختار القياسية">Choose Standard</a>
+        </article>
+        <article class="plan">
+          <h3 data-en="Unlimited" data-ar="غير محدود">Unlimited</h3>
+          <div class="price">3 600 <small data-en="EGP / month" data-ar="جنيه / شهر">EGP / month</small></div>
+          <ul>
+            <li data-en="All open sessions" data-ar="كل الحصص المتاحة">All open sessions</li>
+            <li data-en="Weekly review and adjustments" data-ar="مراجعة وتعديل أسبوعي">Weekly review and adjustments</li>
+            <li data-en="Priority booking" data-ar="أولوية في الحجز">Priority booking</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Go unlimited" data-ar="خد غير محدود">Go unlimited</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 data-en="Come and see the studio" data-ar="تعالى شوف الاستوديو">Come and see the studio</h2>
+      <p class="sub" data-en="The first session is free. Message on WhatsApp, or call during opening hours." data-ar="أول حصة مجانية. ابعت على واتساب أو اتصل في مواعيد العمل.">The first session is free. Message on WhatsApp, or call during opening hours.</p>
+      <div class="contact">
+        <div class="card">
+          <h3 data-en="WhatsApp" data-ar="واتساب">WhatsApp</h3>
+          <p><a href="https://wa.me/201000000000" rel="noopener noreferrer">+20 100 000 0000</a></p>
+        </div>
+        <div class="card">
+          <h3 data-en="Phone" data-ar="تليفون">Phone</h3>
+          <p><a href="tel:+201000000000">+20 100 000 0000</a></p>
+        </div>
+        <div class="card">
+          <h3 data-en="Studio" data-ar="الاستوديو">Studio</h3>
+          <p data-en="12 El Horreya Rd, Alexandria · Sat–Thu, 6 am – 9 pm" data-ar="١٢ شارع الحرية، الإسكندرية · السبت–الخميس، ٦ص–٩م">12 El Horreya Rd, Alexandria · Sat–Thu, 6 am – 9 pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="notice" data-en="Sample content: names, prices, reviews and schedule are placeholders for this template. The coach portrait is a placeholder block, not a photo. Replace everything before publishing." data-ar="محتوى تجريبي: الأسماء والأسعار والآراء والمواعيد كلها أمثلة في القالب. صورة المدرب مكان مؤقت مش صورة حقيقية. استبدل كل حاجة قبل النشر.">Sample content: names, prices, reviews and schedule are placeholders for this template. The coach portrait is a placeholder block, not a photo. Replace everything before publishing.</div>
+    <div class="row">
+      <span data-en="© Forge Personal Training — template" data-ar="© فورج للتدريب الشخصي — قالب">© Forge Personal Training — template</span>
+      <span data-en="Licence: one business site, unlimited edits, no resale of the template." data-ar="الترخيص: موقع واحد لنشاط واحد، تعديلات غير محدودة، بدون إعادة بيع القالب.">Licence: one business site, unlimited edits, no resale of the template.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
