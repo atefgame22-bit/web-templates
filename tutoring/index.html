@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="STEP UP — tutoring centre website template. Subjects, tutors, timetable, pricing and booking. Responsive, English and Arabic.">
+<title>STEP UP — Tutoring Centre Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23233c8f'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23ffd43b' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#182240; --mute:#5c6784; --blue:#233c8f; --yellow:#ffd43b; --sky:#dbe6ff; --green:#1f9d6b;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--blue);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(244,246,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid #e2e8f4}
+.bar{display:flex;align-items:center;gap:18px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.02em;font-size:1.15rem}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--blue);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.brand small{display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}
+nav#nav{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+nav#nav a{text-decoration:none;font-weight:700;font-size:.86rem;color:var(--mute)}
+nav#nav a:hover{color:var(--blue)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{background:var(--blue);color:#fff;border:0;border-radius:999px;width:42px;height:34px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+#burger{display:none;background:transparent;border:2px solid var(--ink);border-radius:10px;width:42px;height:34px;font-weight:800;cursor:pointer}
+.hero{padding:52px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#3a2c00;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px;font-weight:900}
+h1 mark{background:var(--yellow);color:inherit;padding:0 .12em;border-radius:6px}
+.lede{max-width:46ch;color:var(--mute);margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:800;font-size:.9rem;border:2px solid var(--blue)}
+.btn.y{background:var(--yellow);color:#3a2c00;border-color:var(--yellow)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid #e2e8f4}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:.8rem;color:var(--mute);font-weight:600}
+.stat.hi{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stat.hi span{color:#c3d0f5}
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;margin:0;font-weight:900}
+.sec-head p{margin:0;color:var(--mute);max-width:44ch;font-size:.95rem}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.subject{background:var(--card);border:1px solid #e2e8f4;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px}
+.subject .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--sky);color:var(--blue)}
+.subject h3{margin:6px 0 0;font-size:1.05rem}
+.subject p{margin:0;color:var(--mute);font-size:.9rem}
+.subject .grades{margin-top:auto;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.tutors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tutor{background:var(--card);border:1px solid #e2e8f4;border-radius:var(--r);padding:22px;text-align:center}
+.tutor .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--blue)}
+.tutor h3{margin:0 0 4px;font-size:1rem}
+.tutor p{margin:0;color:var(--mute);font-size:.86rem}
+.tutor .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tutor .tags span{background:var(--sky);color:var(--blue);font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.price-table{background:var(--card);border:1px solid #e2e8f4;border-radius:var(--r);overflow:hidden}
+.price-row{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:12px;padding:16px 22px;border-bottom:1px solid #eef2f9;align-items:center;font-size:.92rem}
+.price-row:last-child{border-bottom:0}
+.price-row.head{background:#f8faff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.price-row b{font-size:1rem}
+.price-row .free{color:var(--green);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid #e2e8f4;border-radius:var(--r);padding:22px}
+.step i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--yellow);color:#3a2c00;font-weight:900;font-style:normal;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:1rem}
+.step p{margin:0;color:var(--mute);font-size:.9rem}
+.cta{background:var(--blue);color:#fff;border-radius:26px;padding:38px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}
+.cta p{margin:0;color:#c3d0f5;max-width:48ch}
+footer.site{padding:30px 0 44px;color:var(--mute);font-size:.85rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .subjects,.tutors,.steps{grid-template-columns:1fr 1fr}
+  .price-row{grid-template-columns:1.2fr .8fr .8fr;font-size:.86rem}
+  .price-row span:nth-child(4){display:none}
+  .price-row.head span:nth-child(4){display:none}
+}
+@media (max-width:720px){
+  .subjects,.tutors,.steps,.stat-cards{grid-template-columns:1fr}
+  nav#nav{position:absolute;inset:72px 0 auto;background:var(--card);border-bottom:1px solid #e2e8f4;flex-direction:column;align-items:flex-start;gap:0;padding:6px 5vw 14px;display:none}
+  nav#nav.open{display:flex}
+  nav#nav a{padding:12px 0;width:100%}
+  #burger{display:block;margin-inline-start:auto}
+  .tools{margin-inline-start:0}
+  .price-row{grid-template-columns:1fr 1fr;row-gap:4px}
+  .price-row span:nth-child(4){display:block}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="dot">S</span><span>STEP UP<small data-en="Tutoring centre" data-ar="سنتر دروس">Tutoring centre</small></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#subjects" data-en="Subjects" data-ar="المواد">Subjects</a>
+      <a href="#tutors" data-en="Tutors" data-ar="المدرسين">Tutors</a>
+      <a href="#prices" data-en="Prices" data-ar="الأسعار">Prices</a>
+      <a href="#book" data-en="Book a trial" data-ar="احجز حصة تجريبية">Book a trial</a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <p class="pill" data-en="Groups of 6, not 60" data-ar="مجموعات ٦ طلاب، مش ٦٠">Groups of 6, not 60</p>
+        <h1><span data-en="Maths stops being scary when" data-ar="الرياضيات بتبطّل تخوّف لما">Maths stops being scary when</span> <mark data-en="someone explains it twice." data-ar="حد يشرحها تاني.">someone explains it twice.</mark></h1>
+        <p class="lede" data-en="Thanaweya, IGCSE and university first year. Six students per group, one whiteboard, and a tutor who will not move on until everyone in the room has it." data-ar="ثانوية عامة وIGCSE وأولى جامعة. ست طلاب في المجموعة، سبورة واحدة، ومدرس مش بيكمّل غير لما الكل يفهم.">Thanaweya, IGCSE and university first year. Six students per group, one whiteboard, and a tutor who will not move on until everyone has it.</p>
+        <p>
+          <a class="btn" href="#book" data-en="Book a free trial" data-ar="احجز تجريبية مجاناً">Book a free trial</a>
+          <a class="btn line" href="#prices" data-en="See prices" data-ar="شوف الأسعار">See prices</a>
+        </p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat"><b>6</b><span data-en="students per group" data-ar="طلاب في المجموعة">students per group</span></div>
+        <div class="stat hi"><b>94%</b><span data-en="passed their target grade" data-ar="وصلوا للدرجة اللي كانوا عايزينها">passed their target grade</span></div>
+        <div class="stat"><b>11</b><span data-en="years teaching" data-ar="سنة تدريس">years teaching</span></div>
+        <div class="stat"><b>1</b><span data-en="free trial session" data-ar="حصة تجريبية مجانية">free trial session</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="subjects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="What we teach" data-ar="بنشرح إيه">What we teach</h2>
+        <p data-en="Six subjects. If yours is not here, ask: we add a group when four students want the same thing." data-ar="ست مواد. لو مادتك مش موجودة اسأل: بنفتح مجموعة لما ٤ طلاب يطلبوا نفس الحاجة.">Six subjects. If yours is not here, ask.</p>
+      </div>
+      <div class="subjects">
+        <article class="subject"><span class="ico" aria-hidden="true">∑</span><h3 data-en="Mathematics" data-ar="رياضيات">Mathematics</h3><p data-en="Algebra, calculus and geometry, from the first secondary year to Thanaweya." data-ar="جبر وتفاضل وهندسة، من أولى ثانوي للثانوية العامة.">Algebra, calculus and geometry, from the first secondary year to Thanaweya.</p><p class="grades" data-en="Sec 1 – Sec 3" data-ar="أولى – ثالثة ثانوي">Sec 1 – Sec 3</p></article>
+        <article class="subject"><span class="ico" aria-hidden="true">⚛</span><h3 data-en="Physics" data-ar="فيزياء">Physics</h3><p data-en="Mechanics, electricity and the past papers, worked line by line." data-ar="ميكانيكا وكهرباء وأسئلة السنوات، سطر بسطر.">Mechanics, electricity and the past papers, worked line by line.</p><p class="grades" data-en="Sec 2 – Sec 3" data-ar="تانية – ثالثة ثانوي">Sec 2 – Sec 3</p></article>
+        <article class="subject"><span class="ico" aria-hidden="true">⚗</span><h3 data-en="Chemistry" data-ar="كيمياء">Chemistry</h3><p data-en="Organic, inorganic and the calculations students lose marks on." data-ar="عضوية وغير عضوية والحسابات اللي الطلاب بيخسروا فيها درجات.">Organic, inorganic and the calculations students lose marks on.</p><p class="grades" data-en="Sec 2 – Sec 3" data-ar="تانية – ثالثة ثانوي">Sec 2 – Sec 3</p></article>
+        <article class="subject"><span class="ico" aria-hidden="true">EN</span><h3 data-en="English" data-ar="إنجليزي">English</h3><p data-en="Writing, comprehension and speaking, for school and for IGCSE." data-ar="كتابة وفهم ومحادثة، للمدرسة ولـIGCSE.">Writing, comprehension and speaking, for school and for IGCSE.</p><p class="grades" data-en="Prep 3 – Sec 3" data-ar="ثالثة إعدادي – ثالثة ثانوي">Prep 3 – Sec 3</p></article>
+        <article class="subject"><span class="ico" aria-hidden="true">IG</span><h3 data-en="IGCSE Maths" data-ar="رياضيات IGCSE">IGCSE Maths</h3><p data-en="Extended and core, with the calculator papers drilled properly." data-ar="Extended وCore، مع تدريب حقيقي على أوراق الآلة الحاسبة.">Extended and core, with the calculator papers drilled properly.</p><p class="grades" data-en="Year 10 – Year 11" data-ar="سنة ١٠ – سنة ١١">Year 10 – Year 11</p></article>
+        <article class="subject"><span class="ico" aria-hidden="true">01</span><h3 data-en="First-year university" data-ar="أولى جامعة">First-year university</h3><p data-en="Calculus 1 and linear algebra for engineering and science students." data-ar="تفاضل ١ وجبر خطي لطلاب الهندسة والعلوم.">Calculus 1 and linear algebra for engineering and science students.</p><p class="grades" data-en="Term 1 – Term 2" data-ar="ترم ١ – ترم ٢">Term 1 – Term 2</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tutors">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Who teaches" data-ar="مين بيدرّس">Who teaches</h2>
+        <p data-en="Three tutors, all still teaching in schools or working in the field. Nobody here is reading from a book for the first time." data-ar="تلاتة مدرسين، كلهم لسه بيدرّسوا في مدارس أو شغالين في المجال. محدش هنا بيقرأ من الكتاب لأول مرة.">Three tutors, all still teaching in schools or working in the field.</p>
+      </div>
+      <div class="tutors">
+        <article class="tutor"><div class="av" aria-hidden="true">NA</div><h3 data-en="Nour Adel" data-ar="نور عادل">Nour Adel</h3><p data-en="Maths and IGCSE. 9 years, ex-language school." data-ar="رياضيات وIGCSE. ٩ سنين، مدرسة لغات سابقة.">Maths and IGCSE. 9 years, ex-language school.</p><div class="tags"><span data-en="Maths" data-ar="رياضيات">Maths</span><span>IGCSE</span></div></article>
+        <article class="tutor"><div class="av" aria-hidden="true">HS</div><h3 data-en="Hassan Sabry" data-ar="حسن صبري">Hassan Sabry</h3><p data-en="Physics and mechanics. Engineer, teaches evenings." data-ar="فيزياء وميكانيكا. مهندس، بيدرّس بالليل.">Physics and mechanics. Engineer, teaches evenings.</p><div class="tags"><span data-en="Physics" data-ar="فيزياء">Physics</span><span data-en="Mechanics" data-ar="ميكانيكا">Mechanics</span></div></article>
+        <article class="tutor"><div class="av" aria-hidden="true">MA</div><h3 data-en="Menna Ashraf" data-ar="منة أشرف">Menna Ashraf</h3><p data-en="Chemistry and English. 6 years, lab background." data-ar="كيمياء وإنجليزي. ٦ سنين، خبرة معامل.">Chemistry and English. 6 years, lab background.</p><div class="tags"><span data-en="Chemistry" data-ar="كيمياء">Chemistry</span><span data-en="English" data-ar="إنجليزي">English</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Prices, in full" data-ar="الأسعار كاملة">Prices, in full</h2>
+        <p data-en="Per month, four sessions, paid at the start of the month. No registration fee, no book fee, no surprise at the end." data-ar="في الشهر، ٤ حصص، بتتدفع أول الشهر. لا رسوم تسجيل، لا فلوس كتب، ولا مفاجآت في الآخر.">Per month, four sessions, paid at the start of the month.</p>
+      </div>
+      <div class="price-table">
+        <div class="price-row head"><span data-en="Group" data-ar="المجموعة">Group</span><span data-en="Sessions" data-ar="الحصص">Sessions</span><span data-en="Length" data-ar="المدة">Length</span><span data-en="Per month" data-ar="في الشهر">Per month</span></div>
+        <div class="price-row"><b data-en="Group of 6" data-ar="مجموعة ٦">Group of 6</b><span>4</span><span data-en="90 min" data-ar="٩٠ دقيقة">90 min</span><b>900 EGP</b></div>
+        <div class="price-row"><b data-en="Group of 3" data-ar="مجموعة ٣">Group of 3</b><span>4</span><span data-en="90 min" data-ar="٩٠ دقيقة">90 min</span><b>1,400 EGP</b></div>
+        <div class="price-row"><b data-en="One to one" data-ar="واحد لواحد">One to one</b><span>4</span><span data-en="60 min" data-ar="٦٠ دقيقة">60 min</span><b>2,200 EGP</b></div>
+        <div class="price-row"><b data-en="Trial session" data-ar="حصة تجريبية">Trial session</b><span>1</span><span data-en="90 min" data-ar="٩٠ دقيقة">90 min</span><span class="free" data-en="Free" data-ar="مجاناً">Free</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="How booking works" data-ar="الحجز بيمشي إزاي">How booking works</h2>
+        <p data-en="Three steps, and the trial costs nothing. If the group is not right for you, say so at the end of the trial and that is the end of it." data-ar="تلات خطوات، والتجريبية مجاناً. لو المجموعة مش مناسبة قول في آخر الحصة وخلاص.">Three steps, and the trial costs nothing.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><i>1</i><h3 data-en="Message us" data-ar="ابعتلنا">Message us</h3><p data-en="Send the subject, the year and the school. We reply with the group that fits and the times." data-ar="ابعت المادة والسنة والمدرسة. بنرد بالمجموعة المناسبة والمواعيد.">Send the subject, the year and the school.</p></div>
+        <div class="step"><i>2</i><h3 data-en="Come to a trial" data-ar="احضر تجريبية">Come to a trial</h3><p data-en="One free 90-minute session with the real group, not a private interview." data-ar="حصة ٩٠ دقيقة مجانية مع المجموعة الحقيقية، مش مقابلة خاصة.">One free 90-minute session with the real group.</p></div>
+        <div class="step"><i>3</i><h3 data-en="Decide at the door" data-ar="قرر عند الباب">Decide at the door</h3><p data-en="Pay for the month if it works. If not, you owe nothing and we will suggest another centre." data-ar="ادفع الشهر لو ناسبك. لو لأ، مش عليك حاجة وهنرشحلك سنتر تاني.">Pay for the month if it works. If not, you owe nothing.</p></div>
+      </div>
+      <div class="cta" style="margin-top:26px">
+        <div>
+          <h2 data-en="Next groups start in two weeks" data-ar="المجموعات الجديدة بتبدأ بعد أسبوعين">Next groups start in two weeks</h2>
+          <p data-en="WhatsApp is fastest. Send the subject and the year, and we will tell you the free slots." data-ar="واتساب أسرع. ابعت المادة والسنة، وهنقولك المواعيد الفاضية.">WhatsApp is fastest. Send the subject and the year.</p>
+        </div>
+        <p style="margin:0">
+          <a class="btn y" href="https://wa.me/201000000000" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn" style="background:transparent;border-color:#fff" href="tel:+201000000000">0100 000 0000</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-en="STEP UP — sample website template. Every subject, tutor, price and result here is placeholder content, not a real centre." data-ar="ستيب أب — قالب موقع تجريبي. كل مادة ومدرس وسعر ونتيجة هنا محتوى تجريبي، وليس سنتر حقيقي.">STEP UP — sample website template. Every tutor, price and result is placeholder content.</p>
+    <p><a href="#top" data-en="Back to top" data-ar="لأعلى الصفحة">Back to top</a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
