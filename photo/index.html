@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="NORTHLIGHT — photography portfolio website template. Selected work, about, packages and contact. Responsive, English and Arabic.">
+<title>NORTHLIGHT — Photography Portfolio Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f4f0'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23191716' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f4f0; --ink:#191716; --mute:#6f6862; --line:#d9d3ca; --accent:#8a5a2b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(246,244,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:70px}
+.brand{font-family:var(--serif);font-size:1.15rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+.brand span{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.28em;color:var(--mute);margin-top:2px}
+nav#nav{margin-inline-start:auto;display:flex;align-items:center;gap:26px}
+nav#nav a{text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+nav#nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--ink)}
+#burger{display:none;background:transparent;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:1rem;cursor:pointer}
+.hero{padding:88px 0 54px}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin:0 0 22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 26px;max-width:18ch}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{max-width:52ch;color:var(--mute);font-size:1.05rem;margin:0 0 34px}
+.meta{display:flex;flex-wrap:wrap;gap:14px 40px;border-top:1px solid var(--line);padding-top:22px;font-size:.86rem;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-weight:600;letter-spacing:.02em}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:34px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--mute);font-size:.9rem;max-width:42ch}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:3px;min-height:260px;display:flex;align-items:flex-end;text-decoration:none;isolation:isolate}
+.tile:before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .6s ease}
+.tile:hover:before{transform:scale(1.04)}
+.tile figcaption{background:linear-gradient(to top,rgba(12,10,9,.72),rgba(12,10,9,0));color:#fff;padding:46px 18px 16px;width:100%;font-size:.9rem}
+.tile figcaption b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:.01em}
+.tile figcaption span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+.t1{grid-column:span 7;min-height:420px}
+.t2{grid-column:span 5;min-height:420px}
+.t3{grid-column:span 4}
+.t4{grid-column:span 4}
+.t5{grid-column:span 4}
+.t6{grid-column:span 5;min-height:340px}
+.t7{grid-column:span 7;min-height:340px}
+.t1:before{background:radial-gradient(120% 90% at 20% 10%,#c9a37a 0%,#7b4b2a 45%,#2b1a12 100%)}
+.t2:before{background:linear-gradient(160deg,#cfd6cf 0%,#7f8f86 40%,#243029 100%)}
+.t3:before{background:radial-gradient(90% 120% at 80% 20%,#e8dcc8 0%,#b58f63 55%,#3a2a1c 100%)}
+.t4:before{background:linear-gradient(200deg,#dfe3ea 0%,#8d97a8 45%,#2a3038 100%)}
+.t5:before{background:radial-gradient(100% 100% at 30% 80%,#e6c9c1 0%,#a4705f 50%,#33201b 100%)}
+.t6:before{background:linear-gradient(120deg,#d8cfc1 0%,#8b8172 45%,#221f1a 100%)}
+.t7:before{background:radial-gradient(120% 120% at 70% 30%,#cbd8d9 0%,#6f8b8e 50%,#1c2626 100%)}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about p{color:var(--mute);margin:0 0 18px}
+.about p strong{color:var(--ink);font-weight:600}
+.frame{aspect-ratio:4/5;border-radius:3px;background:radial-gradient(120% 100% at 30% 20%,#e3d9c9,#9a8873 60%,#2c2620);position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.frame small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pack{border:1px solid var(--line);border-radius:3px;padding:26px 22px;background:#fffdfa}
+.pack h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 6px}
+.pack .price{font-size:1.6rem;letter-spacing:-.01em;margin:10px 0 14px}
+.pack ul{list-style:none;padding:0;margin:0 0 20px;color:var(--mute);font-size:.92rem}
+.pack li{padding:6px 0;border-bottom:1px solid #eee8e0}
+.pack li:last-child{border-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);background:transparent;transition:background .2s ease,color .2s ease}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line);padding-top:48px}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:.95rem}
+.contact dt{color:var(--mute);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;align-self:center}
+.contact dd{margin:0}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:.82rem}
+footer .note{max-width:70ch}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px}
+[dir="rtl"] .brand span{letter-spacing:.1em}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .t1,.t2,.t6,.t7{grid-column:span 6;min-height:300px}
+  .t3,.t4,.t5{grid-column:span 3;min-height:220px}
+  .about,.contact{grid-template-columns:1fr;gap:34px}
+  .packs{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  nav#nav{position:absolute;inset:70px 0 auto 0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:0 4vw;display:none}
+  nav#nav.open{display:flex}
+  nav#nav a{padding:14px 0;width:100%;border-bottom:1px solid var(--line)}
+  #burger{display:block}
+  .tools{margin-inline-start:auto}
+  .hero{padding:56px 0 36px}
+  .t3,.t4,.t5{grid-column:span 6}
+  section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Northlight<span data-en="Photography" data-ar="تصوير">Photography</span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="#about" data-en="About" data-ar="نبذة">About</a>
+      <a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button id="burger" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Alexandria · available for commissions" data-ar="الإسكندرية · متاح للتصوير">Alexandria · available for commissions</p>
+      <h1 data-en="Light, quiet, and a little <em>unexpected</em>." data-ar="ضوء هادي، وتفصيلة <em>مش متوقعة</em>.">Light, quiet, and a little <em>unexpected</em>.</h1>
+      <p class="lede" data-en="Portraits, interiors and editorial work shot on natural light. I keep the set small, the pace slow and the editing honest: nothing that was not there." data-ar="بورتريهات وديكورات وتصوير تحريري بضوء طبيعي. الفريق صغير، والإيقاع هادي، والتعديل صادق: مفيش حاجة مش موجودة في المكان.">Portraits, interiors and editorial work shot on natural light. I keep the set small, the pace slow and the editing honest: nothing that was not there.</p>
+      <div class="meta">
+        <div><b data-en="12 years" data-ar="١٢ سنة">12 years</b><span data-en="behind the camera" data-ar="خلف الكاميرا">behind the camera</span></div>
+        <div><b data-en="180+ shoots" data-ar="أكثر من ١٨٠ جلسة">180+ shoots</b><span data-en="weddings, brands, homes" data-ar="أفراح وبراندات وبيوت">weddings, brands, homes</span></div>
+        <div><b data-en="3 weeks" data-ar="٣ أسابيع">3 weeks</b><span data-en="average delivery" data-ar="متوسط التسليم">average delivery</span></div>
+        <div><b data-en="Alexandria + Cairo" data-ar="الإسكندرية والقاهرة">Alexandria + Cairo</b><span data-en="travel by arrangement" data-ar="السفر بالاتفاق">travel by arrangement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Selected work" data-ar="أعمال مختارة">Selected work</h2>
+        <p data-en="Each frame below is a colour placeholder, not a photograph. Drop your own images in and the grid keeps its shape." data-ar="كل إطار تحت ده بديل لوني مش صورة حقيقية. حط صورك وهو يحافظ على نفس التقسيم.">Each frame below is a colour placeholder, not a photograph. Drop your own images in and the grid keeps its shape.</p>
+      </div>
+      <div class="grid">
+        <figure class="tile t1"><figcaption><span data-en="Editorial" data-ar="تحريري">Editorial</span><b data-en="Salt &amp; Stone" data-ar="ملح وحجر">Salt &amp; Stone</b></figcaption></figure>
+        <figure class="tile t2"><figcaption><span data-en="Portrait" data-ar="بورتريه">Portrait</span><b data-en="Mariam, in the studio" data-ar="مريم، في الاستوديو">Mariam, in the studio</b></figcaption></figure>
+        <figure class="tile t3"><figcaption><span data-en="Interior" data-ar="ديكور">Interior</span><b data-en="Apartment 4" data-ar="شقة ٤">Apartment 4</b></figcaption></figure>
+        <figure class="tile t4"><figcaption><span data-en="Brand" data-ar="براند">Brand</span><b data-en="Cedar Coffee" data-ar="سيدر كوفي">Cedar Coffee</b></figcaption></figure>
+        <figure class="tile t5"><figcaption><span data-en="Wedding" data-ar="أفراح">Wedding</span><b data-en="Dina &amp; Omar" data-ar="دينا وعمر">Dina &amp; Omar</b></figcaption></figure>
+        <figure class="tile t6"><figcaption><span data-en="Documentary" data-ar="وثائقي">Documentary</span><b data-en="The last workshop" data-ar="الورشة الأخيرة">The last workshop</b></figcaption></figure>
+        <figure class="tile t7"><figcaption><span data-en="Landscape" data-ar="طبيعة">Landscape</span><b data-en="Coast road, 6 a.m." data-ar="طريق الساحل، ٦ الصبح">Coast road, 6 a.m.</b></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 data-en="About" data-ar="نبذة">About</h2>
+        <p data-en="I am a photographer working between Alexandria and Cairo. Most of my work is people in places they actually use: homes, workshops, kitchens, the corner of a studio with the good window." data-ar="أنا مصور بشتغل بين الإسكندرية والقاهرة. أغلب شغلي ناس في أماكنهم الحقيقية: بيوت وورش ومطابخ وركن في استوديو فيه شباك حلو.">I am a photographer working between Alexandria and Cairo. Most of my work is people in places they actually use: homes, workshops, kitchens, the corner of a studio with the good window.</p>
+        <p data-en="I shoot natural light wherever it works and bring one light when it does not. I edit for skin, texture and colour, not for a trend, so the pictures still look right in five years." data-ar="بصور بضوء طبيعي لما ينفع، وبجيب إضاءة واحدة لما ما ينفعش. بعدّل على البشرة والملامس واللون، مش على ترند، فالصور تفضل حلوة بعد خمس سنين.">I shoot natural light wherever it works and bring one light when it does not. I edit for skin, texture and colour, not for a trend, so the pictures still look right in five years.</p>
+        <p data-en="Every shoot includes a short planning call, a shot list you approve before the day, and a private gallery with print-ready files." data-ar="كل جلسة فيها مكالمة تخطيط قصيرة، وقائمة صور توافق عليها قبل اليوم، وجاليري خاص بملفات جاهزة للطباعة.">Every shoot includes a short planning call, a shot list you approve before the day, and a private gallery with print-ready files.</p>
+      </div>
+      <div class="frame" role="img" aria-label="Placeholder portrait frame">
+        <small data-en="Placeholder — your portrait here" data-ar="بديل — صورتك هنا">Placeholder — your portrait here</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Packages" data-ar="الباقات">Packages</h2>
+        <p data-en="Sample prices. Change them to yours; the layout takes any number." data-ar="أسعار تجريبية. غيّرها لأسعارك، التقسيم بياخد أي رقم.">Sample prices. Change them to yours; the layout takes any number.</p>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <h3 data-en="Half day" data-ar="نص يوم">Half day</h3>
+          <p class="price">4,500 EGP</p>
+          <ul>
+            <li data-en="3 hours on location" data-ar="٣ ساعات في المكان">3 hours on location</li>
+            <li data-en="25 edited photographs" data-ar="٢٥ صورة معدّلة">25 edited photographs</li>
+            <li data-en="Private online gallery" data-ar="جاليري خاص أونلاين">Private online gallery</li>
+            <li data-en="Delivery in 10 days" data-ar="التسليم في ١٠ أيام">Delivery in 10 days</li>
+          </ul>
+          <a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Ask about it" data-ar="اسأل عنها">Ask about it</a>
+        </div>
+        <div class="pack">
+          <h3 data-en="Full day" data-ar="يوم كامل">Full day</h3>
+          <p class="price">8,000 EGP</p>
+          <ul>
+            <li data-en="7 hours, one location" data-ar="٧ ساعات، مكان واحد">7 hours, one location</li>
+            <li data-en="60 edited photographs" data-ar="٦٠ صورة معدّلة">60 edited photographs</li>
+            <li data-en="Second angle on request" data-ar="زاوية تانية بالطلب">Second angle on request</li>
+            <li data-en="Delivery in 3 weeks" data-ar="التسليم في ٣ أسابيع">Delivery in 3 weeks</li>
+          </ul>
+          <a class="btn solid" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Book a day" data-ar="احجز يوم">Book a day</a>
+        </div>
+        <div class="pack">
+          <h3 data-en="Brand retainer" data-ar="عقد شهري للبراندات">Brand retainer</h3>
+          <p class="price">18,000 EGP / mo</p>
+          <ul>
+            <li data-en="Two shoot days a month" data-ar="يومين تصوير في الشهر">Two shoot days a month</li>
+            <li data-en="120 edited photographs" data-ar="١٢٠ صورة معدّلة">120 edited photographs</li>
+            <li data-en="Social crops included" data-ar="قصّات للسوشيال ميديا">Social crops included</li>
+            <li data-en="Rolling delivery" data-ar="تسليم مستمر">Rolling delivery</li>
+          </ul>
+          <a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Talk retainer" data-ar="كلمني عن العقد">Talk retainer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2 data-en="Let's talk" data-ar="خلينا نتكلم">Let's talk</h2>
+        <p class="lede" data-en="Tell me the date, the place and what the pictures are for. I answer within a day." data-ar="قولي التاريخ والمكان والصور ليه. برد في نفس اليوم.">Tell me the date, the place and what the pictures are for. I answer within a day.</p>
+        <a class="btn solid" href="https://wa.me/201000000000" rel="noopener noreferrer" data-en="Message on WhatsApp" data-ar="راسلني على واتساب">Message on WhatsApp</a>
+      </div>
+      <dl>
+        <dt data-en="Phone" data-ar="تليفون">Phone</dt><dd><a href="tel:+201000000000">+20 100 000 0000</a></dd>
+        <dt data-en="Email" data-ar="إيميل">Email</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
+        <dt data-en="Studio" data-ar="الاستوديو">Studio</dt><dd data-en="Sporting, Alexandria" data-ar="سبورتنج، الإسكندرية">Sporting, Alexandria</dd>
+        <dt data-en="Hours" data-ar="المواعيد">Hours</dt><dd data-en="Sat to Thu, 10:00 to 19:00" data-ar="السبت للخميس، ١٠ لـ ٧">Sat to Thu, 10:00 to 19:00</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="note" data-en="Sample content notice: this template ships with placeholder text, placeholder colour frames, invented project names, sample prices and a placeholder portrait. Replace all of it with real content before publishing. The photographs shown are not photographs." data-ar="تنبيه محتوى تجريبي: القالب ده بييجي بنصوص وأسعار وأسماء مشاريع وهمية وإطارات لون بدل الصور وصورة بروفايل بديلة. غيّر كل ده بمحتوى حقيقي قبل النشر. الصور المعروضة مش صور حقيقية.">Sample content notice: this template ships with placeholder text, placeholder colour frames, invented project names, sample prices and a placeholder portrait. Replace all of it with real content before publishing. The photographs shown are not photographs.</p>
+    <div class="row">
+      <span>© 2026 Northlight — template</span>
+      <span data-en="Built with plain HTML and CSS. No trackers." data-ar="مبني بـ HTML و CSS بس. بدون تتبع.">Built with plain HTML and CSS. No trackers.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
