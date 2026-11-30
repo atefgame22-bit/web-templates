@@ -1,0 +1,23 @@
+TEMPLATE LICENSE — Single business use
+
+Copyright (c) 2026. All rights reserved.
+
+WHAT THE BUYER MAY DO
+1. Use the template for one website owned by the buyer or by a single client of the buyer.
+2. Edit the files however they like: text, colours, images, layout, code.
+3. Keep the site online for as long as they want, on any host or domain.
+4. Charge their own client for the work of setting it up and customising it.
+
+WHAT THE BUYER MAY NOT DO
+1. Resell, sublicense, share or give away the template files as a template, pack or starter kit.
+2. Publish the template (edited or not) on a marketplace, template store or theme directory.
+3. Use it for more than one business without buying another licence.
+4. Claim authorship of the original template design.
+
+IMAGES
+Images in the assets folders are licensed for use inside these templates. They are not licensed for standalone resale.
+
+NO WARRANTY
+The files are provided as they are. The seller is not responsible for how the buyer edits them, for the content the buyer publishes, or for any claim made by the buyer's business. The buyer is responsible for making sure their published site tells the truth about their business, prices and policies.
+
+This is a plain-language licence for selling templates directly. Marketplaces that require their own licence (Envato, TemplateTrip, Codester and similar) will ask the seller to accept their terms as well.

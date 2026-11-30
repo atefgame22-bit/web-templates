@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Kitchen &amp; Grill — Modern Egyptian Dining</title>
+<meta name="description" content="Nour is a modern Egyptian kitchen and grill: charcoal kofta, slow-cooked tagines and fresh mezze, served in a warm room overlooking the corniche.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1410'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23c9a227' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#17110d;
+    --ink-2:#221a14;
+    --cream:#f7f0e5;
+    --cream-dim:#d9cdbd;
+    --clay:#c2603a;
+    --clay-deep:#9c4527;
+    --gold:#c9a227;
+    --line:rgba(247,240,229,.14);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --shadow:0 24px 60px rgba(0,0,0,.35);
+    --radius:2px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--cream);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:99}
+  .skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip-path:none;overflow:visible;padding:10px 16px;background:#c8ff3d;color:#0a0d10}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ---------- type ---------- */
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.02}
+  h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08}
+  h3{font-size:1.22rem}
+  p{margin:0}
+  .eyebrow{
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+  .lede{color:var(--cream-dim);font-size:1.06rem;max-width:52ch}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;justify-content:center;
+    padding:.95rem 1.6rem;border:1px solid transparent;border-radius:var(--radius);
+    font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease;
+    font-family:var(--sans);font-weight:600
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--clay);color:#fff}
+  .btn-primary:hover{background:var(--clay-deep)}
+  .btn-ghost{border-color:rgba(247,240,229,.35);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s ease,box-shadow .3s ease,backdrop-filter .3s}
+  .nav.scrolled{background:rgba(23,17,13,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:2rem;padding:1.05rem 0}
+  .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+  .brand-mark{
+    width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);
+    color:var(--gold);font-family:var(--serif);font-size:1.35rem;border-radius:50%
+  }
+  .brand-name{font-family:var(--serif);font-size:1.12rem;letter-spacing:.28em;line-height:1}
+  .brand-sub{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;color:var(--cream-dim);margin-top:.35rem}
+  .nav nav{display:flex;gap:1.9rem;margin-inline-start:auto}
+  .nav nav a{
+    text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);
+    padding:.4rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s
+  }
+  .nav nav a:hover{color:var(--cream);border-color:var(--gold)}
+  .nav-actions{display:flex;align-items:center;gap:.9rem}
+  .lang{
+    background:none;border:1px solid var(--line);color:var(--cream-dim);font-family:var(--sans);
+    font-size:.74rem;letter-spacing:.1em;padding:.5rem .7rem;border-radius:var(--radius);cursor:pointer
+  }
+  .lang:hover{color:var(--gold);border-color:var(--gold)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:2px;padding:.55rem .6rem;cursor:pointer}
+  .burger span{display:block;width:20px;height:1.5px;background:var(--cream);margin:4px 0}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:9rem 0 5rem;overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(23,17,13,.72) 0%,rgba(23,17,13,.28) 38%,rgba(23,17,13,.94) 100%)
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .hero-copy{max-width:44rem}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{margin-top:1.4rem;font-size:1.1rem;color:#efe6d8;max-width:38rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:2.4rem;margin-top:3.4rem;padding-top:1.6rem;
+    border-top:1px solid rgba(247,240,229,.22);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-dim)
+  }
+  .hero-meta strong{display:block;font-family:var(--serif);font-size:1.05rem;letter-spacing:.02em;text-transform:none;color:var(--cream);margin-bottom:.2rem}
+
+  /* ---------- sections ---------- */
+  section{padding:6.5rem 0}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
+  .hero .wrap>*,.split>*,.booking .wrap>*,.visit .wrap>*,.help .wrap>*{min-width:0}
+  h1,h2,h3{overflow-wrap:break-word}
+  .about{background:var(--ink-2)}
+  .about-media{position:relative}
+  .about-media img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;height:auto;object-fit:cover;width:100%}
+  .about-badge{
+    position:absolute;bottom:-1.6rem;inset-inline-start:-1.6rem;background:var(--cream);color:var(--ink);
+    padding:1.3rem 1.6rem;max-width:15rem;box-shadow:var(--shadow)
+  }
+  .about-badge strong{display:block;font-family:var(--serif);font-size:2rem;line-height:1;color:var(--clay-deep)}
+  .about-badge span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#5b4a3c;display:block;margin-top:.5rem}
+  .about p+p{margin-top:1.1rem}
+  .about .lede{margin-top:1.4rem}
+
+  /* ---------- menu ---------- */
+  .menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:2.6rem;border-bottom:1px solid var(--line);padding-bottom:0}
+  .tab{
+    background:none;border:0;border-bottom:1px solid transparent;color:var(--cream-dim);
+    font-family:var(--sans);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+    padding:1rem 1.2rem;cursor:pointer;transition:color .2s,border-color .2s
+  }
+  .tab[aria-selected="true"]{color:var(--gold);border-color:var(--gold)}
+  .tab:hover{color:var(--cream)}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;margin-top:2.6rem}
+  .menu-grid[hidden]{display:none}
+  .dish{display:grid;grid-template-columns:1fr auto;gap:1.2rem;padding:1.45rem 0;border-bottom:1px dashed rgba(247,240,229,.16)}
+  .dish h3{font-size:1.18rem}
+  .dish p{color:var(--cream-dim);font-size:.92rem;margin-top:.35rem;max-width:44ch}
+  .price{font-family:var(--serif);font-size:1.12rem;color:var(--gold);white-space:nowrap}
+  .tag{display:inline-block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);border:1px solid rgba(194,96,58,.5);padding:.15rem .45rem;margin-inline-start:.5rem;vertical-align:middle}
+
+  /* ---------- gallery ---------- */
+  .gallery{background:var(--ink-2)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:1rem;margin-top:2.6rem}
+  .gal-grid figure{margin:0;overflow:hidden;position:relative;border-radius:var(--radius)}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gal-grid figure:hover img{transform:scale(1.05)}
+  .g1{grid-column:span 2;grid-row:span 2}
+  .g4{grid-column:span 2}
+  .tile{
+    display:grid;place-items:center;padding:1.4rem;text-align:center;
+    background:linear-gradient(150deg,#2a1f17,#3a2a1d 55%,#241a13);border:1px solid var(--line)
+  }
+  .tile blockquote{margin:0;font-family:var(--serif);font-size:1.15rem;font-style:italic;color:#efe3d2;line-height:1.5}
+  .tile cite{display:block;font-style:normal;font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:.9rem}
+
+  /* ---------- visit / booking ---------- */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .hours{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:.95rem}
+  .hours th,.hours td{padding:.85rem 0;border-bottom:1px solid var(--line);text-align:start;font-weight:400}
+  .hours td:last-child{text-align:end;color:var(--cream-dim)}
+  .hours tr.today td{color:var(--gold)}
+  .card{background:var(--ink-2);border:1px solid var(--line);padding:2.4rem;border-radius:var(--radius)}
+  .card h3{font-size:1.5rem;margin-bottom:.6rem}
+  .card p{color:var(--cream-dim);font-size:.95rem}
+  .card .btn{width:100%;margin-top:1.6rem}
+  .card .btn+.btn{margin-top:.7rem}
+  .addr{margin-top:1.6rem;font-size:.95rem;color:var(--cream-dim);line-height:1.8}
+  .addr strong{color:var(--cream);display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:.2rem}
+  .map{margin-top:2rem;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#1d1610}
+  .map svg{display:block;width:100%;height:auto}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem;background:#120d0a}
+  .foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-start}
+  .foot small{color:#9b8d7d;font-size:.78rem;display:block;margin-top:.6rem}
+  .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .foot-links a:hover{color:var(--gold)}
+  .disclosure{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.72rem;color:#7d7064;max-width:70ch}
+
+  /* ---------- motion ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none!important}
+  }
+
+  /* ---------- rtl ---------- */
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .brand-name{font-family:"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:0}
+  [dir="rtl"] .brand-name{letter-spacing:.1em}
+  [dir="rtl"] .eyebrow{letter-spacing:0}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .split,.visit-grid{grid-template-columns:1fr;gap:2.8rem}
+    .about-badge{inset-inline-start:1rem;bottom:-1.2rem}
+    .menu-grid{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+    .g1{grid-column:span 2;grid-row:span 1}
+    .g4{grid-column:span 2}
+    .nav nav{
+      position:absolute;top:100%;inset-inline:0;background:rgba(23,17,13,.98);
+      flex-direction:column;gap:0;padding:.5rem 0;display:none;border-bottom:1px solid var(--line)
+    }
+    .nav nav.open{display:flex}
+    .nav nav a{padding:1rem 6vw;width:100%}
+    .burger{display:block}
+    .nav-actions .btn{display:none}
+    section{padding:4.5rem 0}
+    .hero{padding-top:7rem}
+  }
+  @media (max-width:560px){
+    .hero-meta{gap:1.4rem}
+    .gal-grid{grid-template-columns:1fr}
+    .g1,.g4{grid-column:span 1}
+    .card{padding:1.6rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Nour home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>
+        <span class="brand-name" data-en="NOUR" data-ar="نور">NOUR</span>
+        <span class="brand-sub" data-en="Kitchen &amp; Grill" data-ar="مطبخ ومشويات">Kitchen &amp; Grill</span>
+      </span>
+    </a>
+    <nav id="primary-nav" aria-label="Main">
+      <a href="#about" data-en="Our story" data-ar="حكايتنا">Our story</a>
+      <a href="#menu" data-en="Menu" data-ar="المنيو">Menu</a>
+      <a href="#gallery" data-en="Gallery" data-ar="الصور">Gallery</a>
+      <a href="#visit" data-en="Visit" data-ar="زيارتنا">Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <a class="btn btn-primary" href="tel:+201000000000" data-en="Book a table" data-ar="احجز طاولة">Book a table</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/restaurant-hero.jpg" alt="" width="1429" height="804" fetchpriority="high">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" data-en="Alexandria · Since 2019" data-ar="الإسكندرية · منذ ٢٠١٩">Alexandria · Since 2019</p>
+        <h1 id="hero-title" data-en="Charcoal, spice and &lt;em&gt;slow evenings&lt;/em&gt;." data-ar="فحم وبهارات &lt;em&gt;وليالي هادية&lt;/em&gt;.">Charcoal, spice and <em>slow evenings</em>.</h1>
+        <p data-en="A modern Egyptian kitchen built around the grill: kofta over open flame, tagines that simmer all afternoon, mezze made the same morning." data-ar="مطبخ مصري حديث قايم على المشويات: كفتة على الفحم، طواجن بتستوي طول النهار، ومقبلات تتعمل نفس الصباح.">A modern Egyptian kitchen built around the grill: kofta over open flame, tagines that simmer all afternoon, mezze made the same morning.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:+201000000000" data-en="Reserve by phone" data-ar="احجز بالتليفون">Reserve by phone</a>
+          <a class="btn btn-ghost" href="#menu" data-en="See the menu" data-ar="شوف المنيو">See the menu</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong data-en="Open daily" data-ar="مفتوح يومياً">Open daily</strong><span data-en="1 pm — 1 am" data-ar="١ م — ١ ص">1 pm — 1 am</span></div>
+          <div><strong data-en="Corniche" data-ar="الكورنيش">Corniche</strong><span data-en="26 El Geish Rd, Alexandria" data-ar="٢٦ شارع الجيش، الإسكندرية">26 El Geish Rd, Alexandria</span></div>
+          <div><strong data-en="Walk-ins" data-ar="بدون حجز">Walk-ins</strong><span data-en="Welcome at the bar" data-ar="متاحين على البار">Welcome at the bar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Our story" data-ar="حكايتنا">Our story</p>
+        <h2 data-en="A family table, set for the whole street." data-ar="سفرة عيلة، مفتوحة للشارع كله.">A family table, set for the whole street.</h2>
+        <p class="lede" data-en="Nour started as a six-table grill room off the corniche. The recipes are our grandmother's; the room is new, built with lime plaster, brass and a lot of olive wood." data-ar="نور بدأت غرفة مشاوي بست طاولات على الكورنيش. الوصفات وصفات تيتة، والمكان جديد، اتبنى بالجير والنحاس وخشب الزيتون.">Nour started as a six-table grill room off the corniche. The recipes are our grandmother's; the room is new, built with lime plaster, brass and a lot of olive wood.</p>
+        <p style="color:var(--cream-dim);margin-top:1.1rem" data-en="Everything is cooked to order. The mezze is prepared each morning, the bread is baked twice a day, and the charcoal is lit before the first guest arrives." data-ar="كل حاجة بتتعمل على الطلب. المقبلات بتتحضر كل صباح، العيش بيتخبز مرتين في اليوم، والفحم بيولّع قبل أول ضيف.">Everything is cooked to order. The mezze is prepared each morning, the bread is baked twice a day, and the charcoal is lit before the first guest arrives.</p>
+      </div>
+      <div class="about-media reveal">
+        <img src="assets/restaurant-dish.jpg" alt="Grilled kofta with saffron rice, salad and flatbread" width="1238" height="928" loading="lazy">
+        <div class="about-badge">
+          <strong data-en="12 seats" data-ar="١٢ كرسي">12 seats</strong>
+          <span data-en="at the charcoal counter" data-ar="على البار قدام الفحم">at the charcoal counter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="menu-head reveal">
+        <div>
+          <p class="eyebrow" data-en="The menu" data-ar="المنيو">The menu</p>
+          <h2 data-en="Cooked over fire, priced honestly." data-ar="على النار، وبسعر واضح.">Cooked over fire, priced honestly.</h2>
+        </div>
+        <p class="lede" style="max-width:34ch" data-en="Prices in Egyptian pounds, service included. Ask about the daily catch and the vegetarian tagine." data-ar="الأسعار بالجنيه المصري، والخدمة داخلة. اسأل عن سمك اليوم والطاجن النباتي.">Prices in Egyptian pounds, service included. Ask about the daily catch and the vegetarian tagine.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" id="tab-mezze" aria-controls="panel-mezze" aria-selected="true" data-en="Mezze" data-ar="مقبلات">Mezze</button>
+        <button class="tab" role="tab" id="tab-grill" aria-controls="panel-grill" aria-selected="false" data-en="From the grill" data-ar="من المشواة">From the grill</button>
+        <button class="tab" role="tab" id="tab-tagine" aria-controls="panel-tagine" aria-selected="false" data-en="Tagines" data-ar="طواجن">Tagines</button>
+        <button class="tab" role="tab" id="tab-sweet" aria-controls="panel-sweet" aria-selected="false" data-en="Sweets" data-ar="حلويات">Sweets</button>
+      </div>
+
+      <div class="menu-grid" id="panel-mezze" role="tabpanel" aria-labelledby="tab-mezze">
+        <article class="dish"><div><h3 data-en="Hummus &amp; warm bread" data-ar="حمص وعيش سخن">Hummus &amp; warm bread</h3><p data-en="Chickpeas, tahini, olive oil, cumin. Baked baladi bread." data-ar="حمص وطحينة وزيت زيتون وكمون، مع عيش بلدي سخن.">Chickpeas, tahini, olive oil, cumin. Baked baladi bread.</p></div><span class="price">85</span></article>
+        <article class="dish"><div><h3 data-en="Baba ghanoush" data-ar="بابا غنوج">Baba ghanoush</h3><p data-en="Charred aubergine, yoghurt, mint, pomegranate." data-ar="باذنجان مشوي وزبادي ونعناع ورمان.">Charred aubergine, yoghurt, mint, pomegranate.</p></div><span class="price">90</span></article>
+        <article class="dish"><div><h3 data-en="Fattoush" data-ar="فتوش">Fattoush</h3><p data-en="Tomato, cucumber, radish, sumac, crisp bread." data-ar="طماطم وخيار وفجل وسمّاق وعيش محمص.">Tomato, cucumber, radish, sumac, crisp bread.</p></div><span class="price">95</span></article>
+        <article class="dish"><div><h3 data-en="Grilled halloumi" data-ar="حلوم مشوي">Grilled halloumi</h3><p data-en="With figs, honey and toasted sesame." data-ar="مع تين وعسل وسمسم محمص.">With figs, honey and toasted sesame.</p></div><span class="price">120</span></article>
+        <article class="dish"><div><h3 data-en="Vine leaves" data-ar="ورق عنب">Vine leaves</h3><p data-en="Rice, herbs, lemon, olive oil. Served cool." data-ar="رز وأعشاب وليمون وزيت زيتون، بتتقدم باردة.">Rice, herbs, lemon, olive oil. Served cool.</p></div><span class="price">80</span></article>
+        <article class="dish"><div><h3 data-en="Lentil soup" data-ar="شوربة عدس">Lentil soup</h3><p data-en="Red lentils, cumin, lemon, fried onion." data-ar="عدس أحمر وكمون وليمون وبصل محمر.">Red lentils, cumin, lemon, fried onion.</p></div><span class="price">70</span></article>
+      </div>
+
+      <div class="menu-grid" id="panel-grill" role="tabpanel" aria-labelledby="tab-grill" hidden>
+        <article class="dish"><div><h3 data-en="Kofta <span class='tag'>signature</span>" data-ar="كفتة <span class='tag'>الأشهر</span>">Kofta <span class="tag">signature</span></h3><p data-en="Minced beef and lamb, parsley, onion, charcoal-grilled. Rice and tahini." data-ar="لحمة مفرومة بقدونس وبصل، على الفحم، مع رز وطحينة.">Minced beef and lamb, parsley, onion, charcoal-grilled. Rice and tahini.</p></div><span class="price">240</span></article>
+        <article class="dish"><div><h3 data-en="Mixed grill for two" data-ar="مشاوي مشكلة لاتنين">Mixed grill for two</h3><p data-en="Kofta, chicken shish, lamb chops, liver. Serves two." data-ar="كفتة وشيش طاووق وريش ضاني وكبدة، تكفي اتنين.">Kofta, chicken shish, lamb chops, liver. Serves two.</p></div><span class="price">520</span></article>
+        <article class="dish"><div><h3 data-en="Chicken shish" data-ar="شيش طاووق">Chicken shish</h3><p data-en="Yoghurt marinade, garlic, paprika. Grilled over charcoal." data-ar="متتبل بالزبادي والثوم والبابريكا، على الفحم.">Yoghurt marinade, garlic, paprika. Grilled over charcoal.</p></div><span class="price">210</span></article>
+        <article class="dish"><div><h3 data-en="Lamb chops" data-ar="ريش ضاني">Lamb chops</h3><p data-en="Four chops, sea salt, rosemary, grilled tomato." data-ar="أربع ريش، ملح بحري وروزماري وطماطم مشوية.">Four chops, sea salt, rosemary, grilled tomato.</p></div><span class="price">390</span></article>
+        <article class="dish"><div><h3 data-en="Grilled sea bass" data-ar="قشر بياض مشوي">Grilled sea bass</h3><p data-en="Whole fish, lemon, coriander, olive oil. Market price daily." data-ar="سمكة كاملة بليمون وكزبرة وزيت زيتون. السعر حسب سوق اليوم.">Whole fish, lemon, coriander, olive oil. Market price daily.</p></div><span class="price">360</span></article>
+        <article class="dish"><div><h3 data-en="Grilled vegetables" data-ar="خضار مشوي">Grilled vegetables</h3><p data-en="Courgette, pepper, onion, tomato, garlic yoghurt." data-ar="كوسة وفلفل وبصل وطماطم مع زبادي بالثوم.">Courgette, pepper, onion, tomato, garlic yoghurt.</p></div><span class="price">130</span></article>
+      </div>
+
+      <div class="menu-grid" id="panel-tagine" role="tabpanel" aria-labelledby="tab-tagine" hidden>
+        <article class="dish"><div><h3 data-en="Lamb &amp; okra tagine" data-ar="طاجن لحم وبامية">Lamb &amp; okra tagine</h3><p data-en="Slow-cooked shoulder, bamia, tomato, coriander." data-ar="كتف ضاني مستوي على نار هادية مع بامية وطماطم وكزبرة.">Slow-cooked shoulder, bamia, tomato, coriander.</p></div><span class="price">320</span></article>
+        <article class="dish"><div><h3 data-en="Koshari tagine" data-ar="طاجن كشري">Koshari tagine</h3><p data-en="Rice, lentils, pasta, spiced tomato, crisp onion. Vegetarian." data-ar="رز وعدس ومكرونة وصلصة متبلة وبصل مقرمش. نباتي.">Rice, lentils, pasta, spiced tomato, crisp onion. Vegetarian.</p></div><span class="price">165</span></article>
+        <article class="dish"><div><h3 data-en="Chicken &amp; rice (fatta style)" data-ar="فراخ ورز على طريقة الفتة">Chicken &amp; rice (fatta style)</h3><p data-en="Roast chicken, spiced rice, garlic yoghurt, toasted bread." data-ar="فراخ مشوية ورز متبل وزبادي بالثوم وعيش محمص.">Roast chicken, spiced rice, garlic yoghurt, toasted bread.</p></div><span class="price">230</span></article>
+        <article class="dish"><div><h3 data-en="Aubergine &amp; chickpea tagine" data-ar="طاجن باذنجان وحمص">Aubergine &amp; chickpea tagine</h3><p data-en="Smoked aubergine, chickpeas, tomato, harissa. Vegan." data-ar="باذنجان مدخن وحمص وطماطم وهريسة. نباتي.">Smoked aubergine, chickpeas, tomato, harissa. Vegan.</p></div><span class="price">175</span></article>
+        <article class="dish"><div><h3 data-en="Rice with vermicelli" data-ar="رز بالشعرية">Rice with vermicelli</h3><p data-en="Buttered rice, toasted vermicelli, fried almonds." data-ar="رز بالزبدة وشعرية محمرة ولوز محمص.">Buttered rice, toasted vermicelli, fried almonds.</p></div><span class="price">65</span></article>
+        <article class="dish"><div><h3 data-en="Baladi salad" data-ar="سلطة بلدي">Baladi salad</h3><p data-en="Tomato, cucumber, onion, parsley, lemon." data-ar="طماطم وخيار وبصل وبقدونس وليمون.">Tomato, cucumber, onion, parsley, lemon.</p></div><span class="price">55</span></article>
+      </div>
+
+      <div class="menu-grid" id="panel-sweet" role="tabpanel" aria-labelledby="tab-sweet" hidden>
+        <article class="dish"><div><h3 data-en="Om Ali" data-ar="أم علي">Om Ali</h3><p data-en="Baked pastry, milk, pistachio, rose water." data-ar="عجين مخبوز ولبن وفستق وماء ورد.">Baked pastry, milk, pistachio, rose water.</p></div><span class="price">95</span></article>
+        <article class="dish"><div><h3 data-en="Basbousa" data-ar="بسبوسة">Basbousa</h3><p data-en="Semolina, coconut, syrup, almond." data-ar="سميد وجوز هند وشربات ولوز.">Semolina, coconut, syrup, almond.</p></div><span class="price">75</span></article>
+        <article class="dish"><div><h3 data-en="Rice pudding" data-ar="رز بلبن">Rice pudding</h3><p data-en="Short-grain rice, milk, cinnamon." data-ar="رز حبة قصيرة ولبن وقرفة.">Short-grain rice, milk, cinnamon.</p></div><span class="price">70</span></article>
+        <article class="dish"><div><h3 data-en="Turkish coffee" data-ar="قهوة تركي">Turkish coffee</h3><p data-en="Ground fresh, served with dates." data-ar="بتتطحن طازة وبتتقدم مع تمر.">Ground fresh, served with dates.</p></div><span class="price">45</span></article>
+        <article class="dish"><div><h3 data-en="Mint lemonade" data-ar="ليمون بالنعناع">Mint lemonade</h3><p data-en="Fresh lemon, mint, light syrup." data-ar="ليمون طازج ونعناع وشربات خفيف.">Fresh lemon, mint, light syrup.</p></div><span class="price">50</span></article>
+        <article class="dish"><div><h3 data-en="Hibiscus (karkade)" data-ar="كركديه">Hibiscus (karkade)</h3><p data-en="Hot or iced, lightly sweetened." data-ar="سخن أو مثلج، محلى خفيف.">Hot or iced, lightly sweetened.</p></div><span class="price">40</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow reveal" data-en="The room" data-ar="المكان">The room</p>
+      <h2 class="reveal" data-en="Warm light, low music, no rush." data-ar="نور دافي، موسيقى هادية، ومن غير استعجال.">Warm light, low music, no rush.</h2>
+      <div class="gal-grid">
+        <figure class="g1"><img src="assets/restaurant-hero.jpg" alt="Dining room at sunset with arched windows" loading="lazy"></figure>
+        <figure><img src="assets/restaurant-dish.jpg" alt="Kofta plate close up" loading="lazy" style="object-position:60% 50%"></figure>
+        <figure><img src="assets/restaurant-hero.jpg" alt="Table setting with brass lanterns" loading="lazy" style="object-position:25% 70%"></figure>
+        <figure class="tile g4">
+          <div>
+            <blockquote data-en="&ldquo;The kofta is the reason we keep coming back.&rdquo;" data-ar="&laquo;الكفتة هي السبب إننا بنرجع كل مرة.&raquo;">&ldquo;The kofta is the reason we keep coming back.&rdquo;</blockquote>
+            <cite data-en="Sample guest review — replace with your own" data-ar="رأي ضيف (نموذج) — استبدله برأيك">Sample guest review — replace with your own</cite>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Visit" data-ar="زيارتنا">Visit</p>
+        <h2 data-en="Find us on the corniche." data-ar="تلاقينا على الكورنيش.">Find us on the corniche.</h2>
+        <p class="lede" style="margin-top:1.2rem" data-en="Two minutes from the tram stop, with a small terrace that catches the sea breeze after sunset." data-ar="على دقيقتين من محطة الترام، وفيه تيراس صغير بياخد هوا البحر بعد الغروب.">Two minutes from the tram stop, with a small terrace that catches the sea breeze after sunset.</p>
+        <div class="addr">
+          <strong data-en="Nour Kitchen &amp; Grill" data-ar="نور مطبخ ومشويات">Nour Kitchen &amp; Grill</strong>
+          <span data-en="26 El Geish Road, Alexandria, Egypt" data-ar="٢٦ شارع الجيش، الإسكندرية، مصر">26 El Geish Road, Alexandria, Egypt</span>
+        </div>
+        <table class="hours">
+          <caption class="skip" data-en="Opening hours" data-ar="مواعيد العمل">Opening hours</caption>
+          <tbody>
+            <tr><th data-en="Saturday — Thursday" data-ar="السبت — الخميس">Saturday — Thursday</th><td data-en="1:00 pm — 1:00 am" data-ar="١:٠٠ م — ١:٠٠ ص">1:00 pm — 1:00 am</td></tr>
+            <tr class="today"><th data-en="Friday" data-ar="الجمعة">Friday</th><td data-en="2:00 pm — 2:00 am" data-ar="٢:٠٠ م — ٢:٠٠ ص">2:00 pm — 2:00 am</td></tr>
+            <tr><th data-en="Kitchen closes" data-ar="المطبخ يقفل">Kitchen closes</th><td data-en="45 min before closing" data-ar="قبل القفل بـ٤٥ دقيقة">45 min before closing</td></tr>
+          </tbody>
+        </table>
+        <div class="map" aria-hidden="true">
+          <svg viewBox="0 0 600 260" role="presentation">
+            <rect width="600" height="260" fill="#1d1610"/>
+            <g stroke="#3a2f25" stroke-width="1">
+              <path d="M0 70 H600 M0 150 H600 M0 210 H600 M90 0 V260 M220 0 V260 M380 0 V260 M500 0 V260"/>
+            </g>
+            <path d="M0 190 C120 170 200 210 320 175 S520 150 600 165" stroke="#2f5f6b" stroke-width="26" fill="none" opacity=".55"/>
+            <path d="M0 190 C120 170 200 210 320 175 S520 150 600 165" stroke="#4d8b99" stroke-width="2" fill="none" opacity=".6"/>
+            <circle cx="330" cy="150" r="9" fill="#c2603a"/>
+            <circle cx="330" cy="150" r="20" fill="none" stroke="#c2603a" stroke-width="1.5" opacity=".5"/>
+            <text x="348" y="146" fill="#f7f0e5" font-family="Arial" font-size="13">Nour</text>
+            <text x="16" y="240" fill="#6b5c4d" font-family="Arial" font-size="11">El Geish Rd · Corniche</text>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="card reveal">
+        <h3 data-en="Reserve a table" data-ar="احجز طاولة">Reserve a table</h3>
+        <p data-en="Call or message us. For groups of eight or more, we will confirm by phone the same day." data-ar="كلمنا أو ابعتلنا رسالة. للمجموعات من ٨ أفراد أو أكتر، بنأكد بالتليفون في نفس اليوم.">Call or message us. For groups of eight or more, we will confirm by phone the same day.</p>
+        <a class="btn btn-primary" href="tel:+201000000000" data-en="Call 0100 000 0000" data-ar="اتصل ٠١٠٠ ٠٠٠ ٠٠٠٠">Call 0100 000 0000</a>
+        <a class="btn btn-ghost" href="https://wa.me/201000000000?text=Hello%20Nour%2C%20I%27d%20like%20to%20book%20a%20table." rel="noopener noreferrer" target="_blank" data-en="Message on WhatsApp" data-ar="رسالة على واتساب">Message on WhatsApp</a>
+        <p style="margin-top:1.4rem;font-size:.8rem;color:#9b8d7d" data-en="No online payment and no card details are collected on this site." data-ar="مفيش دفع أونلاين ومفيش بيانات كروت بتتاخد على الموقع ده.">No online payment and no card details are collected on this site.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="brand-name" data-en="NOUR" data-ar="نور">NOUR</span>
+        <small data-en="Kitchen &amp; Grill · Alexandria, Egypt" data-ar="مطبخ ومشويات · الإسكندرية، مصر">Kitchen &amp; Grill · Alexandria, Egypt</small>
+      </div>
+      <div class="foot-links">
+        <a href="#menu" data-en="Menu" data-ar="المنيو">Menu</a>
+        <a href="#visit" data-en="Visit" data-ar="زيارتنا">Visit</a>
+        <a href="tel:+201000000000" data-en="Call us" data-ar="اتصل بنا">Call us</a>
+      </div>
+    </div>
+    <p class="disclosure" data-en="Template notice: this page ships with sample text, sample prices and a sample guest review. Replace them with your own content before publishing. Images are AI-generated placeholders and are licensed for use in this template." data-ar="ملحوظة: الصفحة دي فيها نصوص وأسعار ورأي ضيف على سبيل النموذج. استبدلها بمحتواك قبل النشر. الصور مولّدة بالذكاء الاصطناعي ومرخّصة للاستخدام في القالب.">Template notice: this page ships with sample text, sample prices and a sample guest review. Replace them with your own content before publishing. Images are AI-generated placeholders and are licensed for use in this template.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Dental Studio — Calm, modern dentistry in Alexandria</title>
+<meta name="description" content="Verdant is a modern dental studio: checkups, whitening, fillings, implants and children's dentistry, with clear prices and same-week appointments.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d5a52'/%3E%3Cpath d='M22 46c0-9 2-22 10-22s10 13 10 22' stroke='%23dff0ea' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f211e;
+    --body:#41544f;
+    --teal:#0d5a52;
+    --teal-soft:#15766b;
+    --mint:#e6f3ef;
+    --mint-2:#d3e9e3;
+    --sand:#f7f3ea;
+    --white:#fff;
+    --line:#dbe7e3;
+    --gold:#c08b4a;
+    --radius:14px;
+    --shadow:0 18px 50px rgba(13,90,82,.12);
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--body);font-family:var(--sans);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:99}
+  .skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip-path:none;overflow:visible;padding:10px 16px;background:#c8ff3d;color:#0a0d10}
+  :focus-visible{outline:2px solid var(--teal-soft);outline-offset:3px}
+
+  h1,h2,h3,h4{color:var(--ink);margin:0;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+  h1{font-size:clamp(2.3rem,4.8vw,3.7rem)}
+  h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+  h3{font-size:1.12rem}
+  p{margin:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-soft);font-weight:700;margin-bottom:.9rem}
+  .lede{font-size:1.05rem;color:var(--body);max-width:56ch}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:999px;font-size:.92rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:#0a4a43}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+  .btn-ghost{color:var(--teal);padding-inline:.2rem}
+
+  /* top bar */
+  .topbar{background:var(--teal);color:#dff0ea;font-size:.8rem}
+  .topbar .wrap{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding:.6rem 0;flex-wrap:wrap}
+  .topbar a{text-decoration:none;color:#fff;font-weight:600}
+  .topbar .dot{width:7px;height:7px;border-radius:50%;background:#7ee0c0;display:inline-block;margin-inline-end:.5rem}
+
+  header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:2rem;padding:.95rem 0}
+  .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .logo svg{width:38px;height:38px}
+  .logo b{font-size:1.05rem;color:var(--ink);letter-spacing:-.02em;display:block;line-height:1.1}
+  .logo span{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-soft);font-weight:700}
+  .nav nav{display:flex;gap:1.7rem;margin-inline-start:auto}
+  .nav nav a{text-decoration:none;font-size:.9rem;color:var(--body);font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
+  .nav nav a:hover{color:var(--teal);border-color:var(--mint-2)}
+  .nav-actions{display:flex;align-items:center;gap:.7rem}
+  .lang{background:none;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.78rem;padding:.45rem .8rem;cursor:pointer;color:var(--body)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.5rem .55rem;cursor:pointer}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,var(--mint) 0%,#f4faf8 70%,#fff 100%);padding:4.5rem 0 3.2rem;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:3.6rem;align-items:center}
+  .hero .wrap>*,.split>*,.booking .wrap>*,.visit .wrap>*,.help .wrap>*{min-width:0}
+  h1,h2,h3{overflow-wrap:break-word}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p{margin-top:1.3rem}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.2rem}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;font-size:.78rem;color:var(--ink);display:flex;align-items:center;gap:.45rem}
+  .chip svg{width:14px;height:14px;stroke:var(--teal-soft)}
+  .hero-media{position:relative}
+  .hero-media img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3.4;object-fit:cover;width:100%;height:auto}
+  .float-card{position:absolute;bottom:-1.4rem;inset-inline-start:-1.4rem;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:1.1rem 1.3rem;display:flex;gap:.9rem;align-items:center;max-width:19rem}
+  .float-card .icon{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+  .float-card .icon svg{width:20px;height:20px;stroke:var(--teal)}
+  .float-card b{display:block;color:var(--ink);font-size:.92rem}
+  .float-card small{color:var(--body);font-size:.78rem}
+
+  section{padding:5.5rem 0}
+  .section-head{max-width:62ch}
+  .section-head p{margin-top:.9rem}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:3rem}
+  .service{border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;background:#fff;transition:border-color .2s,transform .2s,box-shadow .2s}
+  .service:hover{border-color:var(--mint-2);transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,90,82,.08)}
+  .service .ico{width:44px;height:44px;border-radius:12px;background:var(--mint);display:grid;place-items:center;margin-bottom:1.1rem}
+  .service .ico svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.7}
+  .service p{font-size:.92rem;margin-top:.5rem}
+  .service .price{display:block;margin-top:1rem;font-size:.8rem;color:var(--teal-soft);font-weight:700;letter-spacing:.04em}
+
+  /* band */
+  .band{background:var(--teal);color:#dff0ea;padding:4rem 0}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+  .band b{display:block;font-family:var(--serif);font-size:2.1rem;color:#fff;line-height:1}
+  .band span{font-size:.85rem;color:#bfe0d7;display:block;margin-top:.5rem}
+  .band .note{grid-column:1/-1;font-size:.75rem;color:#9dc9bf;margin-top:.5rem}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+  .person{border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;text-align:center;background:#fff}
+  .avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;background:linear-gradient(140deg,var(--mint),var(--mint-2));color:var(--teal);font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+  .person b{display:block;color:var(--ink)}
+  .person small{color:var(--teal-soft);font-size:.8rem;font-weight:600;letter-spacing:.03em}
+  .person p{font-size:.88rem;margin-top:.8rem}
+
+  /* booking */
+  .booking{background:var(--sand)}
+  .booking .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.5rem;align-items:start}
+  .steps{margin-top:2rem;display:grid;gap:1.2rem}
+  .step{display:flex;gap:1rem}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+  .step b{display:block;color:var(--ink);font-size:.95rem}
+  .step span{font-size:.88rem}
+  form{background:#fff;border-radius:18px;padding:2rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .field{margin-bottom:1.05rem}
+  .field label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:.4rem}
+  .field input,.field select,.field textarea{
+    width:100%;padding:.8rem .95rem;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.95rem;color:var(--ink);background:#fcfdfc
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal-soft);outline:none;box-shadow:0 0 0 3px rgba(21,118,107,.12)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  form .btn{width:100%;margin-top:.6rem}
+  .form-note{font-size:.76rem;color:#6c7f7a;margin-top:.9rem;text-align:center}
+  .msg{font-size:.85rem;margin-top:.9rem;padding:.7rem .9rem;border-radius:10px;display:none}
+  .msg.err{display:block;background:#fdecea;color:#8c2f24;border:1px solid #f5c6c0}
+
+  /* faq */
+  .faq{display:grid;gap:.8rem;margin-top:2.6rem;max-width:60rem}
+  details{border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;background:#fff}
+  details[open]{border-color:var(--mint-2)}
+  summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--teal-soft);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{font-size:.92rem;margin-top:.8rem}
+
+  /* visit */
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+  .hours{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.93rem}
+  .hours th,.hours td{padding:.75rem 0;border-bottom:1px solid var(--line);text-align:start;font-weight:400}
+  .hours td:last-child{text-align:end;color:var(--body)}
+  .hours tr.today td{color:var(--teal);font-weight:700}
+  .info-block{border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;background:var(--mint)}
+  .info-block b{display:block;color:var(--ink);margin-bottom:.3rem}
+  .info-block+.info-block{margin-top:1rem}
+  .info-block p{font-size:.9rem}
+
+  footer{background:#0b1d1a;color:#9fc0b8;padding:3.2rem 0 2.4rem;margin-top:2rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-start}
+  footer b{color:#fff;font-size:1rem;letter-spacing:-.01em}
+  footer small{display:block;font-size:.78rem;margin-top:.4rem}
+  .foot-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.85rem}
+  .foot-links a{text-decoration:none;color:#cfe6df}
+  .foot-links a:hover{color:#fff}
+  .disclosure{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1.2rem;font-size:.72rem;color:#7fa39a;max-width:75ch}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+  [dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .eyebrow{letter-spacing:0}
+
+  @media (max-width:960px){
+    .hero .wrap,.booking .wrap,.visit .wrap{grid-template-columns:1fr;gap:2.6rem}
+    .services,.team{grid-template-columns:1fr 1fr}
+    .band .wrap{grid-template-columns:1fr 1fr}
+    .nav nav{position:absolute;top:100%;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:.4rem 0;display:none}
+    .nav nav.open{display:flex}
+    .nav nav a{padding:.9rem 4vw;width:100%}
+    .burger{display:block}
+    .nav-actions .btn{display:none}
+    .float-card{inset-inline-start:1rem;bottom:-1rem}
+    section{padding:4rem 0}
+  }
+  @media (max-width:620px){
+    .services,.team{grid-template-columns:1fr}
+    .band .wrap{grid-template-columns:1fr 1fr;gap:1.6rem}
+    .row{grid-template-columns:1fr}
+    form{padding:1.4rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span><span data-en="Open today 10:00 — 21:00" data-ar="مفتوح النهاردة ١٠:٠٠ — ٢١:٠٠">Open today 10:00 — 21:00</span></span>
+    <span><span data-en="Same-week appointments ·" data-ar="مواعيد خلال نفس الأسبوع ·">Same-week appointments ·</span> <a href="tel:+2030000000">+20 3 000 0000</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Verdant Dental Studio">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d5a52"/><path d="M16 35c0-8 1.6-19 8-19s8 11 8 19" stroke="#dff0ea" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="12.5" r="2" fill="#7ee0c0"/></svg>
+      <span><b>Verdant</b><span data-en="Dental Studio" data-ar="عيادة أسنان">Dental Studio</span></span>
+    </a>
+    <nav id="primary-nav" aria-label="Main">
+      <a href="#services" data-en="Treatments" data-ar="الخدمات">Treatments</a>
+      <a href="#team" data-en="Team" data-ar="الفريق">Team</a>
+      <a href="#booking" data-en="Booking" data-ar="الحجز">Booking</a>
+      <a href="#faq" data-en="FAQ" data-ar="أسئلة">FAQ</a>
+      <a href="#visit" data-en="Visit" data-ar="زيارتنا">Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+      <a class="btn btn-primary" href="#booking" data-en="Book a visit" data-ar="احجز موعد">Book a visit</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Dentistry without the dread" data-ar="أسنان من غير رهبة">Dentistry without the dread</p>
+        <h1 data-en="Calm rooms, clear prices, <em>gentle hands</em>." data-ar="مكان هادي، أسعار واضحة، <em>إيد خفيفة</em>.">Calm rooms, clear prices, <em>gentle hands</em>.</h1>
+        <p class="lede" data-en="A small dental studio in Alexandria built around one idea: tell people what will happen, what it costs, and how long it takes — before anything starts." data-ar="عيادة أسنان صغيرة في الإسكندرية قايمة على فكرة واحدة: نقول لك هيحصل إيه، وهيكلف كام، وهيبقى قد إيه — قبل ما نبدأ أي حاجة.">A small dental studio in Alexandria built around one idea: tell people what will happen, what it costs, and how long it takes — before anything starts.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#booking" data-en="Book an appointment" data-ar="احجز موعد">Book an appointment</a>
+          <a class="btn btn-outline" href="tel:+2030000000" data-en="Call the clinic" data-ar="اتصل بالعيادة">Call the clinic</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-en="Written treatment plan" data-ar="خطة علاج مكتوبة">Written treatment plan</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-en="Prices before we start" data-ar="السعر قبل ما نبدأ">Prices before we start</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-en="Evening slots" data-ar="مواعيد بالليل">Evening slots</span></span>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <img src="assets/clinic-hero.jpg" alt="Reception area of the dental studio" width="1429" height="804">
+        <div class="float-card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span><b data-en="Today, 10:00 — 21:00" data-ar="النهاردة، ١٠:٠٠ — ٢١:٠٠">Today, 10:00 — 21:00</b><small data-en="Two emergency slots kept open each day" data-ar="حجزين طوارئ متاحين كل يوم">Two emergency slots kept open each day</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-en="Treatments" data-ar="الخدمات">Treatments</p>
+        <h2 data-en="Everything a family needs, in one place." data-ar="كل اللي العيلة محتاجاه، في مكان واحد.">Everything a family needs, in one place.</h2>
+        <p data-en="Prices below are starting prices from the clinic's price list. Your dentist confirms the final cost in writing after the examination." data-ar="الأسعار تحت هي أسعار البداية من قائمة أسعار العيادة. الدكتور بيأكد التكلفة النهائية كتابةً بعد الكشف.">Prices below are starting prices from the clinic's price list. Your dentist confirms the final cost in writing after the examination.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c-3 0-4 2-4 4 0 4 1 5 1 9a3 3 0 0 0 6 0c0-4 1-5 1-9 0-2-1-4-4-4Z"/><path d="M9 11h6"/></svg></div>
+          <h3 data-en="Checkup &amp; clean" data-ar="كشف وتنظيف">Checkup &amp; clean</h3>
+          <p data-en="Full examination, X-rays if needed, scaling and polishing. About 45 minutes." data-ar="كشف كامل، وأشعة لو محتاجة، وتنظيف وتلميع. حوالي ٤٥ دقيقة.">Full examination, X-rays if needed, scaling and polishing. About 45 minutes.</p>
+          <span class="price" data-en="From EGP 450" data-ar="من ٤٥٠ جنيه">From EGP 450</span>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3 data-en="Fillings" data-ar="حشو">Fillings</h3>
+          <p data-en="Tooth-coloured composite fillings, matched to your shade. One visit for most cases." data-ar="حشو كومبوزيت بلون السنة. أغلب الحالات في زيارة واحدة.">Tooth-coloured composite fillings, matched to your shade. One visit for most cases.</p>
+          <span class="price" data-en="From EGP 700" data-ar="من ٧٠٠ جنيه">From EGP 700</span>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 14c3-6 13-6 16 0"/><path d="M7 17h10"/><circle cx="12" cy="8" r="2"/></svg></div>
+          <h3 data-en="Whitening" data-ar="تبييض">Whitening</h3>
+          <p data-en="In-clinic whitening with a shade check before and after. Sensitivity advice included." data-ar="تبييض في العيادة مع مقارنة اللون قبل وبعد، ونصايح للحساسية.">In-clinic whitening with a shade check before and after. Sensitivity advice included.</p>
+          <span class="price" data-en="From EGP 3,500" data-ar="من ٣٥٠٠ جنيه">From EGP 3,500</span>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v6M9 6h6"/><path d="M6 21v-4a6 6 0 0 1 12 0v4"/></svg></div>
+          <h3 data-en="Implants" data-ar="زراعة">Implants</h3>
+          <p data-en="Titanium implants with a staged plan, CT scan and a written timeline." data-ar="زراعة تيتانيوم بخطة على مراحل، وأشعة مقطعية، وجدول زمني مكتوب.">Titanium implants with a staged plan, CT scan and a written timeline.</p>
+          <span class="price" data-en="Quoted after scan" data-ar="بعد الأشعة">Quoted after scan</span>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 12h16"/></svg></div>
+          <h3 data-en="Braces &amp; aligners" data-ar="تقويم">Braces &amp; aligners</h3>
+          <p data-en="Metal braces and clear aligners, with progress photos at every visit." data-ar="تقويم معدني وشفاف، مع صور متابعة في كل زيارة.">Metal braces and clear aligners, with progress photos at every visit.</p>
+          <span class="price" data-en="From EGP 18,000" data-ar="من ١٨٠٠٠ جنيه">From EGP 18,000</span>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="14" r="3"/><path d="M3 20c1-3 3-4 6-4s5 1 6 4"/></svg></div>
+          <h3 data-en="Children's dentistry" data-ar="أسنان الأطفال">Children's dentistry</h3>
+          <p data-en="Short, friendly visits for ages 3 and up. First visit is a look-and-count, no drills." data-ar="زيارات قصيرة وودودة من سن ٣ سنين. أول زيارة كشف وعد بس، من غير حفر.">Short, friendly visits for ages 3 and up. First visit is a look-and-count, no drills.</p>
+          <span class="price" data-en="From EGP 350" data-ar="من ٣٥٠ جنيه">From EGP 350</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Clinic facts">
+    <div class="wrap">
+      <div><b>2016</b><span data-en="Studio opened" data-ar="افتتحت العيادة">Studio opened</span></div>
+      <div><b>4</b><span data-en="Treatment rooms" data-ar="غرف علاج">Treatment rooms</span></div>
+      <div><b>7</b><span data-en="Days a week" data-ar="أيام في الأسبوع">Days a week</span></div>
+      <div><b>45 min</b><span data-en="Average first visit" data-ar="متوسط أول زيارة">Average first visit</span></div>
+      <p class="note" data-en="Figures describe the sample clinic in this template. Replace them with your own before publishing." data-ar="الأرقام دي بتاعة العيادة النموذجية في القالب. استبدلها بأرقامك قبل النشر.">Figures describe the sample clinic in this template. Replace them with your own before publishing.</p>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-en="The team" data-ar="الفريق">The team</p>
+        <h2 data-en="You will see the same dentist each visit." data-ar="هتشوف نفس الدكتور في كل زيارة.">You will see the same dentist each visit.</h2>
+      </div>
+      <div class="team">
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">AH</div>
+          <b data-en="Dr. Amira Hassan" data-ar="د. أميرة حسن">Dr. Amira Hassan</b>
+          <small data-en="General &amp; cosmetic dentistry" data-ar="أسنان عامة وتجميل">General &amp; cosmetic dentistry</small>
+          <p data-en="Restorative work and whitening. Explains every step before she starts." data-ar="حشو وتبييض. بتشرح كل خطوة قبل ما تبدأ.">Restorative work and whitening. Explains every step before she starts.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">MK</div>
+          <b data-en="Dr. Mostafa Kamel" data-ar="د. مصطفى كامل">Dr. Mostafa Kamel</b>
+          <small data-en="Implantology" data-ar="زراعة أسنان">Implantology</small>
+          <p data-en="Implants and surgical cases, working from a CT scan and a written plan." data-ar="زراعة وحالات جراحية، بناءً على أشعة مقطعية وخطة مكتوبة.">Implants and surgical cases, working from a CT scan and a written plan.</p>
+        </article>
+        <article class="person reveal">
+          <div class="avatar" aria-hidden="true">NS</div>
+          <b data-en="Dr. Nour Salem" data-ar="د. نور سالم">Dr. Nour Salem</b>
+          <small data-en="Orthodontics &amp; children" data-ar="تقويم وأطفال">Orthodontics &amp; children</small>
+          <p data-en="Aligners for adults and gentle first visits for children." data-ar="تقويم شفاف للكبار وأول زيارة هادية للأطفال.">Aligners for adults and gentle first visits for children.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Booking" data-ar="الحجز">Booking</p>
+        <h2 data-en="Send a request, get a time." data-ar="ابعت طلبك، وخد ميعاد.">Send a request, get a time.</h2>
+        <p class="lede" style="margin-top:1rem" data-en="Fill this in and it opens WhatsApp with your details ready to send. We reply with two or three available slots." data-ar="املا البيانات وهيفتح واتساب ورسالتك جاهزة. بنرد عليك بميعادين أو تلاتة متاحين.">Fill this in and it opens WhatsApp with your details ready to send. We reply with two or three available slots.</p>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><b data-en="Tell us what you need" data-ar="قول لنا محتاج إيه">Tell us what you need</b><span data-en="A checkup, a specific treatment, or pain you want looked at." data-ar="كشف، أو علاج معين، أو وجع عايز حد يشوفه.">A checkup, a specific treatment, or pain you want looked at.</span></div></div>
+          <div class="step"><span class="n">2</span><div><b data-en="Pick a window" data-ar="اختار وقت">Pick a window</b><span data-en="Morning, afternoon or evening. We confirm the exact time." data-ar="صباح، بعد الضهر، أو بالليل. بنأكد الميعاد بالظبط.">Morning, afternoon or evening. We confirm the exact time.</span></div></div>
+          <div class="step"><span class="n">3</span><div><b data-en="Get the price first" data-ar="اعرف السعر الأول">Get the price first</b><span data-en="You receive the starting price and what the visit includes before you come." data-ar="بتعرف سعر البداية والزيارة شاملة إيه قبل ما تيجي.">You receive the starting price and what the visit includes before you come.</span></div></div>
+        </div>
+      </div>
+
+      <form id="bookForm" novalidate class="reveal">
+        <div class="row">
+          <div class="field">
+            <label for="name" data-en="Full name" data-ar="الاسم بالكامل">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" data-en-ph="Your name" data-ar-ph="اسمك">
+          </div>
+          <div class="field">
+            <label for="phone" data-en="Phone" data-ar="التليفون">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="0100 000 0000">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="service" data-en="Treatment" data-ar="الخدمة">Treatment</label>
+            <select id="service" name="service">
+              <option data-en="Checkup &amp; clean" data-ar="كشف وتنظيف">Checkup &amp; clean</option>
+              <option data-en="Filling" data-ar="حشو">Filling</option>
+              <option data-en="Whitening" data-ar="تبييض">Whitening</option>
+              <option data-en="Implant consultation" data-ar="استشارة زراعة">Implant consultation</option>
+              <option data-en="Braces / aligners" data-ar="تقويم">Braces / aligners</option>
+              <option data-en="Child's first visit" data-ar="أول زيارة لطفل">Child's first visit</option>
+              <option data-en="Pain / emergency" data-ar="وجع / طوارئ">Pain / emergency</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="when" data-en="Preferred time" data-ar="الوقت المفضل">Preferred time</label>
+            <select id="when" name="when">
+              <option data-en="Morning (10:00 — 13:00)" data-ar="صباح (١٠:٠٠ — ١٣:٠٠)">Morning (10:00 — 13:00)</option>
+              <option data-en="Afternoon (13:00 — 17:00)" data-ar="بعد الضهر (١٣:٠٠ — ١٧:٠٠)">Afternoon (13:00 — 17:00)</option>
+              <option data-en="Evening (17:00 — 21:00)" data-ar="بالليل (١٧:٠٠ — ٢١:٠٠)">Evening (17:00 — 21:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="note" data-en="Anything we should know? (optional)" data-ar="حاجة نحتاج نعرفها؟ (اختياري)">Anything we should know? (optional)</label>
+          <textarea id="note" name="note" rows="3" maxlength="400" data-en-ph="Pain, previous treatment, insurance…" data-ar-ph="وجع، علاج سابق، تأمين…"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" data-en="Send request on WhatsApp" data-ar="ابعت الطلب على واتساب">Send request on WhatsApp</button>
+        <p class="msg" id="formMsg" role="alert"></p>
+        <p class="form-note" data-en="This form does not store anything. It only prepares a WhatsApp message on your device." data-ar="الفورم ده مش بيحفظ أي حاجة. بيجهز رسالة واتساب على جهازك بس.">This form does not store anything. It only prepares a WhatsApp message on your device.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-en="Questions" data-ar="أسئلة">Questions</p>
+        <h2 data-en="The things people ask before booking." data-ar="الحاجات اللي الناس بتسألها قبل الحجز.">The things people ask before booking.</h2>
+      </div>
+      <div class="faq">
+        <details><summary data-en="How much will my first visit cost?" data-ar="أول زيارة هتكلف كام؟">How much will my first visit cost?</summary><p data-en="A checkup and clean starts at EGP 450, including X-rays if they are needed. If the dentist recommends further treatment, you get the price in writing before anything is booked." data-ar="الكشف والتنظيف بيبدأ من ٤٥٠ جنيه، وشامل الأشعة لو محتاجة. لو الدكتور نصح بعلاج إضافي، بتاخد السعر مكتوب قبل أي حجز.">A checkup and clean starts at EGP 450, including X-rays if they are needed. If the dentist recommends further treatment, you get the price in writing before anything is booked.</p></details>
+        <details><summary data-en="Do you take insurance?" data-ar="بتقبلوا تأمين؟">Do you take insurance?</summary><p data-en="The studio works with two local insurers and issues itemised receipts you can submit to others. Ask us to check your policy before the visit — we will tell you what is covered and what is not." data-ar="العيادة متعاقدة مع شركتين تأمين محليين، وبنطلع فواتير مفصلة تقدر تقدمها لغيرهم. اطلب مننا نتأكد من بوليصتك قبل الزيارة، وهنقولك إيه اللي مغطى وإيه لأ.">The studio works with two local insurers and issues itemised receipts you can submit to others. Ask us to check your policy before the visit — we will tell you what is covered and what is not.</p></details>
+        <details><summary data-en="I am in pain today. Can I come?" data-ar="عندي وجع النهاردة. ينفع أجي؟">I am in pain today. Can I come?</summary><p data-en="Two slots are kept open every day for pain. Call the clinic and say it is an emergency; if the day is full we will tell you honestly and give you the nearest alternative." data-ar="فيه حجزين كل يوم محجوزين للوجع. اتصل بالعيادة وقول إنها حالة طارئة، ولو اليوم مليان هنقولك بصراحة ونديك أقرب بديل.">Two slots are kept open every day for pain. Call the clinic and say it is an emergency; if the day is full we will tell you honestly and give you the nearest alternative.</p></details>
+        <details><summary data-en="Where do I park?" data-ar="أركن فين؟">Where do I park?</summary><p data-en="There is paid street parking on the side road and a public garage two minutes away on foot." data-ar="فيه ركنة مدفوعة في الشارع الجانبي، وجراج عام على دقيقتين مشي.">There is paid street parking on the side road and a public garage two minutes away on foot.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow" data-en="Visit" data-ar="زيارتنا">Visit</p>
+        <h2 data-en="Sidi Gaber, Alexandria." data-ar="سيدي جابر، الإسكندرية.">Sidi Gaber, Alexandria.</h2>
+        <p class="lede" style="margin-top:1rem" data-en="Ground floor, step-free entrance, two minutes from the Sidi Gaber metro stop." data-ar="الدور الأرضي، دخول بدون سلالم، على دقيقتين من محطة مترو سيدي جابر.">Ground floor, step-free entrance, two minutes from the Sidi Gaber metro stop.</p>
+        <table class="hours">
+          <caption class="skip" data-en="Opening hours" data-ar="مواعيد العمل">Opening hours</caption>
+          <tbody>
+            <tr><th data-en="Saturday — Thursday" data-ar="السبت — الخميس">Saturday — Thursday</th><td data-en="10:00 — 21:00" data-ar="١٠:٠٠ — ٢١:٠٠">10:00 — 21:00</td></tr>
+            <tr class="today"><th data-en="Friday" data-ar="الجمعة">Friday</th><td data-en="12:00 — 18:00" data-ar="١٢:٠٠ — ١٨:٠٠">12:00 — 18:00</td></tr>
+            <tr><th data-en="Emergency line" data-ar="خط الطوارئ">Emergency line</th><td data-en="Answered until 23:00" data-ar="بيترد لحد ٢٣:٠٠">Answered until 23:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <div class="info-block">
+          <b data-en="Address" data-ar="العنوان">Address</b>
+          <p data-en="14 El Horreya Road, Sidi Gaber, Alexandria" data-ar="١٤ شارع الحرية، سيدي جابر، الإسكندرية">14 El Horreya Road, Sidi Gaber, Alexandria</p>
+        </div>
+        <div class="info-block">
+          <b data-en="Reception" data-ar="الاستقبال">Reception</b>
+          <p><a href="tel:+2030000000" style="color:var(--teal);font-weight:600;text-decoration:none">+20 3 000 0000</a><br><span data-en="WhatsApp: same number" data-ar="واتساب: نفس الرقم">WhatsApp: same number</span></p>
+        </div>
+        <div class="info-block">
+          <b data-en="Before you come" data-ar="قبل ما تيجي">Before you come</b>
+          <p data-en="Bring your ID and any previous X-rays. Arrive ten minutes early for a first visit so we can take your history without rushing." data-ar="هات البطاقة وأي أشعة قديمة. تعالى قبل الموعد بعشر دقايق في أول زيارة عشان ناخد التاريخ المرضي من غير استعجال.">Bring your ID and any previous X-rays. Arrive ten minutes early for a first visit so we can take your history without rushing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b data-en="Verdant Dental Studio" data-ar="فيردنت عيادة أسنان">Verdant Dental Studio</b>
+      <small data-en="Sidi Gaber, Alexandria, Egypt" data-ar="سيدي جابر، الإسكندرية، مصر">Sidi Gaber, Alexandria, Egypt</small>
+    </div>
+    <div class="foot-links">
+      <a href="#services" data-en="Treatments" data-ar="الخدمات">Treatments</a>
+      <a href="#booking" data-en="Booking" data-ar="الحجز">Booking</a>
+      <a href="#visit" data-en="Visit" data-ar="زيارتنا">Visit</a>
+      <a href="tel:+2030000000" data-en="Call" data-ar="اتصال">Call</a>
+    </div>
+    <p class="disclosure" data-en="Template notice: names, prices, insurers and clinic figures on this page are sample content. Replace them with your own verified information before publishing. This template does not provide medical advice and does not collect or store patient data." data-ar="ملحوظة: الأسماء والأسعار وشركات التأمين والأرقام في الصفحة دي محتوى نموذجي. استبدلها بمعلوماتك الحقيقية قبل النشر. القالب ده مش بيقدم نصيحة طبية ومش بيجمع أو بيحفظ بيانات مرضى.">Template notice: names, prices, insurers and clinic figures on this page are sample content. Replace them with your own verified information before publishing. This template does not provide medical advice and does not collect or store patient data.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
