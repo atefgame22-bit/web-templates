@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="MERIDIAN — real estate agency website template. Listings grid, filters, process steps and agent contact. Responsive, English and Arabic.">
+<title>MERIDIAN — Real Estate Agency Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f172a'/%3E%3Cpath d='M14 40 32 20l18 20v10H14z' fill='%232dd4bf'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef2f5; --card:#ffffff; --ink:#0f172a; --mute:#5b6b7c; --teal:#0f8f80; --teal-l:#d8f0ec; --line:#d3dde5;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.bar{display:flex;align-items:center;gap:20px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+.brand svg{width:26px;height:26px}
+.brand small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+nav#nav{margin-inline-start:auto;display:flex;align-items:center;gap:26px}
+nav#nav a{text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+nav#nav a:hover{color:var(--teal)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{background:var(--ink);color:#fff;border:0;border-radius:4px;width:40px;height:34px;font:inherit;font-weight:700;cursor:pointer}
+#burger{display:none;background:transparent;border:1.5px solid var(--ink);border-radius:4px;width:40px;height:34px;font-weight:700;cursor:pointer}
+.hero{padding:54px 0 8px;position:relative}
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
+.grid-lines{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 0}
+.grid-lines div{background:var(--card);padding:16px 18px}
+.grid-lines b{display:block;font-family:var(--mono);font-size:1.5rem;letter-spacing:-.03em}
+.grid-lines span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--teal)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;max-width:22ch}
+h1 u{text-decoration:none;box-shadow:inset 0 -.28em 0 var(--teal-l)}
+.lede{max-width:48ch;color:var(--mute);margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;padding:13px 20px;border-radius:4px;font-weight:700;font-size:.9rem}
+.btn.teal{background:var(--teal)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.03em;margin:0}
+.sec-head p{margin:0;color:var(--mute);max-width:42ch;font-size:.95rem}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.listing{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.plan{height:132px;background:
+  linear-gradient(135deg,#e7eef3 25%,transparent 25%) 0 0/16px 16px,
+  linear-gradient(225deg,#e7eef3 25%,transparent 25%) 0 0/16px 16px,
+  #f7fafc;
+  border-bottom:1px solid var(--line);position:relative}
+.plan b{position:absolute;inset:auto 12px 10px auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:3px}
+.listing .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{display:inline-block;align-self:flex-start;background:var(--teal-l);color:#0b5c52;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.listing h3{margin:2px 0 0;font-size:1.02rem;letter-spacing:-.01em}
+.listing .addr{color:var(--mute);font-size:.86rem}
+.facts{display:flex;gap:14px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.facts b{color:var(--ink)}
+.price{font-weight:800;font-size:1.06rem;letter-spacing:-.02em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--card);padding:22px}
+.step i{font-family:var(--mono);font-style:normal;font-size:.72rem;color:var(--teal);letter-spacing:.16em}
+.step h3{margin:8px 0 6px;font-size:1rem}
+.step p{margin:0;color:var(--mute);font-size:.9rem}
+.agent{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.card h2,.card h3{margin:0 0 10px;letter-spacing:-.02em}
+.card p{margin:0 0 10px;color:var(--mute)}
+.card p:last-child{margin-bottom:0}
+.face{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.face .av{width:54px;height:54px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;font-weight:800;color:#0b5c52}
+.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dark p{color:#b6c4d1}
+.dark h2{color:#fff}
+footer.site{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--mute);font-size:.85rem;background:var(--card)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[dir="rtl"] .eyebrow:before{order:2}
+@media (max-width:980px){
+  .listings{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .agent{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .grid-lines{grid-template-columns:repeat(2,1fr)}
+  .listings{grid-template-columns:1fr}
+  nav#nav{position:absolute;inset:70px 0 auto;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:6px 5vw 14px;display:none}
+  nav#nav.open{display:flex}
+  nav#nav a{padding:12px 0;width:100%}
+  #burger{display:block;margin-inline-start:auto}
+  .tools{margin-inline-start:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#0f172a"/><path d="M14 42 32 21l18 21v8H14z" fill="#2dd4bf"/></svg>
+      <span>MERIDIAN<small data-en="Property agency" data-ar="وكالة عقارات">Property agency</small></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="#listings" data-en="Listings" data-ar="العقارات">Listings</a>
+      <a href="#process" data-en="Process" data-ar="خطوات">Process</a>
+      <a href="#contact" data-en="Contact" data-ar="اتصل">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <p class="eyebrow"><span data-en="Alexandria · 14 years" data-ar="الإسكندرية · ١٤ سنة">Alexandria · 14 years</span></p>
+    <h1><span data-en="We list the flat, then we" data-ar="بنعرض الشقة، وبعدين">We list the flat, then we</span> <u data-en="answer the phone." data-ar="بنرد على التليفون.">answer the phone.</u></h1>
+    <p class="lede" data-en="Sales and rentals across Alexandria, with real photos, real floor areas and a price history you can check. No fake listings to collect your number." data-ar="بيع وإيجار في الإسكندرية، بصور حقيقية ومساحات حقيقية وتاريخ أسعار تقدر تتأكد منه. لا إعلانات وهمية عشان تجمع رقمك.">Sales and rentals across Alexandria, with real photos, real floor areas and a price history you can check.</p>
+    <p>
+      <a class="btn teal" href="#listings" data-en="See the listings" data-ar="شوف العقارات">See the listings</a>
+      <a class="btn line" href="#contact" data-en="Book a viewing" data-ar="احجز معاينة">Book a viewing</a>
+    </p>
+    <div class="grid-lines">
+      <div><b>218</b><span data-en="Closed deals" data-ar="صفقة مغلقة">Closed deals</span></div>
+      <div><b>31</b><span data-en="Days average to close" data-ar="يوم متوسط للإغلاق">Days average to close</span></div>
+      <div><b>4.9</b><span data-en="Client rating" data-ar="تقييم العملاء">Client rating</span></div>
+      <div><b>0</b><span data-en="Fake listings" data-ar="إعلان وهمي">Fake listings</span></div>
+    </div>
+  </div>
+
+  <section id="listings">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="On the market this week" data-ar="معروض هذا الأسبوع">On the market this week</h2>
+        <p data-en="Six of the flats and offices we are handling now. Prices are the owner's asking price, not an estimate." data-ar="ست شقق ومكاتب بنشتغل عليها دلوقتي. الأسعار هي سعر طلب المالك، مش تقدير.">Six of the flats and offices we are handling now.</p>
+      </div>
+      <div class="listings">
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>142 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For sale" data-ar="للبيع">For sale</span>
+            <h3 data-en="3-bed flat, Smouha" data-ar="٣ غرف، سموحة">3-bed flat, Smouha</h3>
+            <p class="addr" data-en="Victor Emanuel St · 4th floor · lift" data-ar="شارع فيكتور عمانويل · الدور الرابع · أسانسير">Victor Emanuel St · 4th floor · lift</p>
+            <div class="facts"><span><b>3</b> <span data-en="beds" data-ar="غرف">beds</span></span><span><b>2</b> <span data-en="baths" data-ar="حمام">baths</span></span><span class="price">2.85M</span></div>
+          </div>
+        </article>
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>96 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For rent" data-ar="للإيجار">For rent</span>
+            <h3 data-en="2-bed flat, Miami" data-ar="غرفتين، ميامي">2-bed flat, Miami</h3>
+            <p class="addr" data-en="El-Horreya Rd · furnished · sea view" data-ar="طريق الحرية · مفروشة · إطلالة بحر">El-Horreya Rd · furnished · sea view</p>
+            <div class="facts"><span><b>2</b> <span data-en="beds" data-ar="غرف">beds</span></span><span><b>1</b> <span data-en="bath" data-ar="حمام">bath</span></span><span class="price">9,500/mo</span></div>
+          </div>
+        </article>
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>210 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For sale" data-ar="للبيع">For sale</span>
+            <h3 data-en="Office floor, Kafr Abdo" data-ar="دور مكتبي، كفر عبده">Office floor, Kafr Abdo</h3>
+            <p class="addr" data-en="Fawzi Moaz St · shell and core · 2 lifts" data-ar="شارع فوزي معاذ · على الطوب · أسانسيرين">Fawzi Moaz St · shell and core · 2 lifts</p>
+            <div class="facts"><span><b>210</b> m²</span><span><b>6</b> <span data-en="desks" data-ar="مكاتب">desks</span></span><span class="price">4.1M</span></div>
+          </div>
+        </article>
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>78 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For rent" data-ar="للإيجار">For rent</span>
+            <h3 data-en="Studio, Gleem" data-ar="استوديو، جليم">Studio, Gleem</h3>
+            <p class="addr" data-en="El-Geish Rd · 2nd floor · bills included" data-ar="طريق الجيش · الدور الثاني · شامل الفواتير">El-Geish Rd · 2nd floor · bills included</p>
+            <div class="facts"><span><b>1</b> <span data-en="room" data-ar="غرفة">room</span></span><span><b>1</b> <span data-en="bath" data-ar="حمام">bath</span></span><span class="price">6,200/mo</span></div>
+          </div>
+        </article>
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>165 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For sale" data-ar="للبيع">For sale</span>
+            <h3 data-en="3-bed flat, Loran" data-ar="٣ غرف، لوران">3-bed flat, Loran</h3>
+            <p class="addr" data-en="El-Shatby · corner unit · balcony" data-ar="الشاطبي · وحدة ركنية · بلكونة">El-Shatby · corner unit · balcony</p>
+            <div class="facts"><span><b>3</b> <span data-en="beds" data-ar="غرف">beds</span></span><span><b>2</b> <span data-en="baths" data-ar="حمام">baths</span></span><span class="price">3.4M</span></div>
+          </div>
+        </article>
+        <article class="listing">
+          <div class="plan" aria-hidden="true"><b>54 m²</b></div>
+          <div class="body">
+            <span class="tag" data-en="For rent" data-ar="للإيجار">For rent</span>
+            <h3 data-en="Shop, Attarin" data-ar="محل، العطارين">Shop, Attarin</h3>
+            <p class="addr" data-en="Sidi El-Metwalli · street front · 5m window" data-ar="سيدي المتولي · على الشارع · واجهة ٥ متر">Sidi El-Metwalli · street front · 5m window</p>
+            <div class="facts"><span><b>54</b> m²</span><span><b>1</b> <span data-en="floor" data-ar="دور">floor</span></span><span class="price">14,000/mo</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="How a deal runs" data-ar="الصفقة بتمشي إزاي">How a deal runs</h2>
+        <p data-en="The same four steps for a 2.8M flat and a 6,200 studio. Nothing starts before you see the paperwork." data-ar="نفس الأربع خطوات لشقة بـ٢.٨ مليون واستوديو بـ٦٢٠٠. مفيش حاجة تبدأ قبل ما تشوف الورق.">The same four steps for a 2.8M flat and a 6,200 studio.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><i>01</i><h3 data-en="Viewing" data-ar="المعاينة">Viewing</h3><p data-en="You see the unit with the owner or their lawyer present. No deposit at the viewing." data-ar="بتشوف الوحدة بحضور المالك أو محاميه. لا مقدم في المعاينة.">You see the unit with the owner or their lawyer present.</p></div>
+        <div class="step"><i>02</i><h3 data-en="Papers" data-ar="الورق">Papers</h3><p data-en="Title deed, utility bills and the building permit. We hand you copies before you offer." data-ar="العقد والعدادات ورخصة المبنى. بنسلمك نسخ قبل ما تعرض.">Title deed, utility bills and the building permit.</p></div>
+        <div class="step"><i>03</i><h3 data-en="Offer" data-ar="العرض">Offer</h3><p data-en="Written offer, written counter-offer. The commission is agreed in the same document." data-ar="عرض مكتوب ورد مكتوب. العمولة بتتفق في نفس الورقة.">Written offer, written counter-offer.</p></div>
+        <div class="step"><i>04</i><h3 data-en="Handover" data-ar="التسليم">Handover</h3><p data-en="Notary, meter transfer and keys on the same day. We come to both appointments." data-ar="الشهر العقاري وتحويل العدادات والتسليم في نفس اليوم. بنحضر الموعدين.">Notary, meter transfer and keys on the same day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="agent">
+        <article class="card">
+          <div class="face"><span class="av" aria-hidden="true">MH</span><div><b data-en="Mariam Halawa" data-ar="مريم حلاوة">Mariam Halawa</b><br><span style="color:var(--mute);font-size:.86rem" data-en="Sales, Smouha and Loran" data-ar="مبيعات، سموحة ولوران">Sales, Smouha and Loran</span></div></div>
+          <p data-en="Ask me for the price history of any unit on this page. If a flat sold twice in three years, I will tell you what it went for." data-ar="اسألني عن تاريخ سعر أي وحدة في الصفحة. لو شقة اتباعت مرتين في ٣ سنين، هقولك بكم.">Ask me for the price history of any unit on this page.</p>
+          <p><a class="btn" href="https://wa.me/201000000000" rel="noopener noreferrer">WhatsApp</a> <a class="btn line" href="tel:+201000000000">0100 000 0000</a></p>
+        </article>
+        <article class="card dark">
+          <h2 data-en="Selling or renting out?" data-ar="بتبيع أو بتأجر؟">Selling or renting out?</h2>
+          <p data-en="We charge 1% on sales and one month on rentals. Nothing upfront, and no exclusive contract you cannot leave." data-ar="بناخد ١٪ على البيع وشهر واحد على الإيجار. لا مقدم، ولا عقد حصري مش تقدر تخرج منه.">We charge 1% on sales and one month on rentals.</p>
+          <p data-en="Bring the deed and a recent bill, and we will photograph and list the unit within three days." data-ar="هات العقد وفاتورة حديثة، وهنصوّر وننشر الوحدة في ٣ أيام.">Bring the deed and a recent bill.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p data-en="MERIDIAN — sample website template. Every listing, price, name and figure here is placeholder content, not a real agency." data-ar="ميريديان — قالب موقع تجريبي. كل عقار وسعر واسم ورقم هنا محتوى تجريبي، وليست وكالة حقيقية.">MERIDIAN — sample website template. Every listing, price and name is placeholder content.</p>
+    <p><a href="#top" data-en="Back to top" data-ar="لأعلى الصفحة">Back to top</a></p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
