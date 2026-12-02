@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="LAMSA — beauty salon website template. Treatment menu, offers and booking. Responsive, English and Arabic.">
+<title>LAMSA — Salon & Spa Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f2d33'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23f3c1cf' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+:root{--bg:#fbf3f2;--card:#ffffff;--ink:#3f2d33;--mute:#8a6f76;--acc:#c05f7c;--acc2:#f3c1cf;--line:#eddfe0;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-weight:800;letter-spacing:-.03em}
+.skip{background:var(--acc);color:#fff;border-radius:12px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:22px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:22px;background:#fff;border-radius:24px;padding:10px 18px}
+nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1.5px solid var(--line);background:#fff;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+.hero{padding:70px 0 30px}
+.hero-card{background:var(--card);border-radius:32px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kick{display:inline-block;background:#fff;border-radius:99px;padding:8px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(36px,5vw,58px)}
+h1 span{color:var(--acc)}
+.lede{color:var(--mute);font-size:17.5px;margin-top:20px;max-width:46ch}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:99px}
+.btn-a{background:var(--acc);color:#fff}
+.btn-a:hover{filter:brightness(1.08)}
+.btn-b{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.art{background:linear-gradient(140deg,var(--acc),var(--acc2));border-radius:26px;min-height:300px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;padding:26px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-weight:800;font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px;max-width:56ch}
+.pill{display:inline-block;background:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--acc);margin-bottom:12px}
+footer{padding:44px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><span class="dot"></span>LAMSA</a>
+<nav id="nav"><a href="#menu" data-en="Menu" data-ar="القايمة"></a><a href="#about" data-en="About" data-ar="عنّا"></a><a href="#offers" data-en="Offers" data-ar="العروض"></a><a href="#contact" data-en="Book" data-ar="احجزي"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top" style="padding-top:30px"><div class="wrap"><div class="hero-card">
+<div>
+<p class="kick" data-en="Salon & spa · sample content" data-ar="صالون وسبا · محتوى تجريبي"></p>
+<h1 data-en="Two quiet hours, <span>just for you.</span>" data-ar="ساعتين هدوء <span>ليكي بس.</span>"></h1>
+<p class="lede" data-en="Hair, skin and nails in one calm room. Book by message, pay after, and the tea is always on." data-ar="شعر وبشرة وأظافر في أوضة واحدة هادية. احجزي برسالة، وادفعي بعد، والشاي دايمًا موجود."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book a slot" data-ar="احجزي معاد"></a>
+<a class="btn btn-b" href="#menu" data-en="The menu" data-ar="القايمة"></a>
+</div></div>
+<div class="art ph" data-en="placeholder: the treatment room" data-ar="مكان مخصص: أوضة العلاج"></div>
+</div></div></section>
+<main id="main"><section id="menu"><div class="wrap">
+<h2 data-en="The menu" data-ar="القايمة"></h2>
+<p class="sub" data-en="Sample treatments and prices." data-ar="خدمات وأسعار تجريبية."></p>
+<div class="grid2"><div class="card"><h3 data-en="Cut & blow-dry" data-ar="قص وسيشوار"></h3><p data-en="With a consult before the scissors come out." data-ar="مع استشارة قبل ما المقص يشتغل."></p><div class="price" data-en="from 250 EGP" data-ar="من ٢٥٠ ج"></div></div><div class="card"><h3 data-en="Colour & balayage" data-ar="صبغة وبالاياج"></h3><p data-en="Patch test 48 hours before, always." data-ar="اختبار حساسية قبلها بـ ٤٨ ساعة، دايمًا."></p><div class="price" data-en="from 800 EGP" data-ar="من ٨٠٠ ج"></div></div><div class="card"><h3 data-en="Facial" data-ar="تنضيف بشرة"></h3><p data-en="Sixty minutes, matched to your skin on the day." data-ar="٦٠ دقيقة، على حسب بشرتك في اليوم ده."></p><div class="price" data-en="from 400 EGP" data-ar="من ٤٠٠ ج"></div></div><div class="card"><h3 data-en="Manicure & pedicure" data-ar="مانيكير وباديكير"></h3><p data-en="Sterile kit for every client, sealed until you arrive." data-ar="عدة معقمة لكل عميلة، متقفولة لحد ما توصلي."></p><div class="price" data-en="from 200 EGP" data-ar="من ٢٠٠ ج"></div></div></div>
+</div></section>
+<section id="about"><div class="wrap split">
+<div>
+<h2 data-en="One room, three specialists" data-ar="أوضة واحدة وتلات متخصصات"></h2>
+<p class="sub" data-en="A hairdresser, a skin therapist and a nail artist, named here with their years. Sample profiles." data-ar="كوافيرة وأخصائية بشرة وفنانة أظافر، بأسمائهن وسنين خبرتهن. بروفايلات تجريبية."></p>
+<p class="note" data-en="Clients choose the person before the treatment. Say who does what." data-ar="العميلة بتختار الشخص قبل الخدمة. قولي مين بتعمل إيه."></p>
+</div>
+<div class="art ph" data-en="placeholder: the team at work" data-ar="مكان مخصص: الفريق أثناء الشغل"></div>
+</div></section>
+<section id="offers"><div class="wrap">
+<h2 data-en="Offers" data-ar="العروض"></h2>
+<p class="sub" data-en="Sample offers. Replace with your own." data-ar="عروض تجريبية. بدّلها بعروضك."></p>
+<div class="grid2"><div class="card"><h3 data-en="First visit" data-ar="أول زيارة"></h3><p data-en="Twenty percent off any single treatment." data-ar="خصم ٢٠٪ على أي خدمة واحدة."></p><div class="price" data-en="-20%" data-ar="-٢٠٪"></div></div><div class="card"><h3 data-en="Bridal package" data-ar="باكدج العرايس"></h3><p data-en="Hair, skin and nails across two visits, priced as one." data-ar="شعر وبشرة وأظافر على زيارتين بسعر واحد."></p><div class="price" data-en="ask us" data-ar="اسألينا"></div></div></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book a slot" data-ar="احجزي معاد"></h2>
+<p class="sub" data-en="Sample contact details. Replace with your own." data-ar="بيانات تواصل تجريبية. بدّليها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp the salon" data-ar="واتساب الصالون"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمينا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Daily 11:00 – 21:00 · Fridays by appointment · Sample hours" data-ar="يوميًا ١١ – ٩ · الجمعة بالحجز · مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div><span class="dot"></span>LAMSA</div>
+<small data-en="Sample content — replace every name, price and hour with yours." data-ar="محتوى تجريبي — بدّلي كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

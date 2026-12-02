@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="HARAKA — physiotherapy clinic website template. Treatments, recovery plan and booking. Responsive, English and Arabic.">
+<title>HARAKA — Physiotherapy Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fb7185' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+:root{--paper:#f3f7f6;--ink:#123b37;--mute:#5e7c77;--acc:#0f766e;--acc2:#fb7185;--line:#d3e2de;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.skip{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:16px 0}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:24px;background:var(--paper)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,66px)}
+.lede{color:var(--mute);font-size:18.5px;max-width:52ch;margin-top:24px;font-family:var(--serif)}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink)}
+.btn-a{background:var(--ink);color:var(--paper)}
+.btn-a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--serif);font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:36px}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:4px;min-height:230px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:20px;color:var(--mute);font-family:var(--serif);font-size:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">HARAKA<span>.</span></a>
+<nav id="nav"><a href="#treatments" data-en="Treatments" data-ar="العلاجات"></a><a href="#plan" data-en="The plan" data-ar="الخطة"></a><a href="#faq" data-en="Questions" data-ar="أسئلة"></a><a href="#contact" data-en="Book" data-ar="احجز"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Move better, hurt less · sample content" data-ar="اتحرك أحسن ووجع أقل · محتوى تجريبي"></p>
+<h1 data-en="Recovery is a <em>plan</em>, not a guess." data-ar="التعافي <em>خطة</em>، مش تخمين."></h1>
+<p class="lede" data-en="A physiotherapy clinic that measures first: assessment, a written plan, and sessions that track what changed." data-ar="عيادة علاج طبيعي بتقيس الأول: تقييم، خطة مكتوبة، وجلسات بتتابع اللي اتغير."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book an assessment" data-ar="احجز تقييم"></a>
+<a class="btn btn-b" href="#treatments" data-en="See treatments" data-ar="شوف العلاجات"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: treatment room" data-ar="مكان مخصص: أوضة العلاج"></div>
+</div></section>
+<main id="main"><section id="treatments"><div class="wrap">
+<h2 data-en="What we treat" data-ar="بنعالج إيه"></h2>
+<p class="sub" data-en="Sample treatment list." data-ar="قايمة علاجات تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Back & neck pain" data-ar="ألم الضهر والرقبة"></h3><p data-en="The most common case we see. Manual therapy plus a home routine." data-ar="أكثر حالة بنشوفها. علاج يدوي مع تمارين بيتية."></p></div><span class="tag" data-en="4–8 sessions" data-ar="٤–٨ جلسات"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Sports injuries" data-ar="إصابات الملاعب"></h3><p data-en="Sprains, strains and return-to-play programs." data-ar="التواءات وشد وبرامج رجوع للملعب."></p></div><span class="tag" data-en="6–12 sessions" data-ar="٦–١٢ جلسة"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Post-surgery rehab" data-ar="تأهيل بعد العمليات"></h3><p data-en="Knee, shoulder and spine rehab coordinated with your surgeon." data-ar="تأهيل ركبة وكتف وعمود فقري بالتنسيق مع الجراح."></p></div><span class="tag" data-en="by plan" data-ar="حسب الخطة"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Posture & desk work" data-ar="القعدة والمكتب"></h3><p data-en="For people whose back hurts from the chair, not the field." data-ar="للناس اللي ضهرها بيوجعها من الكرسي مش من الملعب."></p></div><span class="tag" data-en="3–6 sessions" data-ar="٣–٦ جلسات"></span></div></div>
+</div></section>
+<section id="plan"><div class="wrap split">
+<div>
+<h2 data-en="Every case gets a written plan" data-ar="كل حالة ليها خطة مكتوبة"></h2>
+<p class="sub" data-en="The first visit is a 45-minute assessment. You leave with the diagnosis in plain words and the plan on paper." data-ar="أول زيارة تقييم ٤٥ دقيقة. بتخرج بالتشخيص بكلام بسيط والخطة على ورق."></p>
+<p class="note" data-en="We tell you how many sessions you probably need, and we tell you when you are done. No open-ended packages." data-ar="بنقولك محتاج كام جلسة تقريبًا، وبنقولك لما تخلص. مفيش باكدجات مفتوحة."></p>
+</div>
+<div class="art ph" data-en="placeholder: a sample plan page" data-ar="مكان مخصص: صفحة خطة تجريبية"></div>
+</div></section>
+<section id="faq"><div class="wrap">
+<h2 data-en="Common questions" data-ar="أسئلة شائعة"></h2>
+<p class="sub" data-en="Sample answers. Replace with your own." data-ar="إجابات تجريبية. بدّلها بإجاباتك."></p>
+<div class="grid3"><div class="card"><h3 data-en="Does it hurt?" data-ar="هل الجلسات مؤلمة؟"></h3><p data-en="Some techniques are uncomfortable for a minute. We say so before we do them." data-ar="بعض التقنيات مزعجة لدقيقة. بنحذرك قبلها."></p></div><div class="card"><h3 data-en="How much?" data-ar="بكام؟"></h3><p data-en="Assessment 400 EGP, sessions 300–450 EGP by type. Sample prices." data-ar="التقييم ٤٠٠ ج، والجلسات ٣٠٠–٤٥٠ ج حسب النوع. أسعار تجريبية."></p></div><div class="card"><h3 data-en="Do I need a referral?" data-ar="محتاج تحويل؟"></h3><p data-en="No. If we see something that needs a doctor, we say so." data-ar="لأ. لو شفنا حاجة محتاجة دكتور، بنقولك."></p></div></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book an assessment" data-ar="احجز تقييم"></h2>
+<p class="sub" data-en="Sample contact details. Replace with your own." data-ar="بيانات تواصل تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp the clinic" data-ar="واتساب العيادة"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Saturday – Thursday 10:00 – 21:00 · Sample hours" data-ar="السبت – الخميس ١٠ – ٩ · مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>HARAKA<span>.</span></div>
+<small data-en="Sample content — replace every name, price and hour with yours." data-ar="محتوى تجريبي — بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="SAYYARA — car rental website template. Fleet, prices and rental terms. Responsive, English and Arabic.">
+<title>SAYYARA — Car Rental Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23f59e0b' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+:root{--bg:#111827;--ink:#f3f4f6;--mute:#9ca3af;--acc:#f59e0b;--acc2:#b45309;--line:#374151;
+--disp:Impact,'Arial Black',system-ui,sans-serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.skip{background:var(--acc);color:#000}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:24px;padding:14px 0}
+.brand{font-family:var(--disp);font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:uppercase}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:22px;background:var(--bg)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:2px solid var(--ink);background:none;font-family:var(--mono);font-size:12px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.burger{display:none;margin-inline-start:auto;background:none;border:2px solid var(--ink);padding:6px 10px;cursor:pointer;color:var(--ink)}
+.hero{padding:72px 0 56px;border-bottom:2px solid var(--ink)}
+.kick{display:inline-block;background:var(--acc);color:#000;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;margin-bottom:22px}
+h1{font-family:var(--disp);font-size:clamp(44px,7vw,86px);text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+h1 span{color:var(--acc);-webkit-text-stroke:2px var(--ink)}
+.lede{color:var(--mute);font-size:18px;max-width:52ch;margin-top:22px}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:15px 26px;border:2px solid var(--ink);font-weight:700}
+.btn-a{background:var(--acc);color:#000;box-shadow:5px 5px 0 var(--ink)}
+.btn-a:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn-b{color:var(--ink)}
+.btn-b:hover{background:var(--ink);color:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:2px solid var(--ink);padding:26px;background:var(--bg)}
+.card h3{font-family:var(--disp);font-size:22px;text-transform:uppercase;margin-bottom:10px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--disp);font-size:30px;color:var(--acc);margin-top:16px;-webkit-text-stroke:1px var(--ink)}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:20px;padding:20px 0;border-bottom:2px solid var(--ink);align-items:baseline}
+.row .num{font-family:var(--disp);font-size:20px;color:var(--acc)}
+.row h3{font-family:var(--disp);font-size:20px;text-transform:uppercase}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+h2{font-family:var(--disp);font-size:clamp(30px,4vw,50px);text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:36px;max-width:56ch}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border:2px solid var(--ink);min-height:220px}
+.strip{background:var(--acc);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-family:var(--disp);font-size:18px;text-transform:uppercase;letter-spacing:.08em;margin:0 26px;color:#000}
+footer{border-top:2px solid var(--ink);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">SAYYARA<span>.</span></a>
+<nav id="nav"><a href="#fleet" data-en="Fleet" data-ar="العربيات"></a><a href="#terms" data-en="Terms" data-ar="الشروط"></a><a href="#prices" data-en="Prices" data-ar="الأسعار"></a><a href="#contact" data-en="Book" data-ar="احجز"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Rent by the day or the month · sample content" data-ar="إيجار باليوم أو بالشهر · محتوى تجريبي"></p>
+<h1 data-en="The car you need, <span>when you need it.</span>" data-ar="العربية اللي محتاجها، <span>وقت ما تحتاجها.</span>"></h1>
+<p class="lede" data-en="A small rental office with ten clean cars, honest fuel policy and no surprise fees at return." data-ar="مكتب إيجار صغير بعشر عربيات نضاف، وسياسة بنزين واضحة، ومفيش مفاجآت عند التسليم."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book a car" data-ar="احجز عربية"></a>
+<a class="btn btn-b" href="#fleet" data-en="See the fleet" data-ar="شوف العربيات"></a>
+</div>
+
+</div></section>
+<main id="main"><div class="strip" aria-hidden="true"><span data-en="No deposit surprises" data-ar="مفيش مفاجآت عربون"></span><span data-en="Full-to-full fuel" data-ar="بنزين فل-فل"></span><span data-en="Free second driver" data-ar="سايق تاني ببلاش"></span><span data-en="Airport pickup" data-ar="استلام من المطار"></span><span data-en="No deposit surprises" data-ar="مفيش مفاجآت عربون"></span><span data-en="Full-to-full fuel" data-ar="بنزين فل-فل"></span><span data-en="Free second driver" data-ar="سايق تاني ببلاش"></span><span data-en="Airport pickup" data-ar="استلام من المطار"></span></div><section id="fleet"><div class="wrap">
+<h2 data-en="The fleet" data-ar="العربيات"></h2>
+<p class="sub" data-en="Sample fleet with prices per day." data-ar="أسطول تجريبي بأسعار اليوم."></p>
+<div class="grid3"><div class="card"><h3 data-en="Economy" data-ar="اقتصادية"></h3><p data-en="A small automatic for the city. Easy to park, light on fuel." data-ar="أوتوماتيك صغيرة للمدينة. سهلة الركن وموفرة بنزين."></p><div class="price" data-en="900 EGP/day" data-ar="٩٠٠ ج/يوم"></div></div><div class="card"><h3 data-en="Family sedan" data-ar="سيدان عائلية"></h3><p data-en="Five seats, big trunk, cold AC." data-ar="٥ مقاعد وشنطة كبيرة وتكييف ساقع."></p><div class="price" data-en="1,200 EGP/day" data-ar="١٢٠٠ ج/يوم"></div></div><div class="card"><h3 data-en="SUV" data-ar="دفع رباعي"></h3><p data-en="Seven seats for the long road." data-ar="٧ مقاعد للسفر الطويل."></p><div class="price" data-en="1,800 EGP/day" data-ar="١٨٠٠ ج/يوم"></div></div></div>
+</div></section>
+<section id="terms"><div class="wrap">
+<h2 data-en="Rental terms, plainly" data-ar="شروط الإيجار بوضوح"></h2>
+<p class="sub" data-en="Sample terms. Replace with your own." data-ar="شروط تجريبية. بدّلها بشروطك."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="What you need" data-ar="المطلوب منك"></h3><p data-en="License held one year, national ID or passport, and a deposit on a card." data-ar="رخصة بقالها سنة، وبطاقة أو باسبور، وعربون على كارت."></p></div><span class="tag" data-en="check-in" data-ar="عند الاستلام"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Fuel" data-ar="البنزين"></h3><p data-en="Full to full. Return it full, pay nothing extra." data-ar="فل-فل. رجّعها مليانة ومتدفعش زيادة."></p></div><span class="tag" data-en="policy" data-ar="السياسة"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Kilometers" data-ar="الكيلومترات"></h3><p data-en="200 km a day included, then 2 EGP per km." data-ar="٢٠٠ كم في اليوم شامل، وبعدها ٢ ج للكيلو."></p></div><span class="tag" data-en="limit" data-ar="الحد"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Return" data-ar="التسليم"></h3><p data-en="We photograph the car together at pickup and return. That is the whole dispute policy." data-ar="بنصور العربية مع بعض عند الاستلام والتسليم. دي كل سياسة الخلاف."></p></div><span class="tag" data-en="fair" data-ar="بعدل"></span></div></div>
+</div></section>
+<section id="prices"><div class="wrap">
+<h2 data-en="Longer is cheaper" data-ar="المدة الطويلة أوفر"></h2>
+<p class="sub" data-en="Sample discounts." data-ar="خصومات تجريبية."></p>
+<div class="grid3"><div class="card"><h3 data-en="Weekly" data-ar="أسبوعي"></h3><p data-en="Seven days for the price of six." data-ar="٧ أيام بسعر ٦."></p><div class="price" data-en="-14%" data-ar="-١٤٪"></div></div><div class="card"><h3 data-en="Monthly" data-ar="شهري"></h3><p data-en="For people between cars." data-ar="للناس اللي عربيتهم في الصيانة."></p><div class="price" data-en="-25%" data-ar="-٢٥٪"></div></div><div class="card"><h3 data-en="Weekend" data-ar="ويكند"></h3><p data-en="Friday to Monday, city use." data-ar="من الجمعة للاتنين، للمدينة."></p><div class="price" data-en="-10%" data-ar="-١٠٪"></div></div></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book a car" data-ar="احجز عربية"></h2>
+<p class="sub" data-en="Sample contact details. Replace with your own." data-ar="بيانات تواصل تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp your dates" data-ar="ابعت مواعيدك واتساب"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call the office" data-ar="كلم المكتب"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Daily 9:00 – 22:00 · Airport pickup 24/7 · Sample hours" data-ar="يوميًا ٩ – ١٠ · استلام المطار ٢٤ ساعة · مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>SAYYARA<span>.</span></div>
+<small data-en="Sample content — replace every name, price and term with yours." data-ar="محتوى تجريبي — بدّل كل اسم وسعر وشرط ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
