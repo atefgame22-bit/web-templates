@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="WARDA — florist website template. Arrangements, occasions and same-day delivery. Responsive, English and Arabic.">
+<title>WARDA — Florist Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2516a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fdf6f2' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--paper:#fdf6f2;--ink:#3d2b28;--mute:#93776f;--acc:#c2516a;--acc2:#7ea86b;--line:#ecd8d2;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.skip{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:16px 0}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:24px;background:var(--paper)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,66px)}
+.lede{color:var(--mute);font-size:18.5px;max-width:52ch;margin-top:24px;font-family:var(--serif)}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink)}
+.btn-a{background:var(--ink);color:var(--paper)}
+.btn-a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--serif);font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:36px}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:4px;min-height:230px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:20px;color:var(--mute);font-family:var(--serif);font-size:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">WARDA<span>.</span></a>
+<nav id="nav"><a href="#arrangements" data-en="Arrangements" data-ar="التنسيقات"></a><a href="#story" data-en="Story" data-ar="قصتنا"></a><a href="#occasions" data-en="Occasions" data-ar="المناسبات"></a><a href="#contact" data-en="Order" data-ar="اطلب"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Fresh flowers daily · sample content" data-ar="ورد طازج كل يوم · محتوى تجريبي"></p>
+<h1 data-en="Flowers that say it <em>better.</em>" data-ar="ورد بيوصل الكلام <em>أحسن.</em>"></h1>
+<p class="lede" data-en="A small flower shop making hand-tied bouquets every morning, with same-day delivery across the city." data-ar="محل ورد صغير بيعمل باقات بإيده كل صبح، وتوصيل في نفس اليوم في كل المدينة."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Order a bouquet" data-ar="اطلب باقة"></a>
+<a class="btn btn-b" href="#arrangements" data-en="See arrangements" data-ar="شوف التنسيقات"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of this week's bouquets" data-ar="مكان مخصص: صورة باقات الأسبوع"></div>
+</div></section>
+<main id="main"><section id="arrangements"><div class="wrap">
+<h2 data-en="This week's board" data-ar="تنسيقات الأسبوع"></h2>
+<p class="sub" data-en="What is fresh this week. Sample items and prices." data-ar="الطازج الأسبوع ده. أصناف وأسعار تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Classic roses" data-ar="ورد جوري كلاسيك"></h3><p data-en="A dozen long-stem roses, wrapped in paper." data-ar="دستة ورد جوري طويل، متغلف في ورق."></p></div><span class="tag" data-en="350 EGP" data-ar="٣٥٠ ج"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Wild mix" data-ar="باقة مشكلة"></h3><p data-en="Seasonal flowers, different every week, hand-tied." data-ar="ورد موسمي، مختلف كل أسبوع، متربط بإيد."></p></div><span class="tag" data-en="250 EGP" data-ar="٢٥٠ ج"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="White box" data-ar="علبة بيضاء"></h3><p data-en="White lilies and greens in a keepsake box." data-ar="ليلي أبيض وخضرة في علبة هدية."></p></div><span class="tag" data-en="420 EGP" data-ar="٤٢٠ ج"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Single stem" data-ar="وردة واحدة"></h3><p data-en="One perfect stem with a small card." data-ar="وردة واحدة مظبوطة مع كارت صغير."></p></div><span class="tag" data-en="50 EGP" data-ar="٥٠ ج"></span></div></div>
+</div></section>
+<section id="story"><div class="wrap split">
+<div>
+<h2 data-en="Cut at dawn, arranged by hand" data-ar="ورد الفجر، متنسق بإيد"></h2>
+<p class="sub" data-en="The shop buys from the flower market at dawn and arranges everything in the back room the same morning." data-ar="المحل بيشتري من سوق الورد الفجر، وكل التنسيقات بتتعمل في أوضة الورشة في نفس الصبح."></p>
+<p class="note" data-en="Replace this story with yours: where your flowers come from and how you work." data-ar="بدّل القصة دي بقصتك: وردك بييجي منين وبتشتغل إزاي."></p>
+</div>
+<div class="art ph" data-en="placeholder: the work table" data-ar="مكان مخصص: ترابيزة الشغل"></div>
+</div></section>
+<section id="occasions"><div class="wrap">
+<h2 data-en="For every occasion" data-ar="لكل مناسبة"></h2>
+<p class="sub" data-en="Tell us the occasion and the budget, we do the rest." data-ar="قولنا المناسبة والميزانية، واحنا نكمل."></p>
+<div class="grid2"><div class="card"><h3 data-en="Weddings" data-ar="فرح"></h3><p data-en="Bouquets, centerpieces and car flowers, quoted in writing." data-ar="باقات وتنسيقات ترابيزات وورد العربية، بسعر مكتوب."></p></div><div class="card"><h3 data-en="Birthdays" data-ar="عيد ميلاد"></h3><p data-en="Same-day bouquets with a handwritten card." data-ar="باقات في نفس اليوم مع كارت بخط اليد."></p></div><div class="card"><h3 data-en="Get well soon" data-ar="سلامتك"></h3><p data-en="Soft colors, delivered to hospitals and homes." data-ar="ألوان هادية، توصيل للمستشفيات والبيوت."></p></div><div class="card"><h3 data-en="Just because" data-ar="من غير مناسبة"></h3><p data-en="A small bunch that makes a normal day better." data-ar="باقة صغيرة تخلي يوم عادي أحلى."></p></div></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Order flowers" data-ar="اطلب ورد"></h2>
+<p class="sub" data-en="Sample address and hours. Replace them with yours." data-ar="عنوان ومواعيد تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp the shop" data-ar="واتساب المحل"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Open daily 9:00 – 23:00 · Same-day delivery before 18:00 · Sample hours" data-ar="مفتوح يوميًا ٩ – ١١ · توصيل نفس اليوم قبل ٦ · مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>WARDA<span>.</span></div>
+<small data-en="Sample content — replace every name, price and hour with yours." data-ar="محتوى تجريبي — بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
