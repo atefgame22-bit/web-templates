@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="SWIFTPARCEL - courier service website template. Responsive, English and Arabic.">
+<title>SWIFTPARCEL - Courier Service Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6feb'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--bg:#ffffff;--ink:#101820;--mute:#5f6b78;--acc:#1f6feb;--acc2:#e3edff;--line:#e1e7ef;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-weight:650;letter-spacing:-.02em}
+.skip{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:26px;padding:18px 0}
+.brand{font-weight:750;font-size:18px;letter-spacing:.02em;text-decoration:none}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--mute);font-weight:400;text-transform:uppercase}
+nav{margin-inline-start:auto;display:flex;gap:26px;background:var(--bg)}
+nav a{text-decoration:none;font-size:14px;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:4px;font-family:var(--mono);font-size:12px;padding:6px 12px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+h1{font-size:clamp(36px,5vw,60px);max-width:18ch}
+.lede{color:var(--mute);font-size:18px;max-width:52ch;margin-top:24px}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-block;text-decoration:none;font-size:14.5px;font-weight:600;padding:14px 26px;border-radius:4px}
+.btn-a{background:var(--acc);color:#fff}
+.btn-a:hover{filter:brightness(1.1)}
+.btn-b{border:1px solid var(--line);color:var(--ink)}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:56px}
+.stat{padding:26px;border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:none}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);padding:26px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-weight:700;font-size:22px;color:var(--acc);margin-top:14px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-size:19px;font-weight:650}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px;max-width:56ch}
+.art{background:linear-gradient(150deg,var(--acc),var(--acc2));min-height:240px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">SWIFT<span>PARCEL</span></a>
+<nav id="nav"><a href="#zones" data-en="Zones" data-ar="المناطق"></a><a href="#prices" data-en="Prices" data-ar="الأسعار"></a><a href="#track" data-en="Tracking" data-ar="التتبع"></a><a href="#contact" data-en="Pickup" data-ar="استلام"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Same day delivery - sample content" data-ar="توصيل في نفس اليوم - محتوى تجريبي"></p>
+<h1 data-en="From your door <em>to theirs today.</em>" data-ar="من بابك <em>لبابه النهاردة.</em>"></h1>
+<p class="lede" data-en="Pickups within the hour, same-day delivery inside the city and next-day to other governorates, with a photo proof on delivery." data-ar="استلام في خلال ساعة، توصيل نفس اليوم داخل المدينة، واليوم اللي بعده للمحافظات، مع صورة إثبات تسليم."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book a pickup" data-ar="احجز استلام"></a>
+<a class="btn btn-b" href="#zones" data-en="See prices" data-ar="شوف الأسعار"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of a courier bag" data-ar="مكان مخصص: صورة شنطة الشحن"></div>
+</div></section>
+<main id="main"><section id="zones"><div class="wrap">
+<h2 data-en="Where we deliver" data-ar="بنوصل فين"></h2>
+<p class="sub" data-en="Sample zones." data-ar="مناطق تجريبية."></p>
+<div class="grid2"><div class="card"><h3 data-en="Inside the city" data-ar="داخل المدينة"></h3><p data-en="Same day, up to 3 kg." data-ar="نفس اليوم حتى ٣ كجم."></p></div><div class="card"><h3 data-en="Greater area" data-ar="الكبرى"></h3><p data-en="Same day if booked before 14:00." data-ar="نفس اليوم لو اتحجز قبل ٢."></p></div><div class="card"><h3 data-en="Other governorates" data-ar="محافظات"></h3><p data-en="Next day by bus." data-ar="اليوم التالي بالأتوبيس."></p></div><div class="card"><h3 data-en="Documents" data-ar="مستندات"></h3><p data-en="Sealed envelope, signed for." data-ar="ظرف مغلق بتوقيع استلام."></p></div></div>
+</div></section>
+<section id="prices"><div class="wrap">
+<h2 data-en="Prices" data-ar="الأسعار"></h2>
+<p class="sub" data-en="Sample prices in EGP." data-ar="أسعار تجريبية بالجنيه."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="City, 3 kg" data-ar="المدينة، ٣ كجم"></h3><p data-en="Same day." data-ar="نفس اليوم."></p></div><span class="tag" data-en="60 EGP" data-ar="٦٠ ج"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Greater area" data-ar="الكبرى"></h3><p data-en="Same day." data-ar="نفس اليوم."></p></div><span class="tag" data-en="90 EGP" data-ar="٩٠ ج"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Governorate" data-ar="محافظة"></h3><p data-en="Next day." data-ar="اليوم التالي."></p></div><span class="tag" data-en="120 EGP" data-ar="١٢٠ ج"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Extra kg" data-ar="كيلو زيادة"></h3><p data-en="Per kg above 3." data-ar="لكل كيلو فوق ٣."></p></div><span class="tag" data-en="15 EGP" data-ar="١٥ ج"></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="1 h" data-ar="١ س"></b><span data-en="pickup window" data-ar="مدة الاستلام"></span></div><div class="stat"><b data-en="photo" data-ar="صورة"></b><span data-en="proof on delivery" data-ar="إثبات التسليم"></span></div><div class="stat"><b data-en="3 kg" data-ar="٣ كجم"></b><span data-en="base parcel" data-ar="الوزن الأساسي"></span></div></div>
+</div></section>
+<section id="track"><div class="wrap split">
+<div>
+<h2 data-en="Tracking" data-ar="التتبع"></h2>
+<p class="sub" data-en="Every parcel gets a number by message, and the courier sends a photo when it is handed over. No account or app needed." data-ar="كل شحنة ليها رقم في رسالة، والمندوب بيبعت صورة وقت التسليم. من غير حساب أو تطبيق."></p>
+<p class="note" data-en="Sample details. Replace with yours." data-ar="تفاصيل تجريبية. بدّلها بتفاصيلك."></p>
+</div>
+<div class="art ph" data-en="placeholder: photo of the tracking screen" data-ar="مكان مخصص: صورة شاشة التتبع"></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book a pickup" data-ar="احجز استلام"></h2>
+<p class="sub" data-en="Sample details. Replace them with yours." data-ar="بيانات تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp the dispatch" data-ar="واتساب الديسباتش"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Pickups daily 9:00 - 21:00 - Sample hours" data-ar="الاستلام يوميا ٩ - ٩ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>SWIFT<span>PARCEL</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

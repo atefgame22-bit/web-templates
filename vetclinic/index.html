@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="PAWCARE - veterinary clinic website template. Responsive, English and Arabic.">
+<title>PAWCARE - Veterinary Clinic Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f8f6b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--bg:#f4f9f6;--card:#ffffff;--ink:#17332a;--mute:#5f7d72;--acc:#2f8f6b;--acc2:#cfe8dd;--line:#dbeade;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-weight:800;letter-spacing:-.03em}
+.skip{background:var(--acc);color:#fff;border-radius:12px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:22px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:22px;background:#fff;border-radius:24px;padding:10px 18px}
+nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1.5px solid var(--line);background:#fff;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+.hero{padding:70px 0 30px}
+.hero-card{background:var(--card);border-radius:32px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kick{display:inline-block;background:#fff;border-radius:99px;padding:8px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(36px,5vw,58px)}
+h1 span{color:var(--acc)}
+.lede{color:var(--mute);font-size:17.5px;margin-top:20px;max-width:46ch}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:99px}
+.btn-a{background:var(--acc);color:#fff}
+.btn-a:hover{filter:brightness(1.08)}
+.btn-b{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.art{background:linear-gradient(140deg,var(--acc),var(--acc2));border-radius:26px;min-height:300px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;padding:26px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-weight:800;font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px;max-width:56ch}
+.pill{display:inline-block;background:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--acc);margin-bottom:12px}
+footer{padding:44px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">PAW<span>CARE</span></a>
+<nav id="nav"><a href="#services" data-en="Services" data-ar="الخدمات"></a><a href="#first" data-en="First visit" data-ar="أول زيارة"></a><a href="#prices" data-en="Prices" data-ar="الأسعار"></a><a href="#contact" data-en="Book" data-ar="احجز"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top" style="padding-top:30px"><div class="wrap"><div class="hero-card">
+<div>
+<p class="kick" data-en="Cats and dogs - sample content" data-ar="قطط وكلاب - محتوى تجريبي"></p>
+<h1 data-en="A quieter visit <em>for a nervous pet.</em>" data-ar="زيارة أهدى <em>لحيوان متوتر.</em>"></h1>
+<p class="lede" data-en="Check-ups, vaccines, dental care and small surgery, with separate waiting corners for cats and dogs." data-ar="كشف وتطعيمات وعناية أسنان وجراحات صغيرة، مع أماكن انتظار منفصلة للقطط والكلاب."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book a visit" data-ar="احجز زيارة"></a>
+<a class="btn btn-b" href="#services" data-en="See services" data-ar="شوف الخدمات"></a>
+</div></div>
+<div class="art ph" data-en="placeholder: photo of the exam room" data-ar="مكان مخصص: صورة غرفة الكشف"></div>
+</div></div></section>
+<main id="main"><section id="services"><div class="wrap">
+<h2 data-en="What we do" data-ar="بنعمل إيه"></h2>
+<p class="sub" data-en="Sample services." data-ar="خدمات تجريبية."></p>
+<div class="grid2"><div class="card"><h3 data-en="Check-up" data-ar="كشف"></h3><p data-en="Full exam and weight." data-ar="كشف كامل ووزن."></p></div><div class="card"><h3 data-en="Vaccines" data-ar="تطعيمات"></h3><p data-en="Kitten and puppy schedule." data-ar="جدول تطعيم القطط والكلاب."></p></div><div class="card"><h3 data-en="Dental" data-ar="أسنان"></h3><p data-en="Cleaning under sedation." data-ar="تنظيف بتخدير."></p></div><div class="card"><h3 data-en="Surgery" data-ar="جراحة"></h3><p data-en="Neutering and small procedures." data-ar="تعقيم وعمليات صغيرة."></p></div></div>
+</div></section>
+<section id="first"><div class="wrap">
+<h2 data-en="Your first visit" data-ar="أول زيارة"></h2>
+<p class="sub" data-en="Sample flow." data-ar="خطوات تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Book" data-ar="احجز"></h3><p data-en="Message us the pet and the problem." data-ar="ابعتلنا نوع الحيوان والمشكلة."></p></div><span class="tag" data-en="1 min" data-ar="دقيقة"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="History" data-ar="التاريخ"></h3><p data-en="Vaccines, food and habits." data-ar="تطعيمات وأكل وعادات."></p></div><span class="tag" data-en="10 min" data-ar="١٠ دقايق"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Exam" data-ar="الكشف"></h3><p data-en="Gentle, with treats." data-ar="بلطف ومع حلويات."></p></div><span class="tag" data-en="20 min" data-ar="٢٠ دقيقة"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Plan" data-ar="الخطة"></h3><p data-en="Written plan and cost." data-ar="خطة وسعر مكتوبين."></p></div><span class="tag" data-en="same day" data-ar="نفس اليوم"></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="2" data-ar="٢"></b><span data-en="waiting corners" data-ar="أماكن انتظار"></span></div><div class="stat"><b data-en="7 days" data-ar="٧ أيام"></b><span data-en="open every week" data-ar="مفتوح كل أسبوع"></span></div><div class="stat"><b data-en="24 h" data-ar="٢٤ س"></b><span data-en="call back on results" data-ar="رد على النتايج"></span></div></div>
+</div></section>
+<section id="prices"><div class="wrap">
+<h2 data-en="Prices" data-ar="الأسعار"></h2>
+<p class="sub" data-en="Sample prices in EGP." data-ar="أسعار تجريبية بالجنيه."></p>
+<div class="grid3"><div class="card"><h3 data-en="Check-up" data-ar="كشف"></h3><p data-en="Consultation and exam." data-ar="استشارة وكشف."></p><div class="price" data-en="200 EGP" data-ar="٢٠٠ ج"></div></div><div class="card"><h3 data-en="Vaccine" data-ar="تطعيم"></h3><p data-en="Per dose." data-ar="للجرعة."></p><div class="price" data-en="250 EGP" data-ar="٢٥٠ ج"></div></div><div class="card"><h3 data-en="Dental clean" data-ar="تنظيف أسنان"></h3><p data-en="Includes sedation." data-ar="شامل التخدير."></p><div class="price" data-en="1,200 EGP" data-ar="١٢٠٠ ج"></div></div></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book a visit" data-ar="احجز زيارة"></h2>
+<p class="sub" data-en="Sample details. Replace them with yours." data-ar="بيانات تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp the clinic" data-ar="واتساب العيادة"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Open daily 10:00 - 20:00, Friday 12:00 - 18:00 - Sample hours" data-ar="مفتوح يوميا ١٠ - ٨، الجمعة ١٢ - ٦ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>PAW<span>CARE</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
