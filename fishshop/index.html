@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="BLUE CATCH - fish shop website template. Responsive, English and Arabic.">
+<title>BLUE CATCH - Fish Shop Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6d8c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23f4f8fa' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--paper:#f4f8fa;--ink:#12242c;--mute:#5f7480;--acc:#0f6d8c;--acc2:#c9a227;--line:#dbe6ec;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.skip{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:16px 0}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:24px;background:var(--paper)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,66px)}
+.lede{color:var(--mute);font-size:18.5px;max-width:52ch;margin-top:24px;font-family:var(--serif)}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink)}
+.btn-a{background:var(--ink);color:var(--paper)}
+.btn-a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--serif);font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:36px}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:4px;min-height:230px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:20px;color:var(--mute);font-family:var(--serif);font-size:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">BLUE<span>CATCH</span></a>
+<nav id="nav"><a href="#today" data-en="Today" data-ar="النهاردة"></a><a href="#clean" data-en="Cleaning" data-ar="التنضيف"></a><a href="#prices" data-en="Prices" data-ar="الأسعار"></a><a href="#contact" data-en="Order" data-ar="اطلب"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Fresh fish, cleaned for you - sample content" data-ar="سمك طازة ومنضف لك - محتوى تجريبي"></p>
+<h1 data-en="From the boat <em>to your kitchen.</em>" data-ar="من المركب <em>لمطبخك.</em>"></h1>
+<p class="lede" data-en="Fish and seafood delivered the same morning, scaled, gutted and filleted at no extra charge." data-ar="سمك وجمبري بيتوصل نفس الصبح، متنضف ومقشر ومقطع من غير زيادة."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Order today" data-ar="اطلب النهاردة"></a>
+<a class="btn btn-b" href="#today" data-en="See prices" data-ar="شوف الأسعار"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of the fish counter" data-ar="مكان مخصص: صورة فاترينة السمك"></div>
+</div></section>
+<main id="main"><section id="today"><div class="wrap">
+<h2 data-en="This morning" data-ar="الصبح ده"></h2>
+<p class="sub" data-en="Sample catch and prices in EGP per kilo." data-ar="صيد وأسعار تجريبية بالجنيه للكيلو."></p>
+<div class="grid2"><div class="card"><h3 data-en="Sea bass" data-ar="قاروص"></h3><p data-en="Whole or filleted." data-ar="كامل أو فيليه."></p><div class="price" data-en="320 EGP" data-ar="٣٢٠ ج"></div></div><div class="card"><h3 data-en="Mullet" data-ar="بوري"></h3><p data-en="Whole, cleaned." data-ar="كامل ومنضف."></p><div class="price" data-en="180 EGP" data-ar="١٨٠ ج"></div></div><div class="card"><h3 data-en="Shrimp" data-ar="جمبري"></h3><p data-en="Medium, cleaned." data-ar="وسط ومنضف."></p><div class="price" data-en="420 EGP" data-ar="٤٢٠ ج"></div></div><div class="card"><h3 data-en="Sole" data-ar="موسى"></h3><p data-en="Filleted to order." data-ar="فيليه على الطلب."></p><div class="price" data-en="380 EGP" data-ar="٣٨٠ ج"></div></div></div>
+</div></section>
+<section id="clean"><div class="wrap">
+<h2 data-en="How we prepare it" data-ar="بنجهزه إزاي"></h2>
+<p class="sub" data-en="Sample options." data-ar="خيارات تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Whole" data-ar="كامل"></h3><p data-en="Scaled and gutted." data-ar="متنضف ومقشر."></p></div><span class="tag" data-en="free" data-ar="مجانا"></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Fillet" data-ar="فيليه"></h3><p data-en="Boneless, ready to cook." data-ar="من غير شوك جاهز للطبخ."></p></div><span class="tag" data-en="free" data-ar="مجانا"></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Portions" data-ar="قطع"></h3><p data-en="Cut to the size you cook." data-ar="مقطع على مقاس الطبخ."></p></div><span class="tag" data-en="free" data-ar="مجانا"></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Packed" data-ar="معلّب"></h3><p data-en="Ice and a cold bag." data-ar="تلج وشنطة مبردة."></p></div><span class="tag" data-en="free" data-ar="مجانا"></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="6 am" data-ar="٦ ص"></b><span data-en="catch arrives" data-ar="وصول الصيد"></span></div><div class="stat"><b data-en="same day" data-ar="نفس اليوم"></b><span data-en="delivery" data-ar="التوصيل"></span></div><div class="stat"><b data-en="0" data-ar="٠"></b><span data-en="frozen stock" data-ar="مخزون مجمد"></span></div></div>
+</div></section>
+<section id="prices"><div class="wrap split">
+<div>
+<h2 data-en="What the price includes" data-ar="السعر بيشمل إيه"></h2>
+<p class="sub" data-en="Every price is per kilo after cleaning, not before, and we tell you the weight before we start so the bill matches the bag." data-ar="كل سعر بالكيلو بعد التنضيف مش قبله، وبنقولك الوزن قبل ما نبدأ عشان الفاتورة تطابق الكيس."></p>
+<p class="note" data-en="Sample details. Replace with yours." data-ar="تفاصيل تجريبية. بدّلها بتفاصيلك."></p>
+</div>
+<div class="art ph" data-en="placeholder: photo of the ice counter" data-ar="مكان مخصص: صورة تلج الفاترينة"></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Order today" data-ar="اطلب النهاردة"></h2>
+<p class="sub" data-en="Sample details. Replace them with yours." data-ar="بيانات تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp us" data-ar="واتساب"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Orders daily from 7:00, delivery until 18:00 - Sample hours" data-ar="الطلبات يوميا من ٧، التوصيل لحد ٦ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>BLUE<span>CATCH</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

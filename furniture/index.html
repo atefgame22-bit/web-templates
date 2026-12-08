@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="GRAINHOUSE - furniture showroom website template. Responsive, English and Arabic.">
+<title>GRAINHOUSE - Furniture Showroom Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c5c3b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23f8f5ef' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--paper:#f8f5ef;--ink:#2a231b;--mute:#82766a;--acc:#7c5c3b;--acc2:#4b5d4a;--line:#e7ded0;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.skip{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:16px 0}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:24px;background:var(--paper)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,66px)}
+.lede{color:var(--mute);font-size:18.5px;max-width:52ch;margin-top:24px;font-family:var(--serif)}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink)}
+.btn-a{background:var(--ink);color:var(--paper)}
+.btn-a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--serif);font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:36px}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:4px;min-height:230px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:20px;color:var(--mute);font-family:var(--serif);font-size:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">GRAIN<span>HOUSE</span></a>
+<nav id="nav"><a href="#collections" data-en="Collections" data-ar="المجموعات"></a><a href="#rooms" data-en="Room sets" data-ar="أوض كاملة"></a><a href="#service" data-en="Service" data-ar="الخدمة"></a><a href="#contact" data-en="Visit" data-ar="زورنا"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Ready-made furniture - sample content" data-ar="أثاث جاهز - محتوى تجريبي"></p>
+<h1 data-en="Furniture you can <em>take home today.</em>" data-ar="أثاث تاخده <em>البيت النهاردة.</em>"></h1>
+<p class="lede" data-en="Sofas, tables and beds in stock, delivered and assembled within three days, with a one-year warranty on frames." data-ar="كنب وترابيزات وسراير موجودة، بتتوصل وتتظبط في ٣ أيام، بضمان سنة على الهياكل."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="See collections" data-ar="شوف المجموعات"></a>
+<a class="btn btn-b" href="#collections" data-en="Visit the showroom" data-ar="زور المعرض"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of the showroom floor" data-ar="مكان مخصص: صورة صالة المعرض"></div>
+</div></section>
+<main id="main"><section id="collections"><div class="wrap">
+<h2 data-en="Collections" data-ar="المجموعات"></h2>
+<p class="sub" data-en="Sample pieces and prices in EGP." data-ar="قطع وأسعار تجريبية بالجنيه."></p>
+<div class="grid2"><div class="card"><h3 data-en="Sofas" data-ar="كنب"></h3><p data-en="Two and three seaters." data-ar="كنبتين وثلاثة."></p><div class="price" data-en="12,500 EGP" data-ar="١٢٥٠٠ ج"></div></div><div class="card"><h3 data-en="Dining" data-ar="سفرة"></h3><p data-en="Table and six chairs." data-ar="ترابيزة و٦ كراسي."></p><div class="price" data-en="9,800 EGP" data-ar="٩٨٠٠ ج"></div></div><div class="card"><h3 data-en="Beds" data-ar="سراير"></h3><p data-en="With or without storage." data-ar="بدرج أو من غيره."></p><div class="price" data-en="7,400 EGP" data-ar="٧٤٠٠ ج"></div></div><div class="card"><h3 data-en="Storage" data-ar="وحدات تخزين"></h3><p data-en="Sideboards and shelves." data-ar="بوفيهات وأرفف."></p><div class="price" data-en="4,200 EGP" data-ar="٤٢٠٠ ج"></div></div></div>
+</div></section>
+<section id="rooms"><div class="wrap">
+<h2 data-en="Room sets" data-ar="أوض كاملة"></h2>
+<p class="sub" data-en="Sample sets." data-ar="أطقم تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Living" data-ar="صالة"></h3><p data-en="Sofa, table, TV unit." data-ar="كنبة وترابيزة ووحدة تلفزيون."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Dining" data-ar="سفرة"></h3><p data-en="Table, six chairs, sideboard." data-ar="ترابيزة و٦ كراسي وبوفيه."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Bedroom" data-ar="أوضة نوم"></h3><p data-en="Bed, wardrobe, two tables." data-ar="سرير ودولاب وترابيزتين."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Office" data-ar="مكتب"></h3><p data-en="Desk, chair, shelving." data-ar="مكتب وكرسي وأرفف."></p></div><span class="tag" data-en="" data-ar=""></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="3 days" data-ar="٣ أيام"></b><span data-en="delivery and assembly" data-ar="توصيل وتركيب"></span></div><div class="stat"><b data-en="1 yr" data-ar="سنة"></b><span data-en="frame warranty" data-ar="ضمان الهياكل"></span></div><div class="stat"><b data-en="in stock" data-ar="موجود"></b><span data-en="ready to take" data-ar="جاهز للاستلام"></span></div></div>
+</div></section>
+<section id="service"><div class="wrap split">
+<div>
+<h2 data-en="Delivery and assembly" data-ar="التوصيل والتركيب"></h2>
+<p class="sub" data-en="We deliver, assemble and take the packaging away. If a piece does not fit through the door, we take it back and swap it without a fee." data-ar="بنوصل ونركب ونشيل التغليف. لو قطعة مش داخلة من الباب، بنرجعها ونبدلها من غير رسوم."></p>
+<p class="note" data-en="Sample details. Replace with yours." data-ar="تفاصيل تجريبية. بدّلها بتفاصيلك."></p>
+</div>
+<div class="art ph" data-en="placeholder: photo of the delivery team" data-ar="مكان مخصص: صورة فريق التوصيل"></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Visit the showroom" data-ar="زور المعرض"></h2>
+<p class="sub" data-en="Sample address and hours. Replace them with yours." data-ar="عنوان ومواعيد تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp us" data-ar="واتساب"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Showroom open daily 11:00 - 22:00 - Sample hours" data-ar="المعرض مفتوح يوميا ١١ - ١٠ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>GRAIN<span>HOUSE</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
