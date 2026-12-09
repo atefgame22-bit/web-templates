@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="PAN & FLAME - cooking classes website template. Responsive, English and Arabic.">
+<title>PAN & FLAME - Cooking Classes Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d1462f'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fffaf1' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--bg:#fffaf1;--ink:#2a170f;--mute:#7d6455;--acc:#d1462f;--acc2:#f2b705;--line:#f0e0cc;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-weight:850;letter-spacing:-.03em}
+.skip{background:#000;color:#fff}
+header{position:sticky;top:0;z-index:50;background:var(--acc);color:#fff}
+.bar{display:flex;align-items:center;gap:22px;padding:14px 0}
+.brand{font-weight:850;font-size:20px;text-decoration:none;color:#fff}
+nav{margin-inline-start:auto;display:flex;gap:20px;background:var(--acc)}
+nav a{text-decoration:none;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+nav a:hover{color:#fff}
+.lang{border:1.5px solid rgba(255,255,255,.6);background:none;border-radius:99px;color:#fff;font-family:var(--mono);font-size:12px;padding:6px 12px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;cursor:pointer;color:#fff}
+.hero{background:var(--acc);color:#fff;padding:20px 0 84px}
+.hero .lede{color:rgba(255,255,255,.9)}
+.kick{display:inline-block;background:#fff;color:var(--acc);border-radius:8px;padding:7px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:22px}
+h1{font-size:clamp(38px,5.6vw,64px);max-width:20ch}
+.lede{font-size:18px;max-width:50ch;margin-top:20px}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:750;font-size:15px;padding:14px 26px;border-radius:99px}
+.btn-a{background:#fff;color:var(--acc)}
+.btn-a:hover{transform:scale(1.03)}
+.btn-b{border:2px solid var(--acc);color:var(--acc)}
+.btn-b:hover{background:var(--acc);color:#fff}
+.hero .btn-b{border:2px solid rgba(255,255,255,.7);color:#fff}
+.hero .btn-b:hover{border-color:#fff;background:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 4px 0 var(--line)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-weight:850;font-size:26px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px;max-width:56ch}
+.band{background:var(--acc2);color:#fff}
+.band .sub{color:rgba(255,255,255,.85)}
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:20px 4px;border-bottom:2px dashed var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:13px;color:var(--acc);font-weight:700}
+.row h3{font-size:19px;font-weight:800}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.art{background:linear-gradient(135deg,var(--acc2),var(--acc));border-radius:18px;min-height:240px}
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:44px 0}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">PAN &amp; <span>FLAME</span></a>
+<nav id="nav"><a href="#classes" data-en="Classes" data-ar="الحصص"></a><a href="#menu" data-en="Menus" data-ar="المنيوهات"></a><a href="#private" data-en="Private" data-ar="خاص"></a><a href="#contact" data-en="Book" data-ar="احجز"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Hands-on cooking classes - sample content" data-ar="حصص طبخ تطبيقي - محتوى تجريبي"></p>
+<h1 data-en="Cook it once here, <em>then at home.</em>" data-ar="اطبخها هنا مرة، <em>وبعدين في بيتك.</em>"></h1>
+<p class="lede" data-en="Small classes of eight, every person at their own station, and the recipe card goes home with you." data-ar="حصص لـ ٨ أفراد، كل واحد على محطته، وكارت الوصفة بيروح معاك البيت."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="Book a class" data-ar="احجز حصة"></a>
+<a class="btn btn-b" href="#classes" data-en="See menus" data-ar="شوف المنيوهات"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of the kitchen stations" data-ar="مكان مخصص: صورة محطات المطبخ"></div>
+</div></section>
+<main id="main"><section id="classes"><div class="wrap">
+<h2 data-en="Classes" data-ar="الحصص"></h2>
+<p class="sub" data-en="Sample classes and prices in EGP." data-ar="حصص وأسعار تجريبية بالجنيه."></p>
+<div class="grid2"><div class="card"><h3 data-en="Egyptian home" data-ar="بيتي مصري"></h3><p data-en="Mahshi, molokhia, rice." data-ar="محشي وملوخية ورز."></p><div class="price" data-en="450 EGP" data-ar="٤٥٠ ج"></div></div><div class="card"><h3 data-en="Bread and pastry" data-ar="عيش ومعجنات"></h3><p data-en="Feteer and savoury pies." data-ar="فطير وفطائر."></p><div class="price" data-en="500 EGP" data-ar="٥٠٠ ج"></div></div><div class="card"><h3 data-en="Grill night" data-ar="مشويات"></h3><p data-en="Marinades and timing." data-ar="تتبيلة وتوقيت."></p><div class="price" data-en="600 EGP" data-ar="٦٠٠ ج"></div></div><div class="card"><h3 data-en="Kids" data-ar="أطفال"></h3><p data-en="Ages 8-12, simple dishes." data-ar="٨-١٢ سنة، أكل بسيط."></p><div class="price" data-en="300 EGP" data-ar="٣٠٠ ج"></div></div></div>
+</div></section>
+<section id="menu"><div class="wrap">
+<h2 data-en="What you cook" data-ar="بتطبخ إيه"></h2>
+<p class="sub" data-en="Sample menus." data-ar="منيوهات تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="Week 1" data-ar="الأسبوع ١"></h3><p data-en="Rice, stew and salad." data-ar="رز وطبيخ وسلطة."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">02</span><div><h3 data-en="Week 2" data-ar="الأسبوع ٢"></h3><p data-en="Stuffed vegetables." data-ar="محشي خضار."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">03</span><div><h3 data-en="Week 3" data-ar="الأسبوع ٣"></h3><p data-en="Bread and dips." data-ar="عيش وغمسات."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Week 4" data-ar="الأسبوع ٤"></h3><p data-en="Dessert and tea." data-ar="حلو وشاي."></p></div><span class="tag" data-en="" data-ar=""></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="8" data-ar="٨"></b><span data-en="students per class" data-ar="طالب في الحصة"></span></div><div class="stat"><b data-en="1" data-ar="١"></b><span data-en="station each" data-ar="محطة لكل واحد"></span></div><div class="stat"><b data-en="3 h" data-ar="٣ س"></b><span data-en="including eating" data-ar="بما فيها الأكل"></span></div></div>
+</div></section>
+<section id="private"><div class="wrap split">
+<div>
+<h2 data-en="Private sessions" data-ar="حصص خاصة"></h2>
+<p class="sub" data-en="A group of four or a family can book the kitchen for an evening, choose the menu and bring their own ingredients if they want." data-ar="مجموعة ٤ أو عيلة تقدر تحجز المطبخ لليلة، تختار المنيو وتجيب مكوناتها لو حبت."></p>
+<p class="note" data-en="Sample details. Replace with yours." data-ar="تفاصيل تجريبية. بدّلها بتفاصيلك."></p>
+</div>
+<div class="art ph" data-en="placeholder: photo of a private class" data-ar="مكان مخصص: صورة حصة خاصة"></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Book a class" data-ar="احجز حصة"></h2>
+<p class="sub" data-en="Sample details. Replace them with yours." data-ar="بيانات تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp us" data-ar="واتساب"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Classes Thu - Sat, 11:00 and 18:00 - Sample hours" data-ar="الحصص الخميس للسبت، ١١ و٦ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>PAN &amp; <span>FLAME</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

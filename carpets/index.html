@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="LOOMHOUSE - carpet shop website template. Responsive, English and Arabic.">
+<title>LOOMHOUSE - Carpet Shop Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c3b2e'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23faf6f0' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;font-size:16.5px;line-height:1.65}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.12}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+section{padding:72px 0}
+.foot small{opacity:.7}
+@media (max-width:880px){
+  .burger{display:block!important}
+  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;padding:76px 6vw 28px;gap:18px;transform:translateY(-110%);transition:transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  nav.open{transform:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr!important}
+  .split{grid-template-columns:1fr!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* neutral defaults: used only by archetypes that do not restyle these */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-size:12px;color:var(--acc);font-weight:700}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:var(--acc)}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip span{font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:0 22px;color:var(--mute)}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:var(--mute);font-size:15px;margin-top:16px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.row{grid-template-columns:36px 1fr auto;gap:10px}}
+
+:root{--paper:#faf6f0;--ink:#2b211a;--mute:#857568;--acc:#8c3b2e;--acc2:#3c4a52;--line:#e9dfd2;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.skip{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:16px 0}
+.brand{font-family:var(--serif);font-size:22px;text-decoration:none}
+.brand span{color:var(--acc)}
+nav{margin-inline-start:auto;display:flex;gap:24px;background:var(--paper)}
+nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;font-family:var(--mono);font-size:12px;padding:7px 13px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,66px)}
+.lede{color:var(--mute);font-size:18.5px;max-width:52ch;margin-top:24px;font-family:var(--serif)}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--ink)}
+.btn-a{background:var(--ink);color:var(--paper)}
+.btn-a:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-b:hover{border-color:var(--acc);color:var(--acc)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:22px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .num{font-family:var(--mono);font-size:12px;color:var(--acc)}
+.row h3{font-family:var(--serif);font-size:23px;font-weight:500}
+.row p{color:var(--mute);margin-top:6px;max-width:60ch}
+.row .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:26px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card .price{font-family:var(--serif);font-size:24px;color:var(--acc);margin-top:14px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:36px}
+.art{background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:4px;min-height:230px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.note{border-inline-start:3px solid var(--acc);padding-inline-start:20px;color:var(--mute);font-family:var(--serif);font-size:18px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ar="تخطي إلى المحتوى"></a>
+<header><div class="wrap bar">
+<a class="brand" href="#top">LOOM<span>HOUSE</span></a>
+<nav id="nav"><a href="#types" data-en="Carpets" data-ar="السجاد"></a><a href="#sizes" data-en="Sizes" data-ar="المقاسات"></a><a href="#care" data-en="Care" data-ar="العناية"></a><a href="#contact" data-en="Order" data-ar="اطلب"></a></nav>
+<button class="lang" id="langBtn" type="button" aria-label="التبديل إلى العربية">ع</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<section class="hero" id="top"><div class="wrap">
+<p class="kick" data-en="Hand-knotted and machine-made - sample content" data-ar="سجاد يد وماكينة - محتوى تجريبي"></p>
+<h1 data-en="A carpet that <em>fits the room.</em>" data-ar="سجادة <em>على مقاس الأوضة.</em>"></h1>
+<p class="lede" data-en="Wool, cotton and machine-made carpets, cut to your room size, with a sample you can take home first." data-ar="سجاد صوف وقطن وماكينة، بيتقطع على مقاس أوضتك، مع عينة تاخدها البيت الأول."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="#contact" data-en="See carpets" data-ar="شوف السجاد"></a>
+<a class="btn btn-b" href="#types" data-en="Order a sample" data-ar="اطلب عينة"></a>
+</div>
+<div style="height:36px"></div><div class="art ph" data-en="placeholder: photo of carpet rolls" data-ar="مكان مخصص: صورة رولات السجاد"></div>
+</div></section>
+<main id="main"><section id="types"><div class="wrap">
+<h2 data-en="Types" data-ar="الأنواع"></h2>
+<p class="sub" data-en="Sample types and prices per m2 in EGP." data-ar="أنواع وأسعار تجريبية للمتر بالجنيه."></p>
+<div class="grid2"><div class="card"><h3 data-en="Wool, hand-knotted" data-ar="صوف يدوي"></h3><p data-en="Made on a loom, months of work." data-ar="بيتعمل على النول، شهور شغل."></p><div class="price" data-en="2,400 EGP" data-ar="٢٤٠٠ ج"></div></div><div class="card"><h3 data-en="Wool, machine" data-ar="صوف ماكينة"></h3><p data-en="Warm, quicker to make." data-ar="دافي وأسرع في التصنيع."></p><div class="price" data-en="900 EGP" data-ar="٩٠٠ ج"></div></div><div class="card"><h3 data-en="Cotton" data-ar="قطن"></h3><p data-en="Light, for summer." data-ar="خفيف للصيف."></p><div class="price" data-en="550 EGP" data-ar="٥٥٠ ج"></div></div><div class="card"><h3 data-en="Runner" data-ar="ممر"></h3><p data-en="For hallways." data-ar="للمرات."></p><div class="price" data-en="650 EGP" data-ar="٦٥٠ ج"></div></div></div>
+</div></section>
+<section id="sizes"><div class="wrap">
+<h2 data-en="Sizes" data-ar="المقاسات"></h2>
+<p class="sub" data-en="Sample sizes." data-ar="مقاسات تجريبية."></p>
+<div class="rows"><div class="row"><span class="num">01</span><div><h3 data-en="2 x 3 m" data-ar="٢ × ٣ م"></h3><p data-en="Small room or office." data-ar="أوضة صغيرة أو مكتب."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">02</span><div><h3 data-en="3 x 4 m" data-ar="٣ × ٤ م"></h3><p data-en="Living room." data-ar="صالة."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">03</span><div><h3 data-en="2.5 x 8 m" data-ar="٢.٥ × ٨ م"></h3><p data-en="Long hallway." data-ar="ممر طويل."></p></div><span class="tag" data-en="" data-ar=""></span></div><div class="row"><span class="num">04</span><div><h3 data-en="Custom" data-ar="مخصوص"></h3><p data-en="Cut to your floor plan." data-ar="بيتقطع على مقاس أرضك."></p></div><span class="tag" data-en="" data-ar=""></span></div></div>
+</div></section>
+<section id="stats" style="padding-top:0"><div class="wrap">
+<div class="stats"><div class="stat"><b data-en="6" data-ar="٦"></b><span data-en="weeks for a hand-knotted piece" data-ar="أسابيع للسجادة اليدوية"></span></div><div class="stat"><b data-en="free" data-ar="مجانا"></b><span data-en="samples to take home" data-ar="عينات للبيت"></span></div><div class="stat"><b data-en="1" data-ar="١"></b><span data-en="washing service a year" data-ar="خدمة غسيل في السنة"></span></div></div>
+</div></section>
+<section id="care"><div class="wrap split">
+<div>
+<h2 data-en="Looking after it" data-ar="العناية بالسجادة"></h2>
+<p class="sub" data-en="Vacuum without the beater bar, turn it twice a year so it wears evenly, and wash it once a year. We collect, wash and return it in ten days." data-ar="نظف المكنسة من غير الفرشاة الدوارة، اقلبها مرتين في السنة عشان تتساوى، واغسلها مرة في السنة. بنستلم ونغسل ونرجع في ١٠ أيام."></p>
+<p class="note" data-en="Sample details. Replace with yours." data-ar="تفاصيل تجريبية. بدّلها بتفاصيلك."></p>
+</div>
+<div class="art ph" data-en="placeholder: photo of a carpet detail" data-ar="مكان مخصص: صورة تفاصيل السجادة"></div>
+</div></section>
+</main><section id="contact"><div class="wrap">
+<h2 data-en="Order a carpet" data-ar="اطلب سجادة"></h2>
+<p class="sub" data-en="Sample details. Replace them with yours." data-ar="بيانات تجريبية. بدّلها ببياناتك."></p>
+<div class="hero-row">
+<a class="btn btn-a" href="https://wa.me/201000000000" data-en="WhatsApp us" data-ar="واتساب"></a>
+<a class="btn btn-b" href="tel:+201000000000" data-en="Call us" data-ar="كلمنا"></a>
+</div>
+<p class="sub" style="margin-top:22px;margin-bottom:0" data-en="Open daily 10:00 - 21:00 - Sample hours" data-ar="مفتوح يوميا ١٠ - ٩ - مواعيد تجريبية"></p>
+</div></section>
+<footer><div class="wrap foot">
+<div>LOOM<span>HOUSE</span></div>
+<small data-en="Sample content - replace every name, price and hour with yours." data-ar="محتوى تجريبي - بدّل كل اسم وسعر ومعاد ببياناتك."></small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
