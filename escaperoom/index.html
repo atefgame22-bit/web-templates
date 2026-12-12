@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="LOCKBOX — escape room website template. Three rooms, times, prices and booking. Responsive, English and Arabic.">
+<title>LOCKBOX — Escape Room Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311161a'/%3E%3Ccircle cx='32' cy='26' r='9' fill='none' stroke='%23e2ff3f' stroke-width='4'/%3E%3Crect x='28' y='34' width='8' height='14' fill='%23e2ff3f'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-size:16.5px;line-height:1.6}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.02}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+section{padding:76px 0}
+:root{--bg:#0d1114;--panel:#141b20;--ink:#eef3f2;--mute:#8fa0a3;--lime:#e2ff3f;--line:#263036;
+--display:"Arial Black",Impact,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+h1,h2{font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.skip{background:var(--lime);color:#0d1114}
+header{position:sticky;top:0;background:rgba(13,17,20,.92);border-bottom:1px solid var(--line);z-index:50;backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:24px;padding:16px 0}
+.brand{font-family:var(--display);font-size:19px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.brand b{color:var(--lime)}
+nav{margin-inline-start:auto;display:flex;gap:22px}
+nav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--lime)}
+.lang,.burger{border:1px solid var(--line);background:none;color:var(--ink);border-radius:4px;padding:7px 12px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.burger{display:none;margin-inline-start:auto}
+.hero{padding:96px 0 70px;position:relative;border-bottom:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lime);margin-bottom:22px}
+h1{font-size:clamp(46px,8vw,104px)}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{color:var(--mute);max-width:46ch;margin-top:26px;font-size:18px}
+.hero-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:15px 24px;border:1px solid var(--line);color:var(--ink)}
+.btn-a{background:var(--lime);border-color:var(--lime);color:#0d1114;font-weight:700}
+.btn-a:hover{background:#fff;border-color:#fff}
+.btn-b:hover{border-color:var(--lime);color:var(--lime)}
+.hero-ph{height:clamp(180px,26vw,300px);background:linear-gradient(120deg,#1a232a,#0f1518);border:1px solid var(--line);margin-top:46px}
+.rooms{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.room{background:var(--panel);padding:34px 30px 30px}
+.room h3{font-family:var(--display);font-size:26px;text-transform:uppercase}
+.room .meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:14px 0 12px}
+.room p{color:var(--mute);font-size:15.5px}
+.room .lvl{margin-top:18px;display:flex;gap:6px}
+.room .lvl i{width:26px;height:5px;background:#2b363c;display:block}
+.room .lvl i.on{background:var(--lime)}
+h2.big{font-size:clamp(30px,4.4vw,52px);margin-bottom:34px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cell{background:var(--panel);padding:30px}
+.cell h3{font-size:19px;font-family:var(--sans);font-weight:700}
+.cell p{color:var(--mute);font-size:15.5px;margin-top:10px}
+.times{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px}
+.times th,.times td{text-align:start;padding:16px 12px;border-bottom:1px solid var(--line)}
+.times th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.times td b{color:var(--lime)}
+.price-row{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px}
+.price-row span:last-child{color:var(--lime)}
+.note{color:var(--mute);font-size:14px;margin-top:26px;max-width:60ch}
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.book .cell{padding:40px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.field input,.field select{width:100%;padding:13px 14px;background:#0d1114;border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:15px;border-radius:4px}
+.foot{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a{text-decoration:none;color:var(--mute)}
+.foot a:hover{color:var(--lime)}
+@media (max-width:900px){
+  .burger{display:block}
+  nav{position:fixed;inset:0 0 auto 0;background:var(--bg);flex-direction:column;padding:80px 7vw 30px;gap:20px;transform:translateY(-110%);transition:transform .25s}
+  nav.open{transform:none}
+  .grid2,.book{grid-template-columns:1fr}
+  h1{font-size:clamp(40px,12vw,72px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#rooms" data-en="Skip to the rooms" data-ar="تخطَّ إلى الغرف">Skip to the rooms</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">LOCK<b>BOX</b></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#rooms" data-en="Rooms" data-ar="الغرف">Rooms</a>
+      <a href="#how" data-en="How it works" data-ar="إزاي بتمشي">How it works</a>
+      <a href="#times" data-en="Times &amp; prices" data-ar="المواعيد والأسعار">Times &amp; prices</a>
+      <a href="#book" data-en="Book" data-ar="احجز">Book</a>
+    </nav>
+    <button class="lang" id="langBtn" aria-label="Switch to Arabic">ع</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kick" data-en="Three rooms · sixty minutes · sample content" data-ar="تلات غرف · ستين دقيقة · محتوى تجريبي">Three rooms · sixty minutes · sample content</p>
+      <h1 data-en="You have <em>60:00</em> to get out." data-ar="معاك <em>60:00</em> تخرج.">You have 60:00 to get out.</h1>
+      <p class="lede" data-en="Three rooms, each with its own story and its own lock. No screens, no hints unless you ask, and a game master watching the whole hour." data-ar="تلات غرف، كل واحدة بقصة وقفل مختلف. من غير شاشات، ومفيش تلميحات غير لو طلبت، وجيم ماستر متابع الساعة كلها.">Three rooms, each with its own story and its own lock.</p>
+      <div class="hero-row">
+        <a class="btn btn-a" href="#book" data-en="Book a room" data-ar="احجز غرفة">Book a room</a>
+        <a class="btn btn-b" href="#rooms" data-en="See the three rooms" data-ar="شوف الغرف التلاتة">See the three rooms</a>
+      </div>
+      <div class="ph hero-ph" data-en="Placeholder. Photo of a room mid-game" data-ar="مكان الصورة. صورة لغرفة وسط اللعب">Placeholder. Photo of a room mid-game</div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="wrap">
+      <h2 class="big" data-en="The rooms" data-ar="الغرف">The rooms</h2>
+      <div class="rooms">
+        <article class="room">
+          <h3 data-en="The Vault" data-ar="الخزنة">The Vault</h3>
+          <p class="meta" data-en="2–5 players · 60 min · hard" data-ar="٢–٥ لاعبين · ٦٠ دقيقة · صعب">2–5 players · 60 min · hard</p>
+          <p data-en="A bank that closed in a hurry. Ledgers, a safe with three dials, and a way out that is not the door you came in." data-ar="بنك اتقفل على السريع. دفاتر، وخزنة بتلات كوالين، وطريق خروج مش هو الباب اللي دخلت منه.">A bank that closed in a hurry.</p>
+          <div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        </article>
+        <article class="room">
+          <h3 data-en="Cold Storage" data-ar="المخزن البارد">Cold Storage</h3>
+          <p class="meta" data-en="3–6 players · 60 min · medium" data-ar="٣–٦ لاعبين · ٦٠ دقيقة · متوسط">3–6 players · 60 min · medium</p>
+          <p data-en="A port warehouse at four in the morning. Crates, a radio that only receives, and a manifest that does not add up." data-ar="مخزن في الميناء الساعة أربعة الصبح. صناديق، وراديو بيستقبل بس، وبيان بضاعة أرقامه مش مظبوطة.">A port warehouse at four in the morning.</p>
+          <div class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="room">
+          <h3 data-en="The Last Train" data-ar="آخر قطار">The Last Train</h3>
+          <p class="meta" data-en="2–4 players · 60 min · family" data-ar="٢–٤ لاعبين · ٦٠ دقيقة · للعيلة">2–4 players · 60 min · family</p>
+          <p data-en="A sleeper carriage that left without its passengers. Tickets, timetables and a conductor who is not on board." data-ar="عربية نوم سابت المسافرين. تذاكر، وجداول، وكمسري مش موجود.">A sleeper carriage that left without its passengers.</p>
+          <div class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="big" data-en="How it works" data-ar="إزاي بتمشي">How it works</h2>
+      <div class="grid2">
+        <div class="cell">
+          <h3 data-en="Arrive fifteen minutes early" data-ar="اوصل قبلها ربع ساعة">Arrive fifteen minutes early</h3>
+          <p data-en="We brief you, take the photo, and put anything that rings in a locker. Phones stay outside the room." data-ar="نشرحلك، ناخد الصورة، ونحط أي حاجة بترن في لوكر. الموبايلات تفضل برة الغرفة.">We brief you, take the photo, and put anything that rings in a locker.</p>
+        </div>
+        <div class="cell">
+          <h3 data-en="One game master, your whole hour" data-ar="جيم ماستر واحد، الساعة كلها">One game master, your whole hour</h3>
+          <p data-en="They watch, they reset what you move, and they will not speak unless you ask for a hint." data-ar="بيتابع، ويرجّع اللي حركته، ومش هيتكلم غير لو طلبت تلميح.">They watch, they reset what you move, and they will not speak unless you ask.</p>
+        </div>
+        <div class="cell">
+          <h3 data-en="Hints cost nothing" data-ar="التلميحات ببلاش">Hints cost nothing</h3>
+          <p data-en="Ask as often as you like. The clock keeps running, and that is the only price." data-ar="اطلب براحتك. الساعة بتكمل، وده الثمن الوحيد.">Ask as often as you like. The clock keeps running, and that is the only price.</p>
+        </div>
+        <div class="cell">
+          <h3 data-en="The photo, win or lose" data-ar="الصورة، كسبت أو خسرت">The photo, win or lose</h3>
+          <p data-en="Every team leaves with a photo and their time on the board. Teams that finish under fifty minutes go on the wall." data-ar="كل فريق بيطلع بصورة ووقته على اللوحة. اللي بيخلصوا في أقل من خمسين دقيقة بيدخلوا على الحيطة.">Every team leaves with a photo and their time on the board.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="times">
+    <div class="wrap">
+      <h2 class="big" data-en="Times and prices" data-ar="المواعيد والأسعار">Times and prices</h2>
+      <table class="times">
+        <thead>
+          <tr>
+            <th data-en="Slot" data-ar="الموعد">Slot</th>
+            <th data-en="Thursday to Saturday" data-ar="الخميس للسبت">Thursday to Saturday</th>
+            <th data-en="Sunday to Wednesday" data-ar="الحد للأربع">Sunday to Wednesday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b data-en="12:00" data-ar="١٢:٠٠">12:00</b></td><td data-en="open" data-ar="متاح">open</td><td data-en="open" data-ar="متاح">open</td></tr>
+          <tr><td><b data-en="15:00" data-ar="٣:٠٠">15:00</b></td><td data-en="open" data-ar="متاح">open</td><td data-en="open" data-ar="متاح">open</td></tr>
+          <tr><td><b data-en="18:00" data-ar="٦:٠٠">18:00</b></td><td data-en="open" data-ar="متاح">open</td><td data-en="closed" data-ar="مقفول">closed</td></tr>
+          <tr><td><b data-en="21:00" data-ar="٩:٠٠">21:00</b></td><td data-en="open" data-ar="متاح">open</td><td data-en="closed" data-ar="مقفول">closed</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:36px">
+        <div class="price-row"><span data-en="Team of 2" data-ar="فريق من ٢">Team of 2</span><span data-en="sample price" data-ar="سعر تجريبي">sample price</span></div>
+        <div class="price-row"><span data-en="Team of 3–4" data-ar="فريق من ٣–٤">Team of 3–4</span><span data-en="sample price" data-ar="سعر تجريبي">sample price</span></div>
+        <div class="price-row"><span data-en="Team of 5–6" data-ar="فريق من ٥–٦">Team of 5–6</span><span data-en="sample price" data-ar="سعر تجريبي">sample price</span></div>
+        <div class="price-row"><span data-en="Students, Sunday to Wednesday" data-ar="طلبة، الحد للأربع">Students, Sunday to Wednesday</span><span data-en="sample price" data-ar="سعر تجريبي">sample price</span></div>
+      </div>
+      <p class="note" data-en="Prices, times and room names on this page are samples. Replace them with your own before you publish." data-ar="الأسعار والمواعيد وأسماء الغرف في الصفحة دي أمثلة. بدّلها ببياناتك قبل النشر.">Prices, times and room names on this page are samples.</p>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <h2 class="big" data-en="Book a room" data-ar="احجز غرفة">Book a room</h2>
+      <div class="book">
+        <div class="cell">
+          <form onsubmit="return false">
+            <div class="field"><label for="n" data-en="Name" data-ar="الاسم">Name</label><input id="n" type="text" data-ph-en="Your name" data-ph-ar="اسمك"></div>
+            <div class="field"><label for="p" data-en="Phone or WhatsApp" data-ar="تليفون أو واتساب">Phone or WhatsApp</label><input id="p" type="tel" data-ph-en="01..." data-ph-ar="٠١..."></div>
+            <div class="field"><label for="r" data-en="Room" data-ar="الغرفة">Room</label>
+              <select id="r">
+                <option data-en="The Vault" data-ar="الخزنة">The Vault</option>
+                <option data-en="Cold Storage" data-ar="المخزن البارد">Cold Storage</option>
+                <option data-en="The Last Train" data-ar="آخر قطار">The Last Train</option>
+              </select>
+            </div>
+            <div class="field"><label for="d" data-en="Day and time" data-ar="اليوم والوقت">Day and time</label><input id="d" type="text" data-ph-en="Thursday, 21:00" data-ph-ar="الخميس، ٩:٠٠"></div>
+            <a class="btn btn-a" href="#book" data-en="Send the request" data-ar="ابعت الطلب">Send the request</a>
+          </form>
+        </div>
+        <div class="cell">
+          <h3 data-en="Where we are" data-ar="إحنا فين">Where we are</h3>
+          <p data-en="Sample address. Second floor, above the corner cafe. There is a lift." data-ar="عنوان تجريبي. الدور التاني، فوق القهوة اللي على الناصية. فيه أسانسير.">Sample address. Second floor, above the corner cafe.</p>
+          <h3 style="margin-top:26px" data-en="Good to know" data-ar="معلومات تهمك">Good to know</h3>
+          <p data-en="Teams of two or more. Under 16s play with an adult. The rooms are not wheelchair accessible yet, and we say so plainly." data-ar="فرق من اتنين أو أكتر. أقل من ١٦ سنة يلعبوا مع شخص كبير. الغرف مش مهيأة لكرسي متحرك لسه، وبنقولها بصراحة.">Teams of two or more. Under 16s play with an adult.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span data-en="LOCKBOX — escape room. Sample content." data-ar="LOCKBOX — غرف الهروب. محتوى تجريبي.">LOCKBOX — escape room. Sample content.</span>
+    <span style="margin-inline-start:auto" data-en="Template by Atef" data-ar="قالب من عاطف">Template by Atef</span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="HALFA — dance studio website template. Classes, timetable, teachers and pricing. Responsive, English and Arabic.">
+<title>HALFA — Dance Studio Website Template</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23f7f2ec'/%3E%3Ccircle cx='32' cy='24' r='6' fill='%237a3b52'/%3E%3Cpath d='M26 34 q6 6 12 0 M32 30 v14' stroke='%237a3b52' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-size:16.5px;line-height:1.75}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.16}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:min(1080px,90vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;padding:12px 18px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+section{padding:88px 0}
+:root{--cream:#f7f2ec;--ink:#2b2320;--mute:#7d6f68;--plum:#7a3b52;--rose:#e7d3d8;--line:#e3d8d2;
+--serif:"Iowan Old Style",Palatino,Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(40px,6.4vw,78px);letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--plum)}
+.skip{background:var(--plum);color:#fff}
+header{position:sticky;top:0;background:var(--cream);border-bottom:1px solid var(--line);z-index:50}
+.bar{display:flex;align-items:center;gap:26px;padding:20px 0}
+.brand{font-family:var(--serif);font-size:23px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+nav{margin-inline-start:auto;display:flex;gap:26px}
+nav a{text-decoration:none;font-size:14px;color:var(--mute);letter-spacing:.02em}
+nav a:hover{color:var(--plum)}
+.lang,.burger{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 14px;font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--ink)}
+.burger{display:none;margin-inline-start:auto}
+.hero{padding:84px 0 60px;text-align:center}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum);margin-bottom:26px}
+.lede{color:var(--mute);max-width:52ch;margin:26px auto 0;font-family:var(--serif);font-size:19px}
+.hero-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-block;text-decoration:none;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;border:1px solid var(--ink);border-radius:99px;font-family:var(--mono)}
+.btn-a{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn-a:hover{background:var(--ink);border-color:var(--ink)}
+.btn-b:hover{border-color:var(--plum);color:var(--plum)}
+.hero-ph{height:clamp(220px,32vw,380px);background:linear-gradient(140deg,#efe1e2,#e3d3d5);border:1px solid var(--line);margin-top:56px;border-radius:2px}
+h2.big{font-size:clamp(28px,4vw,46px);letter-spacing:-.01em;margin-bottom:12px}
+.center{text-align:center}
+.center .sub{margin-inline:auto}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:44px;font-family:var(--serif);font-size:17.5px}
+.classes{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 56px}
+.klass{border-top:1px solid var(--line);padding-top:20px}
+.klass h3{font-size:24px}
+.klass .lvl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);margin:10px 0 12px}
+.klass p{color:var(--mute);font-size:15.5px}
+.week{width:100%;border-collapse:collapse;font-size:15px}
+.week th,.week td{padding:16px 10px;border-bottom:1px solid var(--line);text-align:start}
+.week th{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.week td:first-child{font-family:var(--serif);font-size:17px}
+.week .tag{font-family:var(--mono);font-size:11px;color:var(--plum)}
+.teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.t .face{aspect-ratio:1;background:#efe6e1;border:1px solid var(--line);margin-bottom:16px;border-radius:50%}
+.t h3{font-size:20px}
+.t p{color:var(--mute);font-size:14.5px;margin-top:6px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.price{background:var(--cream);padding:34px 28px;text-align:center}
+.price h3{font-size:19px}
+.price .amt{font-family:var(--serif);font-size:34px;color:var(--plum);margin:14px 0 6px}
+.price p{color:var(--mute);font-size:14.5px}
+.note{color:var(--mute);font-size:14px;margin-top:30px;text-align:center}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.field input,.field select{width:100%;padding:13px 14px;background:#fff;border:1px solid var(--line);font-family:var(--sans);font-size:15px;border-radius:6px}
+.foot{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){
+  .burger{display:block}
+  nav{position:fixed;inset:0 0 auto 0;background:var(--cream);flex-direction:column;padding:84px 8vw 30px;gap:20px;transform:translateY(-110%);transition:transform .25s}
+  nav.open{transform:none}
+  .classes,.teachers,.prices,.contact{grid-template-columns:1fr}
+  h1{font-size:clamp(34px,10vw,56px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#classes" data-en="Skip to the classes" data-ar="تخطَّ إلى الحصص">Skip to the classes</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Halfa</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#classes" data-en="Classes" data-ar="الحصص">Classes</a>
+      <a href="#week" data-en="This week" data-ar="الأسبوع ده">This week</a>
+      <a href="#teachers" data-en="Teachers" data-ar="المدرّبين">Teachers</a>
+      <a href="#prices" data-en="Prices" data-ar="الأسعار">Prices</a>
+      <a href="#join" data-en="Join" data-ar="انضم">Join</a>
+    </nav>
+    <button class="lang" id="langBtn" aria-label="Switch to Arabic">ع</button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kick" data-en="A studio for adults who never danced · sample content" data-ar="ستوديو للكبار اللي عمرهم ما رقصوا · محتوى تجريبي">A studio for adults who never danced · sample content</p>
+      <h1 data-en="Start at <em>zero</em>. Nobody is watching." data-ar="ابدأ من <em>الصفر</em>. محدش بيبصلك.">Start at zero. Nobody is watching.</h1>
+      <p class="lede" data-en="Four styles, small groups, and a first class that is free because the hardest part is walking in the door." data-ar="أربع ستايلات، مجموعات صغيرة، وأول حصة ببلاش لأن أصعب حاجة هي إنك تدخل الباب.">Four styles, small groups, and a first class that is free.</p>
+      <div class="hero-row">
+        <a class="btn btn-a" href="#join" data-en="Book the free class" data-ar="احجز الحصة المجانية">Book the free class</a>
+        <a class="btn btn-b" href="#week" data-en="See this week" data-ar="شوف الأسبوع">See this week</a>
+      </div>
+      <div class="ph hero-ph" data-en="Placeholder. Photo of the studio, empty, mid-afternoon" data-ar="مكان الصورة. صورة الستوديو فاضي بعد الضهر">Placeholder. Photo of the studio, empty, mid-afternoon</div>
+    </div>
+  </section>
+  <section id="classes">
+    <div class="wrap">
+      <div class="center">
+        <h2 class="big" data-en="Four styles" data-ar="أربع ستايلات">Four styles</h2>
+        <p class="sub" data-en="Each style runs in six-week blocks, so a group stays together and nobody has to catch up from nowhere." data-ar="كل ستايل بيمشي في بلوكات ست أسابيع، فالمجموعة بتفضل مع بعضها ومحدش لازم يلحق من الأول.">Each style runs in six-week blocks.</p>
+      </div>
+      <div class="classes">
+        <div class="klass">
+          <h3 data-en="Contemporary" data-ar="كونتمبوراري">Contemporary</h3>
+          <p class="lvl" data-en="Mondays · 19:00 · all levels" data-ar="الاتنين · ٧:٠٠ · كل المستويات">Mondays · 19:00</p>
+          <p data-en="Floor work, weight and breath. The class most people stay in longest, because it is the one that changes how you move outside the studio." data-ar="شغل على الأرض، وزن ونَفَس. الحصة اللي الناس بتكمل فيها أكتر، لأنها بتغيّر طريقة حركتك برة الستوديو.">Floor work, weight and breath.</p>
+        </div>
+        <div class="klass">
+          <h3 data-en="Ballet barre" data-ar="باليه بار">Ballet barre</h3>
+          <p class="lvl" data-en="Tuesdays and Thursdays · 18:00" data-ar="التلات والخميس · ٦:٠٠">Tuesdays and Thursdays · 18:00</p>
+          <p data-en="Posture, turnout and small controlled movements. No tutus, no recital, and no requirement to have done it as a child." data-ar="وضع الجسم، والفتح، وحركات صغيرة متحكم فيها. مفيش توتو، ومفيش حفلة، ومش مطلوب إنك عملتها وأنت صغير.">Posture, turnout and small controlled movements.</p>
+        </div>
+        <div class="klass">
+          <h3 data-en="Hip hop foundations" data-ar="أساسيات هيب هوب">Hip hop foundations</h3>
+          <p class="lvl" data-en="Wednesdays · 20:00 · beginner" data-ar="الأربع · ٨:٠٠ · مبتدئ">Wednesdays · 20:00</p>
+          <p data-en="Groove before choreography. Six weeks of the same few steps until they stop being steps and start being yours." data-ar="الإحساس قبل الكوريوغرافي. ست أسابيع على نفس الخطوات لحد ما تبطّل تبقى خطوات وتبقى بتاعتك.">Groove before choreography.</p>
+        </div>
+        <div class="klass">
+          <h3 data-en="Salsa, on1" data-ar="سالسا، on1">Salsa, on1</h3>
+          <p class="lvl" data-en="Saturdays · 17:00 · no partner needed" data-ar="السبت · ٥:٠٠ · من غير شريك">Saturdays · 17:00</p>
+          <p data-en="We rotate partners every few minutes, so come alone. The last twenty minutes are social dancing with the lights lower." data-ar="بنبدّل الشركا كل كام دقيقة، فتعالى لوحدك. آخر عشرين دقيقة رقص اجتماعي والنور واطي.">We rotate partners every few minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="week">
+    <div class="wrap">
+      <h2 class="big" data-en="This week" data-ar="الأسبوع ده">This week</h2>
+      <p class="sub" data-en="Sample timetable. Rooms A and B run at the same time, and the door closes five minutes after a class starts." data-ar="جدول تجريبي. قاعتين أ و ب بيشتغلوا في نفس الوقت، والباب بيتقفل بعد بداية الحصة بخمس دقايق.">Sample timetable.</p>
+      <table class="week">
+        <thead><tr>
+          <th data-en="Day" data-ar="اليوم">Day</th>
+          <th data-en="18:00" data-ar="٦:٠٠">18:00</th>
+          <th data-en="19:00" data-ar="٧:٠٠">19:00</th>
+          <th data-en="20:00" data-ar="٨:٠٠">20:00</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-en="Sunday" data-ar="الحد">Sunday</td><td data-en="Ballet barre, open level" data-ar="باليه بار، كل المستويات">Ballet barre, open level</td><td data-en="Contemporary, beginner" data-ar="كونتمبوراري، مبتدئ">Contemporary, beginner</td><td class="tag" data-en="studio hire" data-ar="إيجار الستوديو">studio hire</td></tr>
+          <tr><td data-en="Monday" data-ar="الاتنين">Monday</td><td data-en="Contemporary, continuing" data-ar="كونتمبوراري، متقدم">Contemporary, continuing</td><td data-en="Contemporary, beginner" data-ar="كونتمبوراري، مبتدئ">Contemporary, beginner</td><td data-en="Open floor" data-ar="أرضية مفتوحة">Open floor</td></tr>
+          <tr><td data-en="Tuesday" data-ar="التلات">Tuesday</td><td data-en="Ballet barre, beginner" data-ar="باليه بار، مبتدئ">Ballet barre, beginner</td><td class="tag" data-en="studio hire" data-ar="إيجار الستوديو">studio hire</td><td data-en="Hip hop, beginner" data-ar="هيب هوب، مبتدئ">Hip hop, beginner</td></tr>
+          <tr><td data-en="Wednesday" data-ar="الأربع">Wednesday</td><td data-en="Ballet barre, open level" data-ar="باليه بار، كل المستويات">Ballet barre, open level</td><td data-en="Contemporary, beginner" data-ar="كونتمبوراري، مبتدئ">Contemporary, beginner</td><td data-en="Hip hop, foundations" data-ar="هيب هوب، أساسيات">Hip hop, foundations</td></tr>
+          <tr><td data-en="Thursday" data-ar="الخميس">Thursday</td><td data-en="Ballet barre, beginner" data-ar="باليه بار، مبتدئ">Ballet barre, beginner</td><td data-en="Repertoire, by audition" data-ar="ريبيرتوار، بالاختبار">Repertoire, by audition</td><td class="tag" data-en="closed" data-ar="مقفول">closed</td></tr>
+          <tr><td data-en="Saturday" data-ar="السبت">Saturday</td><td data-en="Salsa, on1" data-ar="سالسا، on1">Salsa, on1</td><td data-en="Social dancing" data-ar="رقص اجتماعي">Social dancing</td><td class="tag" data-en="studio hire" data-ar="إيجار الستوديو">studio hire</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="teachers">
+    <div class="wrap">
+      <div class="center">
+        <h2 class="big" data-en="Who teaches" data-ar="مين بيدرّس">Who teaches</h2>
+        <p class="sub" data-en="Three teachers, each with a style they actually perform. Nobody here teaches from a video." data-ar="تلات مدرّبين، كل واحد بستايل بيقدمه فعلًا. محدش هنا بيدرّس من فيديو.">Three teachers, each with a style they actually perform.</p>
+      </div>
+      <div class="teachers">
+        <div class="t"><div class="ph face" data-en="Photo" data-ar="صورة">Photo</div><h3 data-en="Nour" data-ar="نور">Nour</h3><p data-en="Contemporary and floor work. Ten years on stage, six teaching beginners." data-ar="كونتمبوراري وشغل على الأرض. عشر سنين على المسرح، وستة في تدريس المبتدئين.">Contemporary and floor work.</p></div>
+        <div class="t"><div class="ph face" data-en="Photo" data-ar="صورة">Photo</div><h3 data-en="Mariam" data-ar="مريم">Mariam</h3><p data-en="Ballet barre and posture. Trained classically, teaches adults who started late." data-ar="باليه بار ووضع الجسم. اتدربت كلاسيكي، وبتدرّس كبار بدأوا متأخر.">Ballet barre and posture.</p></div>
+        <div class="t"><div class="ph face" data-en="Photo" data-ar="صورة">Photo</div><h3 data-en="Youssef" data-ar="يوسف">Youssef</h3><p data-en="Hip hop and salsa. Runs the Saturday social night." data-ar="هيب هوب وسالسا. بيدير ليلة السبت الاجتماعية.">Hip hop and salsa.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="prices">
+    <div class="wrap">
+      <div class="center">
+        <h2 class="big" data-en="Prices" data-ar="الأسعار">Prices</h2>
+        <p class="sub" data-en="The first class is free. After that you buy a block or a monthly pass, and unused classes carry over for six weeks." data-ar="أول حصة ببلاش. بعدها بتشتري بلوك أو اشتراك شهري، والحصص اللي ماستخدمتهاش بتتنقل ست أسابيع.">The first class is free.</p>
+      </div>
+      <div class="prices">
+        <div class="price"><h3 data-en="Single class" data-ar="حصة واحدة">Single class</h3><div class="amt" data-en="sample" data-ar="تجريبي">sample</div><p data-en="Try a style without committing" data-ar="جرّب ستايل من غير التزام">Try a style without committing</p></div>
+        <div class="price"><h3 data-en="Six-week block" data-ar="بلوك ست أسابيع">Six-week block</h3><div class="amt" data-en="sample" data-ar="تجريبي">sample</div><p data-en="One class a week, same group" data-ar="حصة في الأسبوع، نفس المجموعة">One class a week, same group</p></div>
+        <div class="price"><h3 data-en="Monthly open" data-ar="شهري مفتوح">Monthly open</h3><div class="amt" data-en="sample" data-ar="تجريبي">sample</div><p data-en="Any class, any style, cancel any month" data-ar="أي حصة، أي ستايل، تلغي أي شهر">Any class, any style</p></div>
+      </div>
+      <p class="note" data-en="Prices, times, names and class descriptions on this page are samples. Replace them with your own before you publish." data-ar="الأسعار والمواعيد والأسماء ووصف الحصص هنا أمثلة. بدّلها ببياناتك قبل النشر.">Prices, times, names and class descriptions on this page are samples.</p>
+    </div>
+  </section>
+  <section id="join">
+    <div class="wrap">
+      <h2 class="big" data-en="Book the free class" data-ar="احجز الحصة المجانية">Book the free class</h2>
+      <div class="contact">
+        <form onsubmit="return false">
+          <div class="field"><label for="n" data-en="Name" data-ar="الاسم">Name</label><input id="n" type="text"></div>
+          <div class="field"><label for="p" data-en="Phone or WhatsApp" data-ar="تليفون أو واتساب">Phone or WhatsApp</label><input id="p" type="tel"></div>
+          <div class="field"><label for="s" data-en="Which style" data-ar="أي ستايل">Which style</label>
+            <select id="s">
+              <option data-en="Contemporary" data-ar="كونتمبوراري">Contemporary</option>
+              <option data-en="Ballet barre" data-ar="باليه بار">Ballet barre</option>
+              <option data-en="Hip hop" data-ar="هيب هوب">Hip hop</option>
+              <option data-en="Salsa" data-ar="سالسا">Salsa</option>
+            </select>
+          </div>
+          <a class="btn btn-a" href="#join" data-en="Send" data-ar="ابعت">Send</a>
+        </form>
+        <div>
+          <h3 style="font-size:20px" data-en="Where" data-ar="المكان">Where</h3>
+          <p style="color:var(--mute);margin-top:8px" data-en="Sample address. Third floor, above the bookshop, buzzer 12. Two minutes from the tram." data-ar="عنوان تجريبي. الدور التالت، فوق المكتبة، الجرس ١٢. دقيقتين من الترام.">Sample address. Third floor, above the bookshop.</p>
+          <h3 style="font-size:20px;margin-top:26px" data-en="What to bring" data-ar="هات إيه">What to bring</h3>
+          <p style="color:var(--mute);margin-top:8px" data-en="Socks, water and clothes you can move in. Bare feet are fine for contemporary; ballet barre is in socks." data-ar="شرابات، مية، وهدوم تقدر تتحرك فيها. حافي تمام للكونتمبوراري، والباليه بار بالشرابات.">Socks, water and clothes you can move in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span data-en="Halfa — dance studio. Sample content." data-ar="هالفة — ستوديو رقص. محتوى تجريبي.">Halfa — dance studio. Sample content.</span>
+    <span style="margin-inline-start:auto" data-en="Template by Atef" data-ar="قالب من عاطف">Template by Atef</span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
